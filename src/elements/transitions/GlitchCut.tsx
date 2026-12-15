@@ -198,7 +198,7 @@ function GlitchCutPresentation({
       <AbsoluteFill
         style={{
           filter: glitching ? `url(#${id})` : undefined,
-          visibility: active && !mine ? "hidden" : entering && p <= 0 ? "hidden" : undefined,
+          opacity: active && !mine ? 0 : entering && p <= 0 ? 0 : undefined,
         }}
       >
         {children}

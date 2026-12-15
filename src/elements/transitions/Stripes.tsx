@@ -110,7 +110,7 @@ function StripesPresentation({
 
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ clipPath, visibility: entering && p <= 0 ? "hidden" : undefined }}>{children}</AbsoluteFill>
+      <AbsoluteFill style={{ clipPath, opacity: entering && p <= 0 ? 0 : undefined }}>{children}</AbsoluteFill>
       {entering && active ? (
         <svg viewBox={`0 0 ${W} ${H}`} style={FILL}>
           {bars.map((b, i) => (

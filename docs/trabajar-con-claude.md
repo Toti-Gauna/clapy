@@ -116,6 +116,18 @@ Copiá, cambiá lo que está entre corchetes y pegáselos a Claude en este repos
 > Transcribí `public/media/clip.mp4` y agregale subtítulos con `txt-captions` estilo karaoke, palabra por
 > palabra, dentro del área segura del formato vertical.
 
+**Un look para tu toma**
+
+> Aplicale a `public/media/camara.mp4` el look de cine de la receta `recipe-looks`: `fx-color-grade`
+> «cine», `fx-film-grain` suave, `fx-light-leak` y barras `fx-cine-bars` 2.39:1. Mostrame tres cuadros
+> con y sin el look antes de renderizar.
+
+**Tipografía cinética con tu música**
+
+> Armá 15 segundos de tipografía cinética con la letra de [canción], al ritmo de `public/media/tema.mp3`
+> ([BPM] BPM): `kin-beat-lyrics` para las estrofas, `kin-word-slam` en el estribillo y `kin-justified`
+> para cerrar. Cortes en el golpe, como la receta `recipe-cinetica`.
+
 **Overlays para otro editor**
 
 > Exportame `ov-lower-third` con mi nombre y `ov-toast` con «Link en la descripción», con fondo

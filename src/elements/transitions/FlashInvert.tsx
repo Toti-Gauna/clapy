@@ -64,7 +64,7 @@ function FlashInvertPresentation({
         style={{
           filter: inverted ? `url(#${id})` : undefined,
           transform: zoom !== 1 ? `scale(${zoom})` : undefined,
-          visibility: (active && !mine) || (entering && p <= 0) ? "hidden" : undefined,
+          opacity: (active && !mine) || (entering && p <= 0) ? 0 : undefined,
         }}
       >
         {children}

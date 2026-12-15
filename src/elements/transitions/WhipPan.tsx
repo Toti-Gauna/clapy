@@ -101,7 +101,7 @@ function WhipPanPresentation({
 
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ transform, visibility: entering && p <= 0 ? "hidden" : undefined }}>
+      <AbsoluteFill style={{ transform, opacity: entering && p <= 0 ? 0 : undefined }}>
         <AbsoluteFill style={{ filter: blurred ? `url(#${id})` : undefined }}>{children}</AbsoluteFill>
       </AbsoluteFill>
       <FilterDefs>

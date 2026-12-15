@@ -120,7 +120,7 @@ function SplitPresentation({
 
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ clipPath, visibility: p <= 0 ? "hidden" : undefined }}>
+      <AbsoluteFill style={{ clipPath, opacity: p <= 0 ? 0 : undefined }}>
         <AbsoluteFill style={{ transform: active ? `scale(${zoom})` : undefined }}>{children}</AbsoluteFill>
       </AbsoluteFill>
       {active ? (

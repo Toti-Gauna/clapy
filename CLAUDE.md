@@ -1,7 +1,8 @@
 # Clapy
 
 Biblioteca y documentación de efectos para videos hechos con Remotion: intros, transiciones,
-textos, overlays, marcos, fondos, motion graphics, audio visual, cierres y recetas. Cada elemento
+textos, tipografía cinética, overlays, marcos, efectos y looks, fondos, motion graphics, audio
+visual, cierres y recetas. Cada elemento
 se adapta a 12 formatos y a 14 paletas. La documentación y los textos visibles están en castellano
 rioplatense (voseo).
 

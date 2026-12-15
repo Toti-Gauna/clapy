@@ -17,6 +17,11 @@
       "description": "Tipografía en movimiento: palabras, números, citas, marquesinas y subtítulos."
     },
     {
+      "id": "kinetic",
+      "label": "Tipografía cinética",
+      "description": "Texto que se mueve con ritmo: palabras que golpean, giran, se estiran y arman composiciones a pantalla completa."
+    },
+    {
       "id": "overlays",
       "label": "Overlays",
       "description": "Lo que va encima del video: lower thirds, avisos, tarjetas, señaladores y barras."
@@ -25,6 +30,11 @@
       "id": "frames",
       "label": "Marcos y layouts",
       "description": "Cómo mostrar grabaciones: dispositivos, pantalla partida, cámara en burbuja, recortes."
+    },
+    {
+      "id": "fx",
+      "label": "Efectos y looks",
+      "description": "Capas que se aplican sobre cualquier toma: grano, destellos, duotono, temblor de cámara, VHS y más."
     },
     {
       "id": "backgrounds",
@@ -1333,6 +1343,1249 @@
       "vistaPrevia": "docs/previews/tr-zoom-through.jpg"
     },
     {
+      "id": "tr-clock-wipe",
+      "categoria": "transitions",
+      "titulo": "Barrido de reloj",
+      "descripcion": "Una aguja gruesa sale del centro y da una vuelta entera: a su paso descubre la escena nueva, como un radar, mientras se encienden las marcas de un reloj alrededor del cuadro. Ideal para cuentas regresivas, agendas y todo lo que hable de tiempo.",
+      "duracion": 90,
+      "cuadroRepresentativo": 44,
+      "paleta": "naranja-tinta",
+      "sonidos": [
+        "whoosh",
+        "tick"
+      ],
+      "tags": [
+        "reloj",
+        "aguja",
+        "radar",
+        "vuelta",
+        "tiempo",
+        "barrido"
+      ],
+      "props": {
+        "direction": {
+          "porDefecto": "clockwise",
+          "descripcion": "Hacia dónde gira la aguja: clockwise (como las agujas del reloj) o counterclockwise (al revés)."
+        },
+        "startAngle": {
+          "porDefecto": 0,
+          "descripcion": "Dónde arranca la aguja, en grados: 0 son las doce, 90 las tres, 180 las seis y 270 las nueve."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el whoosh del giro y un tic en cada cuarto de vuelta."
+        }
+      },
+      "consejos": [
+        "Usalo para saltos de tiempo: «una hora después», el día siguiente, el paso de una etapa a otra.",
+        "Si el foco de la escena que entra está a la derecha, arrancá en 0 con clockwise: la aguja lo descubre primero.",
+        "Con counterclockwise se lee como volver atrás en el tiempo: queda bien para un recuerdo o un flashback."
+      ],
+      "codigo": "src/elements/transitions/ClockWipe.tsx",
+      "exporta": [
+        "CLOCK_WIPE_DEFAULTS",
+        "clockWipeTiming",
+        "clockWipe",
+        "clockWipeEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-clock-wipe.jpg"
+    },
+    {
+      "id": "tr-chevrons",
+      "categoria": "transitions",
+      "titulo": "Chevrones",
+      "descripcion": "Tres a cinco flechas en forma de chevrón (>>>) cruzan disparadas una detrás de otra y se estiran con la velocidad. La última, la más ancha, trae la escena nueva pegada atrás. Directa y con mucha energía.",
+      "duracion": 90,
+      "cuadroRepresentativo": 44,
+      "paleta": "amarillo-negro",
+      "sonidos": [
+        "swoosh",
+        "whoosh"
+      ],
+      "tags": [
+        "chevrón",
+        "flechas",
+        "avance",
+        "barrido",
+        "velocidad",
+        "deportes"
+      ],
+      "props": {
+        "direction": {
+          "porDefecto": "right",
+          "descripcion": "Hacia dónde apuntan y viajan las flechas: left, right, up o down."
+        },
+        "count": {
+          "porDefecto": 4,
+          "descripcion": "Cantidad de flechas, de 3 a 5."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el swoosh de las primeras flechas y el whoosh de la última."
+        }
+      },
+      "consejos": [
+        "Usá right para avanzar y left para volver: las flechas le dicen al espectador hacia dónde va el relato.",
+        "Queda muy bien en videos de deportes, ofertas y listas: pasá de un ítem al siguiente con las flechas.",
+        "Con 3 flechas se siente más limpio; con 5, más urgente."
+      ],
+      "codigo": "src/elements/transitions/Chevrons.tsx",
+      "exporta": [
+        "CHEVRONS_DEFAULTS",
+        "chevronsTiming",
+        "chevrons",
+        "chevronsEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-chevrons.jpg"
+    },
+    {
+      "id": "tr-blinds-3d",
+      "categoria": "transitions",
+      "titulo": "Persiana 3D",
+      "descripcion": "Láminas sólidas con grosor real giran en perspectiva, en ola: aparecen de canto, se ponen de frente para tapar la escena y siguen girando hasta mostrar la nueva detrás. Con luces y sombras, se sienten objetos de verdad.",
+      "duracion": 90,
+      "cuadroRepresentativo": 48,
+      "paleta": "rosa-negro",
+      "sonidos": [
+        "swoosh",
+        "click",
+        "whoosh"
+      ],
+      "tags": [
+        "persiana",
+        "láminas",
+        "3d",
+        "giro",
+        "perspectiva",
+        "ola"
+      ],
+      "props": {
+        "axis": {
+          "porDefecto": "auto",
+          "descripcion": "Dirección de las láminas: auto (horizontales en apaisado y cuadrado, verticales en vertical), horizontal o vertical."
+        },
+        "count": {
+          "porDefecto": 7,
+          "descripcion": "Cantidad de láminas, de 3 a 16 (entre 5 y 9 se ve mejor el giro)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el swoosh del cierre, el clic de las láminas cerradas y el whoosh de la apertura."
+        }
+      },
+      "consejos": [
+        "Con pocas láminas (4 o 5) el giro en 3D se luce más; con muchas se lee como una textura que ondula.",
+        "Queda muy bien entre dos tomas de un mismo lugar: se siente como abrir y cerrar una ventana.",
+        "Las láminas son del color tinta de la paleta (en las de varios colores, un acento). Si tus escenas tienen mucho de ese color, invertí la paleta o probá otra."
+      ],
+      "codigo": "src/elements/transitions/Blinds3D.tsx",
+      "exporta": [
+        "BLINDS_3D_DEFAULTS",
+        "blinds3DTiming",
+        "blinds3D",
+        "blinds3DEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-blinds-3d.jpg"
+    },
+    {
+      "id": "tr-grid-flip",
+      "categoria": "transitions",
+      "titulo": "Grilla de cartas",
+      "descripcion": "La pantalla se llena de cartas sólidas que se dan vuelta en 3D, en una ola diagonal que sale de una esquina: la primera ola tapa la escena y la segunda las da vuelta, mostrando su otro color, mientras se achican y dejan la escena nueva.",
+      "duracion": 90,
+      "cuadroRepresentativo": 49,
+      "paleta": "menta-tinta",
+      "sonidos": [
+        "type",
+        "swoosh",
+        "whoosh"
+      ],
+      "tags": [
+        "cartas",
+        "grilla",
+        "3d",
+        "ola",
+        "diagonal",
+        "damero"
+      ],
+      "props": {
+        "corner": {
+          "porDefecto": "top-left",
+          "descripcion": "Esquina de donde salen las olas: top-left, top-right, bottom-left o bottom-right."
+        },
+        "cells": {
+          "porDefecto": 5,
+          "descripcion": "Cantidad de cartas a lo largo del lado corto de la pantalla, de 2 a 12 (el otro lado se calcula solo)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los clics de las cartas, el swoosh de la primera ola y el whoosh de la segunda."
+        }
+      },
+      "consejos": [
+        "Hacé salir la ola de la esquina donde termina la acción de la escena vieja: el movimiento sigue la mirada.",
+        "Con pocas cartas (3 o 4) el giro en 3D se luce más; con 8 o más se vuelve una textura fina."
+      ],
+      "codigo": "src/elements/transitions/GridFlip.tsx",
+      "exporta": [
+        "GRID_FLIP_DEFAULTS",
+        "gridFlipTiming",
+        "gridFlip",
+        "gridFlipEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-grid-flip.jpg"
+    },
+    {
+      "id": "tr-cube",
+      "categoria": "transitions",
+      "titulo": "Cubo 3D",
+      "descripcion": "Las dos escenas son dos caras de un cubo que gira 90°: la vieja se va de costado y la nueva entra desde el otro lado, con luz y sombra en cada cara y un brillo en la arista. El cubo se aleja un poco en medio del giro, así se lee como un objeto.",
+      "duracion": 90,
+      "cuadroRepresentativo": 45,
+      "paleta": "cian-negro",
+      "sonidos": [
+        "whoosh",
+        "click"
+      ],
+      "tags": [
+        "cubo",
+        "3d",
+        "giro",
+        "caras",
+        "rotación",
+        "presentación"
+      ],
+      "props": {
+        "direction": {
+          "porDefecto": "left",
+          "descripcion": "Hacia dónde se va la escena vieja: left, right, up o down. La nueva entra desde el lado contrario."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el whoosh del giro y el clic al asentarse."
+        }
+      },
+      "consejos": [
+        "Ideal para pasar entre secciones de una presentación o entre pasos de un tutorial: se lee como dar vuelta una cara.",
+        "Con up o down queda muy bien en vertical, como un carrusel de historias.",
+        "Si las dos escenas tienen un fondo parecido, el brillo de la arista ayuda a que se vea el cubo."
+      ],
+      "codigo": "src/elements/transitions/Cube.tsx",
+      "exporta": [
+        "CUBE_DEFAULTS",
+        "cubeTiming",
+        "cube",
+        "cubeEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-cube.jpg"
+    },
+    {
+      "id": "tr-page-turn",
+      "categoria": "transitions",
+      "titulo": "Vuelta de página",
+      "descripcion": "La escena vieja se levanta como la hoja de un libro: empieza por una esquina, se dobla sobre sí misma hacia el lomo y deja ver la escena nueva abajo. El dorso de la hoja tiene un brillo donde se curva y proyecta sombras que se mueven con ella.",
+      "duracion": 90,
+      "cuadroRepresentativo": 38,
+      "paleta": "crema-tinta",
+      "sonidos": [
+        "swoosh",
+        "whoosh"
+      ],
+      "tags": [
+        "página",
+        "libro",
+        "hoja",
+        "doblez",
+        "revista",
+        "capítulo"
+      ],
+      "props": {
+        "edge": {
+          "porDefecto": "left",
+          "descripcion": "El lomo de la hoja, el borde que queda fijo: left, right, top o bottom. La hoja se levanta desde el lado opuesto."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el swoosh al levantar la hoja y el whoosh de la vuelta."
+        }
+      },
+      "consejos": [
+        "Perfecta para pasar de capítulo, de receta o de nota: con el lomo a la izquierda se lee como avanzar en un libro.",
+        "Con edge en right la hoja vuelve hacia atrás: usala para regresar a algo que ya se vio.",
+        "En paletas claras (crema-tinta) el dorso parece papel de verdad."
+      ],
+      "codigo": "src/elements/transitions/PageTurn.tsx",
+      "exporta": [
+        "PAGE_TURN_DEFAULTS",
+        "pageTurnTiming",
+        "pageTurn",
+        "pageTurnEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-page-turn.jpg"
+    },
+    {
+      "id": "tr-pinwheel",
+      "categoria": "transitions",
+      "titulo": "Molinete",
+      "descripcion": "Aspas de colores con los bordes apenas curvados salen girando del centro y se abren como un abanico hasta tapar la escena; en el medio aparece el eje, y las aspas siguen girando y se cierran sobre sí mismas para mostrar la escena nueva. Alegre y con mucho movimiento.",
+      "duracion": 90,
+      "cuadroRepresentativo": 42,
+      "paleta": "cinetica",
+      "sonidos": [
+        "swoosh",
+        "pop",
+        "whoosh"
+      ],
+      "tags": [
+        "molinete",
+        "aspas",
+        "giro",
+        "abanico",
+        "colores",
+        "infantil"
+      ],
+      "props": {
+        "slices": {
+          "porDefecto": 8,
+          "descripcion": "Cantidad de aspas, de 3 a 16 (con un número par, en las paletas de dos colores alternan prolijo)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el swoosh de la apertura, el pop del eje y el whoosh del cierre."
+        }
+      },
+      "consejos": [
+        "Con una paleta multicolor (cinetica, neon) cada aspa sale de un color distinto: ideal para contenido infantil, fiestas y sorteos.",
+        "Pocas aspas (4 a 6) se leen más gráficas; 12 o más se sienten como un remolino."
+      ],
+      "codigo": "src/elements/transitions/Pinwheel.tsx",
+      "exporta": [
+        "PINWHEEL_DEFAULTS",
+        "pinwheelTiming",
+        "pinwheel",
+        "pinwheelEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-pinwheel.jpg"
+    },
+    {
+      "id": "tr-paper-tear",
+      "categoria": "transitions",
+      "titulo": "Papel rasgado",
+      "descripcion": "Una hoja de papel con el borde rasgado y una línea de fibras barre la pantalla y la tapa; enseguida se raja en diagonal y las dos mitades salen volando con un leve giro, dejando ver la escena nueva. Artesanal y con textura.",
+      "duracion": 90,
+      "cuadroRepresentativo": 46,
+      "paleta": "aura",
+      "sonidos": [
+        "swoosh",
+        "hit",
+        "click",
+        "whoosh"
+      ],
+      "tags": [
+        "papel",
+        "rasgado",
+        "collage",
+        "textura",
+        "artesanal",
+        "rotura"
+      ],
+      "props": {
+        "direction": {
+          "porDefecto": "right",
+          "descripcion": "Hacia dónde entra la hoja: left, right, up o down. La rajadura corre en esa misma dirección."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el swoosh de la hoja, el golpe al apoyarse, el clic de la rotura y el whoosh de las mitades."
+        }
+      },
+      "consejos": [
+        "Va muy bien en videos con estética de collage, recortes o scrapbook, y para revelar una sorpresa.",
+        "Con paletas de dos colores la hoja es del color papel y las fibras del color tinta; con las de varios colores la hoja toma un acento y las fibras quedan claras, como un papel de color de verdad."
+      ],
+      "codigo": "src/elements/transitions/PaperTear.tsx",
+      "exporta": [
+        "PAPER_TEAR_DEFAULTS",
+        "paperTearTiming",
+        "paperTear",
+        "paperTearEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-paper-tear.jpg"
+    },
+    {
+      "id": "tr-halftone",
+      "categoria": "transitions",
+      "titulo": "Trama de puntos",
+      "descripcion": "Puntos de imprenta crecen en ola desde un costado, una esquina o el centro hasta tapar todo, y después se achican en la misma dirección para dejar ver la escena nueva. Dos tramas de colores distintos se cruzan en el frente de la ola: funciona perfecto con paletas de dos colores.",
+      "duracion": 90,
+      "cuadroRepresentativo": 54,
+      "paleta": "lima-negro",
+      "sonidos": [
+        "swish-up",
+        "pop",
+        "whoosh"
+      ],
+      "tags": [
+        "trama",
+        "puntos",
+        "halftone",
+        "imprenta",
+        "cómic",
+        "pop art"
+      ],
+      "props": {
+        "origin": {
+          "porDefecto": "left",
+          "descripcion": "Desde dónde crecen los puntos: left, right, top, bottom, una esquina (top-left, top-right, bottom-left, bottom-right) o center."
+        },
+        "dotSize": {
+          "porDefecto": 44,
+          "descripcion": "Distancia entre puntos, en u (entre 30 y 70 queda bien; más grande, más pop art)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el barrido de subida, el pop del medio y el whoosh de la salida."
+        }
+      },
+      "consejos": [
+        "Con dotSize grande (70 o más) se vuelve pop art de historieta; con 30 o menos parece una textura de imprenta fina.",
+        "Desde center queda muy bien para revelar un producto o un título que está en el medio."
+      ],
+      "codigo": "src/elements/transitions/Halftone.tsx",
+      "exporta": [
+        "HALFTONE_DEFAULTS",
+        "halftoneTiming",
+        "halftone",
+        "halftoneEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-halftone.jpg"
+    },
+    {
+      "id": "tr-zigzag",
+      "categoria": "transitions",
+      "titulo": "Zigzag",
+      "descripcion": "Tres bandas con bordes en zigzag cruzan la pantalla una detrás de otra hasta taparla y después se van en orden inverso; la escena nueva aparece detrás de la última. Cada banda tiene dientes de otro tamaño y proyecta una sombra corta sobre la de abajo.",
+      "duracion": 90,
+      "cuadroRepresentativo": 51,
+      "paleta": "rojo-negro",
+      "sonidos": [
+        "swoosh",
+        "whoosh"
+      ],
+      "tags": [
+        "zigzag",
+        "dientes",
+        "bandas",
+        "capas",
+        "barrido",
+        "gráfico"
+      ],
+      "props": {
+        "direction": {
+          "porDefecto": "left",
+          "descripcion": "Hacia dónde viajan las bandas: left, right, up o down."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el swoosh de entrada y el whoosh de salida."
+        }
+      },
+      "consejos": [
+        "Usá up o down en videos verticales: las bandas cruzan el lado largo y el movimiento se luce más.",
+        "Con paletas de varios colores cada banda toma un acento distinto; con las de dos colores se alternan tinta y papel."
+      ],
+      "codigo": "src/elements/transitions/Zigzag.tsx",
+      "exporta": [
+        "ZIGZAG_DEFAULTS",
+        "zigzagTiming",
+        "zigzag",
+        "zigzagEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-zigzag.jpg"
+    },
+    {
+      "id": "tr-barcode",
+      "categoria": "transitions",
+      "titulo": "Código de barras",
+      "descripcion": "Barras verticales de anchos al azar bajan o suben en barrido hasta armar un código de barras que tapa todo. Pasa una línea de escaneo y las barras siguen de largo para dejar ver la escena nueva.",
+      "duracion": 90,
+      "cuadroRepresentativo": 45,
+      "paleta": "blanco-negro",
+      "sonidos": [
+        "type",
+        "ding",
+        "swoosh"
+      ],
+      "tags": [
+        "código de barras",
+        "barras",
+        "escaneo",
+        "retail",
+        "precio",
+        "gráfico"
+      ],
+      "props": {
+        "bars": {
+          "porDefecto": 30,
+          "descripcion": "Cuántas barras (de 12 a 80). Menos barras se ve más gráfico; más barras, más fino."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el tecleo de las barras, el pitido del escaneo y el swoosh de salida."
+        }
+      },
+      "consejos": [
+        "Ideal para pasar a una oferta, un precio o un producto: el pitido del escaneo ya vende la idea.",
+        "Con bars entre 20 y 40 se ve como un código de verdad; con 12 queda más bold y gráfico."
+      ],
+      "codigo": "src/elements/transitions/Barcode.tsx",
+      "exporta": [
+        "BARCODE_DEFAULTS",
+        "barcodeTiming",
+        "barcode",
+        "barcodeEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-barcode.jpg"
+    },
+    {
+      "id": "tr-ripple",
+      "categoria": "transitions",
+      "titulo": "Onda",
+      "descripcion": "La escena nueva se abre en anillos concéntricos desde un punto, como una piedra en el agua: cada anillo nace finito y se ensancha hasta tocar a sus vecinos. Dos anillos de contorno corren adelante del frente de la onda.",
+      "duracion": 90,
+      "cuadroRepresentativo": 41,
+      "paleta": "violeta-crema",
+      "sonidos": [
+        "pop",
+        "ding",
+        "whoosh"
+      ],
+      "tags": [
+        "onda",
+        "anillos",
+        "círculos",
+        "agua",
+        "radar",
+        "revelar"
+      ],
+      "props": {
+        "origin": {
+          "porDefecto": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "descripcion": "Dónde nace la onda, de 0 a 1 en cada eje ({ x: 0.5, y: 0.5 } es el centro). Ponelo sobre un botón o un objeto para que la escena salga de ahí."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan la gota del inicio, el ding y el whoosh de la expansión."
+        }
+      },
+      "consejos": [
+        "Poné el origin donde está el foco de la escena que sale (un botón, una cara, un logo genérico) y la onda nace ahí.",
+        "Con el origin en una esquina, por ejemplo { x: 0, y: 1 }, la onda barre la pantalla en diagonal."
+      ],
+      "codigo": "src/elements/transitions/Ripple.tsx",
+      "exporta": [
+        "RIPPLE_DEFAULTS",
+        "rippleTiming",
+        "ripple",
+        "rippleEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-ripple.jpg"
+    },
+    {
+      "id": "tr-hexagons",
+      "categoria": "transitions",
+      "titulo": "Hexágonos",
+      "descripcion": "Un panal de hexágonos se expande desde un punto: en cada celda salta primero un hexágono de color, después uno más chico de otro color adentro, y al final la escena nueva aparece como un hexágono que crece hasta unirse con los vecinos. Cada salto rebota y se endereza.",
+      "duracion": 90,
+      "cuadroRepresentativo": 42,
+      "paleta": "neon",
+      "sonidos": [
+        "pop",
+        "swoosh"
+      ],
+      "tags": [
+        "hexágonos",
+        "panal",
+        "geométrico",
+        "tech",
+        "celdas",
+        "revelar"
+      ],
+      "props": {
+        "origin": {
+          "porDefecto": {
+            "x": 0.2,
+            "y": 0.75
+          },
+          "descripcion": "Dónde arranca el panal, de 0 a 1 en cada eje ({ x: 0.5, y: 0.5 } es el centro)."
+        },
+        "size": {
+          "porDefecto": 70,
+          "descripcion": "Tamaño de cada hexágono (del centro a una punta), en u. Entre 50 y 110 queda bien."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los pops de los hexágonos y el swoosh del medio."
+        }
+      },
+      "consejos": [
+        "Con size grande (100 o más) se ve bold y gráfico; con 40 parece una textura tech.",
+        "Poné el origin en el mismo lugar donde termina la acción de la escena que sale, así el panal nace de ahí."
+      ],
+      "codigo": "src/elements/transitions/Hexagons.tsx",
+      "exporta": [
+        "HEXAGONS_DEFAULTS",
+        "hexagonsTiming",
+        "hexagons",
+        "hexagonsEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-hexagons.jpg"
+    },
+    {
+      "id": "tr-type-mask",
+      "categoria": "transitions",
+      "titulo": "Palabra portal",
+      "descripcion": "Una palabra gigante en letra condensada aparece en el medio y deja ver la escena nueva a través de sus letras; después la cámara se zambulle en una letra hasta que el trazo llena el cuadro.",
+      "duracion": 90,
+      "cuadroRepresentativo": 42,
+      "paleta": "amarillo-negro",
+      "sonidos": [
+        "swoosh",
+        "pop",
+        "whoosh"
+      ],
+      "tags": [
+        "palabra",
+        "tipografía",
+        "máscara",
+        "portal",
+        "texto",
+        "zoom"
+      ],
+      "props": {
+        "word": {
+          "porDefecto": "AHORA",
+          "descripcion": "La palabra que abre el portal. Va en mayúsculas y se ajusta al ancho: una sola palabra corta (4 a 8 letras) se lee mejor."
+        },
+        "outline": {
+          "porDefecto": true,
+          "descripcion": "Si las letras llevan un filete fino alrededor, para que la palabra se lea sobre cualquier imagen."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el swoosh de entrada, el pop de las letras y el whoosh de la zambullida."
+        }
+      },
+      "consejos": [
+        "Usá una palabra que anticipe lo que viene (AHORA, LUEGO, CAPÍTULO 2, el nombre del tema): se lee un instante y te lleva adentro.",
+        "Las letras gruesas y anchas (A, H, M, O) dejan ver más de la escena nueva; con palabras de una o dos letras la zambullida es más corta y directa.",
+        "Queda mejor si la escena nueva tiene algo interesante en el centro, que es lo primero que se ve por las letras."
+      ],
+      "codigo": "src/elements/transitions/TypeMask.tsx",
+      "exporta": [
+        "TYPE_MASK_DEFAULTS",
+        "typeMaskTiming",
+        "typeMask",
+        "typeMaskEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-type-mask.jpg"
+    },
+    {
+      "id": "tr-word-wipe",
+      "categoria": "transitions",
+      "titulo": "Palabras en carrera",
+      "descripcion": "Franjas de colores cruzan el cuadro en bandas alternadas, de un lado y del otro, llevando palabras enormes en letra condensada. Tapan la escena vieja, frenan un instante para que se lean y se van dejando la nueva detrás.",
+      "duracion": 90,
+      "cuadroRepresentativo": 43,
+      "paleta": "cinetica",
+      "sonidos": [
+        "swoosh",
+        "whoosh"
+      ],
+      "tags": [
+        "palabras",
+        "tipografía",
+        "bandas",
+        "barrido",
+        "cinético",
+        "franjas"
+      ],
+      "props": {
+        "words": {
+          "porDefecto": [
+            "VAMOS",
+            "AHORA",
+            "YA"
+          ],
+          "descripcion": "Las palabras que llevan las franjas, en mayúsculas: 2 o 3 palabras cortas. Cada banda toma la siguiente."
+        },
+        "bands": {
+          "porDefecto": 0,
+          "descripcion": "Cantidad de bandas. 0 es automático: 3 en horizontal y cuadrado, hasta 7 en vertical."
+        },
+        "direction": {
+          "porDefecto": "right",
+          "descripcion": "Hacia dónde corre la primera banda: right o left. Las demás alternan."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los swooshes de entrada y el whoosh de salida."
+        }
+      },
+      "consejos": [
+        "Las palabras se leen un instante: elegí 2 o 3 que anuncien lo que viene (YA, AHORA, NUEVO) o que repitan el título de la escena.",
+        "En vertical las bandas se multiplican y queda como un cartel en movimiento; si preferís menos texto, fijá bands en 3 o 4.",
+        "Se luce con música rápida: poné el momento en que todo queda tapado (cerca de la mitad) sobre un golpe."
+      ],
+      "codigo": "src/elements/transitions/WordWipe.tsx",
+      "exporta": [
+        "WORD_WIPE_DEFAULTS",
+        "wordWipeTiming",
+        "wordWipe",
+        "wordWipeEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-word-wipe.jpg"
+    },
+    {
+      "id": "tr-card-stack",
+      "categoria": "transitions",
+      "titulo": "Tarjetas",
+      "descripcion": "La escena se achica en una tarjeta con esquinas redondeadas y sombra suave, arriba de un mazo. La tarjeta sale volando con un giro, el mazo sube un lugar y la escena nueva crece desde su tarjeta hasta ocupar todo el cuadro.",
+      "duracion": 90,
+      "cuadroRepresentativo": 46,
+      "paleta": "crema-tinta",
+      "sonidos": [
+        "click",
+        "swoosh",
+        "pop"
+      ],
+      "tags": [
+        "tarjetas",
+        "mazo",
+        "cards",
+        "sombra",
+        "interfaz",
+        "swipe"
+      ],
+      "props": {
+        "direction": {
+          "porDefecto": "left",
+          "descripcion": "Hacia dónde sale volando la tarjeta vieja: left, right, up o down."
+        },
+        "cards": {
+          "porDefecto": 2,
+          "descripcion": "Cuántas tarjetas de repuesto asoman debajo de la nueva, de 0 a 3."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el clic al levantar la tarjeta, el swoosh del vuelo y el pop al acomodarse."
+        }
+      },
+      "consejos": [
+        "Ideal para pasar de un ítem al siguiente en una lista, un ranking o un catálogo: se siente como deslizar tarjetas en una app.",
+        "Alterná direction entre left y right en cortes seguidos para que no se vuelva monótono.",
+        "Con paletas de fondo claro (crema-tinta) la sombra se lee mejor; en fondos oscuros el filo claro de la tarjeta es el que marca el borde."
+      ],
+      "codigo": "src/elements/transitions/CardStack.tsx",
+      "exporta": [
+        "CARD_STACK_DEFAULTS",
+        "cardStackTiming",
+        "cardStack",
+        "cardStackEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-card-stack.jpg"
+    },
+    {
+      "id": "tr-flip-3d",
+      "categoria": "transitions",
+      "titulo": "Giro 3D",
+      "descripcion": "La escena retrocede y da media vuelta en 3D como una tarjeta, con una franja de luz que le cruza la cara y un destello en el canto cuando queda de perfil. Del otro lado está la escena nueva, que se asienta con un pequeño rebote.",
+      "duracion": 90,
+      "cuadroRepresentativo": 43,
+      "paleta": "azul-blanco",
+      "sonidos": [
+        "whoosh",
+        "click"
+      ],
+      "tags": [
+        "3d",
+        "giro",
+        "flip",
+        "tarjeta",
+        "perspectiva",
+        "brillo"
+      ],
+      "props": {
+        "axis": {
+          "porDefecto": "y",
+          "descripcion": "Eje del giro: y gira como una puerta giratoria (de costado); x, como una hoja de calendario (de arriba a abajo)."
+        },
+        "reverse": {
+          "porDefecto": false,
+          "descripcion": "Si gira para el otro lado."
+        },
+        "sheen": {
+          "porDefecto": true,
+          "descripcion": "Si se ve la franja de luz que cruza las caras y el destello del canto."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el whoosh del giro y el clic al asentarse."
+        }
+      },
+      "consejos": [
+        "En horizontal queda mejor el eje y; en vertical (9:16) probá axis x, que aprovecha la altura del cuadro.",
+        "Para ir y volver entre dos escenas, usá reverse en la vuelta: se lee como dar vuelta la misma tarjeta.",
+        "Con sheen en false el giro queda más sobrio, ideal para contenidos serios o institucionales."
+      ],
+      "codigo": "src/elements/transitions/Flip3D.tsx",
+      "exporta": [
+        "FLIP_3D_DEFAULTS",
+        "flip3dTiming",
+        "flip3d",
+        "flip3dEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-flip-3d.jpg"
+    },
+    {
+      "id": "tr-doors",
+      "categoria": "transitions",
+      "titulo": "Puertas",
+      "descripcion": "Dos hojas entran desde los bordes y se cierran de golpe sobre la escena, con rebote y sacudón de cámara. Después de un instante se destraban y se abren en 3D hacia la cámara, girando sobre sus bisagras, y detrás aparece la escena nueva.",
+      "duracion": 90,
+      "cuadroRepresentativo": 55,
+      "paleta": "rojo-negro",
+      "sonidos": [
+        "swoosh",
+        "hit",
+        "click",
+        "whoosh"
+      ],
+      "tags": [
+        "puertas",
+        "3d",
+        "golpe",
+        "revelar",
+        "bisagra",
+        "cierre"
+      ],
+      "props": {
+        "seam": {
+          "porDefecto": "auto",
+          "descripcion": "Dónde se juntan las hojas: vertical (izquierda y derecha), horizontal (arriba y abajo) o auto (vertical, salvo en cuadros muy altos como 9:16)."
+        },
+        "handles": {
+          "porDefecto": true,
+          "descripcion": "Si las hojas llevan manijas y molduras. En false quedan lisas."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el swoosh del cierre, el golpe, el clic al destrabarse y el whoosh al abrirse."
+        }
+      },
+      "consejos": [
+        "Sirve para revelar algo importante: un producto, un resultado, el título de una sección. El golpe del cierre marca el corte.",
+        "En formatos verticales, auto cierra las hojas de arriba y abajo; si querés puertas de verdad, forzá seam vertical.",
+        "Con handles en false las hojas quedan lisas y la transición se siente más gráfica que literal."
+      ],
+      "codigo": "src/elements/transitions/Doors.tsx",
+      "exporta": [
+        "DOORS_DEFAULTS",
+        "doorsTiming",
+        "doors",
+        "doorsEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-doors.jpg"
+    },
+    {
+      "id": "tr-spin",
+      "categoria": "transitions",
+      "titulo": "Giro con estela",
+      "descripcion": "La escena acelera en un giro y la nueva sale de ese mismo giro hasta frenar en su lugar. Arriba, estelas curvas en los colores de la paleta acompañan la vuelta: más largas y brillantes cuanto más rápido gira.",
+      "duracion": 90,
+      "cuadroRepresentativo": 44,
+      "paleta": "rosa-negro",
+      "sonidos": [
+        "whoosh",
+        "swoosh"
+      ],
+      "tags": [
+        "giro",
+        "rotación",
+        "estela",
+        "velocidad",
+        "energía",
+        "spin"
+      ],
+      "props": {
+        "direction": {
+          "porDefecto": "clockwise",
+          "descripcion": "Sentido del giro: clockwise (horario) o counterclockwise (antihorario)."
+        },
+        "streaks": {
+          "porDefecto": 22,
+          "descripcion": "Cuántas estelas acompañan el giro, de 0 a 40. Con 0, gira sin estelas."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena el whoosh del giro."
+        }
+      },
+      "consejos": [
+        "Pega fuerte entre escenas con mucho movimiento o en un drop musical: el centro del giro es el pico del whoosh.",
+        "Alterná direction en cortes seguidos para que el ritmo no se vuelva repetitivo.",
+        "Para contenidos sobrios bajá streaks a 6 u 8: el giro sigue leyéndose y la pantalla queda más limpia."
+      ],
+      "codigo": "src/elements/transitions/Spin.tsx",
+      "exporta": [
+        "SPIN_DEFAULTS",
+        "spinTiming",
+        "spin",
+        "spinEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-spin.jpg"
+    },
+    {
+      "id": "tr-elastic-slide",
+      "categoria": "transitions",
+      "titulo": "Deslizamiento elástico",
+      "descripcion": "La escena nueva entra deslizándose con un resorte: se pasa un poco y vuelve a su lugar. El borde delantero se curva con la velocidad y la imagen se estira apenas, como si fuera elástica; la escena vieja se corre más despacio y se oscurece bajo la sombra del borde.",
+      "duracion": 90,
+      "cuadroRepresentativo": 36,
+      "paleta": "lima-negro",
+      "sonidos": [
+        "swoosh",
+        "pop"
+      ],
+      "tags": [
+        "deslizar",
+        "elástico",
+        "resorte",
+        "rebote",
+        "slide",
+        "jugoso"
+      ],
+      "props": {
+        "direction": {
+          "porDefecto": "left",
+          "descripcion": "Hacia dónde se mueve la escena nueva (entra por el lado opuesto): left, right, up o down."
+        },
+        "bounce": {
+          "porDefecto": 0.5,
+          "descripcion": "Cuánto rebota, de 0 (firme, casi sin pasarse) a 1 (muy elástico)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el swoosh de la entrada y el pop del rebote."
+        }
+      },
+      "consejos": [
+        "Queda muy bien en contenidos livianos o de producto: el rebote le da un toque lúdico sin ser exagerado.",
+        "En vertical (9:16) usá direction up para que se sienta como pasar al siguiente video.",
+        "Con bounce en 0 el movimiento queda firme y elegante; arriba de 0.7 ya es claramente caricaturesco."
+      ],
+      "codigo": "src/elements/transitions/ElasticSlide.tsx",
+      "exporta": [
+        "ELASTIC_SLIDE_DEFAULTS",
+        "elasticSlideTiming",
+        "elasticSlide",
+        "elasticSlideEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-elastic-slide.jpg"
+    },
+    {
+      "id": "tr-drop-bounce",
+      "categoria": "transitions",
+      "titulo": "Caída con rebote",
+      "descripcion": "La escena nueva cae desde arriba con gravedad y aplasta a la vieja, que se achata y se oscurece en el hueco que le queda. Golpea el piso con un sacudón y un destello, rebota un par de veces y se asienta.",
+      "duracion": 90,
+      "cuadroRepresentativo": 40,
+      "paleta": "naranja-tinta",
+      "sonidos": [
+        "whoosh",
+        "impact",
+        "hit",
+        "tick"
+      ],
+      "tags": [
+        "caída",
+        "rebote",
+        "gravedad",
+        "impacto",
+        "golpe",
+        "física"
+      ],
+      "props": {
+        "bounce": {
+          "porDefecto": 0.5,
+          "descripcion": "Cuánto rebota al caer, de 0 (golpe seco) a 1 (rebote vivo)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el whoosh de la caída, el impacto y los golpecitos de los rebotes."
+        }
+      },
+      "consejos": [
+        "Ideal para remates: un precio, un dato o un título que cae con peso propio.",
+        "Con bounce en 0 queda un golpe seco y contundente; con 1 se vuelve juguetón.",
+        "El impacto suena justo cuando toca el piso: si hay música, hacelo coincidir con un golpe del ritmo."
+      ],
+      "codigo": "src/elements/transitions/DropBounce.tsx",
+      "exporta": [
+        "DROP_BOUNCE_DEFAULTS",
+        "dropBounceTiming",
+        "dropBounce",
+        "dropBounceEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-drop-bounce.jpg"
+    },
+    {
+      "id": "tr-rgb-split",
+      "categoria": "transitions",
+      "titulo": "Separación RGB",
+      "descripcion": "Los canales de color de la escena se separan: aparecen copias corridas de sus bordes en los colores de la paleta, se abren hasta un pico donde entra la escena nueva y vuelven a juntarse. En paletas dúo se lee como una impresión desregistrada en tinta y papel.",
+      "duracion": 90,
+      "cuadroRepresentativo": 43,
+      "paleta": "neon",
+      "sonidos": [
+        "whoosh",
+        "glitch"
+      ],
+      "tags": [
+        "rgb",
+        "color",
+        "aberración",
+        "canales",
+        "digital",
+        "separación"
+      ],
+      "props": {
+        "amount": {
+          "porDefecto": 0.8,
+          "descripcion": "Cuánto se separan los canales, de 0 a 1."
+        },
+        "angle": {
+          "porDefecto": 0,
+          "descripcion": "Dirección de la separación en grados: 0 es horizontal, 90 vertical."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el whoosh del cambio y un toque de glitch."
+        }
+      },
+      "consejos": [
+        "Funciona mejor con contenido de bordes nítidos (texto grande, formas, logos genéricos): ahí es donde aparecen las copias de color.",
+        "Con angle en 90 la separación es vertical: combina bien con cortes rítmicos en música electrónica.",
+        "Para un toque sutil, bajá amount a 0.3; con 1 el cambio es bien digital y agresivo."
+      ],
+      "codigo": "src/elements/transitions/RgbSplit.tsx",
+      "exporta": [
+        "RGB_SPLIT_DEFAULTS",
+        "rgbSplitTiming",
+        "rgbSplit",
+        "rgbSplitEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-rgb-split.jpg"
+    },
+    {
+      "id": "tr-pixel-sort",
+      "categoria": "transitions",
+      "titulo": "Arrastre de píxeles",
+      "descripcion": "Las filas de la escena se arrastran de costado en franjas, como en el pixel sorting: la imagen se derrite en estelas horizontales y la escena nueva llega estirada hasta que sus filas vuelven a su lugar.",
+      "duracion": 90,
+      "cuadroRepresentativo": 43,
+      "paleta": "cian-negro",
+      "sonidos": [
+        "swoosh",
+        "whoosh",
+        "glitch"
+      ],
+      "tags": [
+        "píxeles",
+        "pixel sorting",
+        "glitch",
+        "estelas",
+        "derretir",
+        "digital"
+      ],
+      "props": {
+        "direction": {
+          "porDefecto": "right",
+          "descripcion": "Hacia dónde se arrastran las estelas: right o left."
+        },
+        "bands": {
+          "porDefecto": 26,
+          "descripcion": "Cuántas franjas de filas hay, más o menos (de 4 a 80). Más franjas, estelas más finas."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el swoosh y el whoosh del arrastre, con un toque de glitch."
+        }
+      },
+      "consejos": [
+        "Luce más con contenido con detalle y bordes (fotos, texto grande): cada fila arrastra sus propios colores.",
+        "Usá direction left en la transición siguiente para que el ida y vuelta se sienta intencional.",
+        "Con bands bajo (8 a 12) las franjas son gruesas y gráficas; con 50 o más se parece más a un glitch fino."
+      ],
+      "codigo": "src/elements/transitions/PixelSort.tsx",
+      "exporta": [
+        "PIXEL_SORT_DEFAULTS",
+        "pixelSortTiming",
+        "pixelSort",
+        "pixelSortEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-pixel-sort.jpg"
+    },
+    {
+      "id": "tr-tv-off",
+      "categoria": "transitions",
+      "titulo": "Apagado de tele",
+      "descripcion": "La escena se apaga como un televisor de tubo: la imagen se encandila y se aplasta en una línea que brilla, la línea se encoge hasta un punto que destella y se muere. Después de un instante a oscuras, la escena nueva se prende desde un punto, se estira en una línea y se abre, sobreexpuesta y con líneas de barrido hasta que se asienta.",
+      "duracion": 90,
+      "cuadroRepresentativo": 37,
+      "paleta": "blanco-negro",
+      "sonidos": [
+        "click",
+        "whoosh-reverse",
+        "pop",
+        "swish-up"
+      ],
+      "tags": [
+        "tele",
+        "televisor",
+        "apagado",
+        "retro",
+        "crt",
+        "línea",
+        "brillo"
+      ],
+      "props": {
+        "glow": {
+          "porDefecto": true,
+          "descripcion": "Si la imagen, la línea y el punto brillan con un halo, con un destello cuando el punto se apaga."
+        },
+        "scanlines": {
+          "porDefecto": true,
+          "descripcion": "Si se ven líneas de barrido sobre la imagen mientras se aplasta y se abre."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el clic del botón, el zumbido del apagado, el chispazo del encendido y el barrido al abrirse."
+        }
+      },
+      "consejos": [
+        "Funciona como cierre de bloque o cambio de tema: el instante a oscuras marca un corte claro.",
+        "Con glow apagado queda más gráfico y plano, ideal para estéticas minimalistas.",
+        "Combinala con escenas de estética retro o de archivo para reforzar la idea de pantalla vieja."
+      ],
+      "codigo": "src/elements/transitions/TvOff.tsx",
+      "exporta": [
+        "TV_OFF_DEFAULTS",
+        "tvOffTiming",
+        "tvOff",
+        "tvOffEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-tv-off.jpg"
+    },
+    {
+      "id": "tr-light-leak",
+      "categoria": "transitions",
+      "titulo": "Filtración de luz",
+      "descripcion": "Manchas de luz suaves entran por un borde, crecen y se mueven como una filtración en la película, y encandilan la escena hasta quemar todo el cuadro. El cambio de escena pasa debajo de ese fogonazo, y la luz se retira hacia su borde para dejar ver la escena nueva.",
+      "duracion": 90,
+      "cuadroRepresentativo": 37,
+      "paleta": "aura",
+      "sonidos": [
+        "whoosh-reverse",
+        "sparkle",
+        "swoosh"
+      ],
+      "tags": [
+        "luz",
+        "filtración",
+        "película",
+        "fogonazo",
+        "cálido",
+        "analógico"
+      ],
+      "props": {
+        "edge": {
+          "porDefecto": "left",
+          "descripcion": "Borde por donde entra la luz: left, right, top o bottom."
+        },
+        "seed": {
+          "porDefecto": 1,
+          "descripcion": "Cambia la forma y el recorrido de las manchas. Usá semillas distintas si hay varias filtraciones cerca."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan la subida de la luz, un brillo en el pico y el barrido al retirarse."
+        }
+      },
+      "consejos": [
+        "Queda muy bien entre escenas tranquilas o emotivas: es un corte suave, cálido y de cine.",
+        "Con paletas multi la luz toma los acentos más cálidos; con dúo se tiñe del color claro de la paleta.",
+        "Cambiá edge entre una transición y la siguiente para que la luz no entre siempre por el mismo lado."
+      ],
+      "codigo": "src/elements/transitions/LightLeak.tsx",
+      "exporta": [
+        "LIGHT_LEAK_DEFAULTS",
+        "lightLeakTiming",
+        "lightLeak",
+        "lightLeakEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-light-leak.jpg"
+    },
+    {
+      "id": "tr-film-roll",
+      "categoria": "transitions",
+      "titulo": "Rollo de película",
+      "descripcion": "La cámara se aleja y la escena resulta ser un cuadro de una tira de película sobre una mesa de luz, con perforaciones, líneas entre cuadros y números de borde. La tira avanza un cuadro, tiembla como en la ventanilla de un proyector y la cámara entra en el cuadro siguiente: la escena nueva.",
+      "duracion": 90,
+      "cuadroRepresentativo": 43,
+      "paleta": "menta-tinta",
+      "sonidos": [
+        "shutter",
+        "swoosh",
+        "click",
+        "tick"
+      ],
+      "tags": [
+        "película",
+        "cine",
+        "fotograma",
+        "rollo",
+        "analógico",
+        "proyector"
+      ],
+      "props": {
+        "direction": {
+          "porDefecto": "up",
+          "descripcion": "Hacia dónde corre la tira: up (el cuadro nuevo llega desde abajo) o down (desde arriba)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el obturador, el arrastre de la tira y el clic del cuadro al trabarse."
+        }
+      },
+      "consejos": [
+        "Ideal para recorridos por fotos o momentos: cada escena se siente como un cuadro del mismo rollo.",
+        "Alterná direction up y down en transiciones seguidas para que la tira vaya y vuelva.",
+        "Combinala con grano o polvo de película en las escenas para completar el look analógico."
+      ],
+      "codigo": "src/elements/transitions/FilmRoll.tsx",
+      "exporta": [
+        "FILM_ROLL_DEFAULTS",
+        "filmRollTiming",
+        "filmRoll",
+        "filmRollEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-film-roll.jpg"
+    },
+    {
       "id": "txt-word-pop",
       "categoria": "text",
       "titulo": "Palabras que saltan",
@@ -1956,6 +3209,845 @@
         "splitFlapEntry"
       ],
       "vistaPrevia": "docs/previews/txt-split-flap.jpg"
+    },
+    {
+      "id": "kin-word-slam",
+      "categoria": "kinetic",
+      "titulo": "Palabras que golpean",
+      "descripcion": "Una palabra por pulso, a todo el ancho en tipografía condensada: cae, golpea, aplasta a la anterior y sacude el cuadro. Las palabras clave caen invertidas sobre un bloque. Para ganchos, drops y frases con música fuerte.",
+      "duracion": 120,
+      "cuadroRepresentativo": 25,
+      "paleta": "amarillo-negro",
+      "sonidos": [
+        "hit",
+        "impact",
+        "whoosh"
+      ],
+      "tags": [
+        "palabras",
+        "golpe",
+        "beat",
+        "ritmo",
+        "condensada",
+        "gancho"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "Cada palabra cae en el golpe",
+          "descripcion": "La frase. Cada palabra ocupa la pantalla durante un pulso; las cortas salen enormes y las largas se achican para entrar en el ancho."
+        },
+        "highlight": {
+          "porDefecto": [
+            "palabra",
+            "golpe"
+          ],
+          "descripcion": "Palabras o frases que caen invertidas, sobre un bloque (sin importar mayúsculas, tildes ni signos)."
+        },
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Pulsos por minuto de tu música: cada palabra cae en un pulso (120 = una cada medio segundo)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un golpe con cada palabra (más fuerte en las clave) y un whoosh al salir."
+        }
+      },
+      "consejos": [
+        "Poné el bpm de tu tema y arrancá el elemento justo en un pulso: cada palabra cae en el siguiente. Para la duración, calculá palabras × 1800 ÷ bpm cuadros y sumale 30 para el cierre.",
+        "Frases de 4 a 8 palabras cortas. Las palabras de dos o tres letras salen gigantes y le dan ritmo al conjunto.",
+        "Resaltá una o dos palabras: el bloque invertido marca el golpe fuerte de la frase."
+      ],
+      "codigo": "src/elements/kinetic/WordSlam.tsx",
+      "exporta": [
+        "WordSlam",
+        "wordSlamEntry"
+      ],
+      "vistaPrevia": "docs/previews/kin-word-slam.jpg"
+    },
+    {
+      "id": "kin-justified",
+      "categoria": "kinetic",
+      "titulo": "Bloque justificado",
+      "descripcion": "La frase se parte en líneas y cada una se agranda o se achica hasta ocupar el mismo ancho: un bloque justificado de tamaños distintos. Las líneas entran desde lados alternados, el bloque hace un zigzag al ritmo y sale.",
+      "duracion": 120,
+      "cuadroRepresentativo": 66,
+      "paleta": "crema-tinta",
+      "sonidos": [
+        "swoosh",
+        "hit",
+        "tick",
+        "whoosh"
+      ],
+      "tags": [
+        "justificado",
+        "bloque",
+        "afiche",
+        "editorial",
+        "líneas",
+        "tipografía"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "Hacé que tus ideas ocupen todo el espacio",
+          "descripcion": "La frase. Las líneas se arman solas para que el bloque llene el cuadro: frases de 5 a 10 palabras quedan mejor."
+        },
+        "highlight": {
+          "porDefecto": [
+            "ideas"
+          ],
+          "descripcion": "Palabras o frases cuya línea se vuelve una banda invertida en el golpe del zigzag."
+        },
+        "font": {
+          "porDefecto": "mixed",
+          "descripcion": "Tipografía: mixed (alterna Anton y Unbounded, línea por línea), condensed (todo Anton) o display (todo Unbounded)."
+        },
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Pulsos por minuto: las líneas entran cada medio pulso y el zigzag cae en los pulsos siguientes."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un swoosh por línea, un golpe en el zigzag y un whoosh al salir."
+        }
+      },
+      "consejos": [
+        "Las palabras cortas juntas en una línea salen enormes y las líneas largas salen chicas: ese contraste es la gracia. Probá cambiar el orden de las palabras.",
+        "En vertical el bloque se arma con más líneas y más grandes; en horizontal queda un bloque compacto en el centro.",
+        "Resaltá una sola palabra: su línea se invierte en el golpe y se vuelve el centro del bloque."
+      ],
+      "codigo": "src/elements/kinetic/Justified.tsx",
+      "exporta": [
+        "Justified",
+        "justifiedEntry"
+      ],
+      "vistaPrevia": "docs/previews/kin-justified.jpg"
+    },
+    {
+      "id": "kin-scramble",
+      "categoria": "kinetic",
+      "titulo": "Decodificado",
+      "descripcion": "Los caracteres giran entre signos al azar y se fijan de izquierda a derecha detrás de una barra que escanea, con una etiqueta, un porcentaje y esquinas de visor. Para revelar un nombre, un dato o un mensaje con aire tech.",
+      "duracion": 150,
+      "cuadroRepresentativo": 46,
+      "paleta": "cian-negro",
+      "sonidos": [
+        "glitch",
+        "tick",
+        "pop"
+      ],
+      "tags": [
+        "decodificar",
+        "scramble",
+        "hacker",
+        "tech",
+        "revelar",
+        "mono"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "Señal recibida",
+          "descripcion": "El texto que se decodifica (va en mayúsculas). Usá \\n para forzar un salto de línea."
+        },
+        "label": {
+          "porDefecto": "Transmisión 07",
+          "descripcion": "Etiqueta chica arriba, en mono, con una luz que titila. Vacío para ocultarla junto con el porcentaje."
+        },
+        "font": {
+          "porDefecto": "mono",
+          "descripcion": "Tipografía: mono (JetBrains Mono, de ancho fijo) o display (Unbounded)."
+        },
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Pulsos por minuto: los caracteres se fijan en semicorcheas del pulso (o más rápido si el texto es largo)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el glitch al aparecer, un tic por carácter fijado y un pop al terminar."
+        }
+      },
+      "consejos": [
+        "Textos de 8 a 30 caracteres: con más, los caracteres se fijan más rápido para entrar en el tiempo.",
+        "En mono el texto no se mueve mientras gira; en display cada signo al azar tiene otro ancho y vibra más.",
+        "Combina con fondos de grilla o puntos (bg-dots, bg-grid-floor) para un look de interfaz."
+      ],
+      "codigo": "src/elements/kinetic/Scramble.tsx",
+      "exporta": [
+        "Scramble",
+        "scrambleEntry"
+      ],
+      "vistaPrevia": "docs/previews/kin-scramble.jpg"
+    },
+    {
+      "id": "kin-wave",
+      "categoria": "kinetic",
+      "titulo": "Ola de letras",
+      "descripcion": "Las letras surfean una onda que avanza (suben, se inclinan y crecen en las crestas) sobre una línea que ondula, con un reflejo abajo. Después el agua se calma y todo queda en una línea quieta.",
+      "duracion": 120,
+      "cuadroRepresentativo": 40,
+      "paleta": "menta-tinta",
+      "sonidos": [
+        "swish-up",
+        "tick",
+        "pop",
+        "swoosh"
+      ],
+      "tags": [
+        "ola",
+        "onda",
+        "letras",
+        "fluido",
+        "agua",
+        "ritmo"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "Subite a la ola",
+          "descripcion": "El texto (va en mayúsculas). En horizontal queda en una línea si entra grande; si no, se parte en dos o tres."
+        },
+        "font": {
+          "porDefecto": "display",
+          "descripcion": "Tipografía: display (Unbounded, ancha y redonda) o condensed (Anton)."
+        },
+        "beats": {
+          "porDefecto": 3,
+          "descripcion": "Pulsos que las letras van sobre la ola antes de calmarse."
+        },
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Pulsos por minuto: la onda tarda dos pulsos en pasar y suena un tic en cada pulso."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el barrido de entrada, un tic por pulso, un pop al calmarse y un swoosh al salir."
+        }
+      },
+      "consejos": [
+        "Textos de 8 a 18 letras: menos letras no dibujan la onda y con más quedan chicas.",
+        "En paletas de varios colores las letras surfean con los acentos y se vuelven del color de la tinta al calmarse.",
+        "Subí beats para una ola más larga; sumá 15 cuadros de duración por cada pulso extra (a 120 bpm)."
+      ],
+      "codigo": "src/elements/kinetic/Wave.tsx",
+      "exporta": [
+        "Wave",
+        "waveEntry"
+      ],
+      "vistaPrevia": "docs/previews/kin-wave.jpg"
+    },
+    {
+      "id": "kin-rotator",
+      "categoria": "kinetic",
+      "titulo": "Palabra que rota",
+      "descripcion": "Un comienzo fijo y una palabra que va cambiando en un carrusel vertical dentro de una caja de color que se estira o se encoge para cada palabra. Para «Hacemos videos / marcas / ideas», listas de servicios o beneficios.",
+      "duracion": 150,
+      "cuadroRepresentativo": 60,
+      "paleta": "azul-blanco",
+      "sonidos": [
+        "pop",
+        "swoosh",
+        "click"
+      ],
+      "tags": [
+        "rotador",
+        "carrusel",
+        "palabra",
+        "servicios",
+        "lista",
+        "caja"
+      ],
+      "props": {
+        "prefix": {
+          "porDefecto": "Hacemos",
+          "descripcion": "Texto fijo antes de la palabra que rota. Vacío para mostrar solo la caja."
+        },
+        "words": {
+          "porDefecto": [
+            "videos",
+            "marcas",
+            "ideas",
+            "ruido"
+          ],
+          "descripcion": "Las palabras que se turnan en la caja, en orden. La última queda hasta el final."
+        },
+        "beatsPerWord": {
+          "porDefecto": 2,
+          "descripcion": "Pulsos que se queda cada palabra (2 = un segundo a 120 bpm)."
+        },
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Pulsos por minuto: cada palabra nueva cae justo en un pulso."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan un pop al abrir la caja, un swoosh y un clic por cambio y un swoosh al cerrar."
+        }
+      },
+      "consejos": [
+        "Palabras de largo parecido se ven más prolijas, pero la caja se adapta igual a una corta y a una larga.",
+        "En horizontal el comienzo y la caja van en una línea y el conjunto se recentra con cada palabra; en vertical se apilan.",
+        "Calculá la duración: palabras × beatsPerWord × 1800 ÷ bpm cuadros, más medio segundo al final."
+      ],
+      "codigo": "src/elements/kinetic/Rotator.tsx",
+      "exporta": [
+        "Rotator",
+        "rotatorEntry"
+      ],
+      "vistaPrevia": "docs/previews/kin-rotator.jpg"
+    },
+    {
+      "id": "kin-orbit",
+      "categoria": "kinetic",
+      "titulo": "Texto en órbita",
+      "descripcion": "Dos anillos de texto que giran en sentidos opuestos alrededor de una palabra o un número grande, avanzando un paso en cada pulso, con una luna que corre entre los anillos. Para sellos, firmas de marca y aperturas.",
+      "duracion": 150,
+      "cuadroRepresentativo": 58,
+      "paleta": "violeta-crema",
+      "sonidos": [
+        "swish-up",
+        "hit",
+        "tick",
+        "whoosh"
+      ],
+      "tags": [
+        "órbita",
+        "círculo",
+        "anillo",
+        "sello",
+        "giro",
+        "marca"
+      ],
+      "props": {
+        "center": {
+          "porDefecto": "Sol",
+          "descripcion": "Palabra o número del centro, en condensada mayúscula. Corto es mejor: de 1 a 5 caracteres."
+        },
+        "outer": {
+          "porDefecto": "Estudio de diseño y movimiento",
+          "descripcion": "Frase del anillo de afuera. Se repite las veces que entre para cerrar el círculo, con un punto entre repeticiones."
+        },
+        "inner": {
+          "porDefecto": "Desde 2016",
+          "descripcion": "Frase del anillo de adentro, en mono, que gira al revés."
+        },
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Pulsos por minuto: los anillos avanzan un paso en cada pulso y el centro late."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el barrido de entrada, el golpe del centro, un tic por pulso y un whoosh al salir."
+        }
+      },
+      "consejos": [
+        "Frases de 15 a 35 letras en el anillo de afuera: si es muy larga, la letra se achica para que entre una vuelta.",
+        "Funciona como sello en una esquina: escalalo con un contenedor y dejalo girar sobre tu video.",
+        "Un número en el centro (24, 100, 2026) queda tan bien como una palabra corta."
+      ],
+      "codigo": "src/elements/kinetic/Orbit.tsx",
+      "exporta": [
+        "Orbit",
+        "orbitEntry"
+      ],
+      "vistaPrevia": "docs/previews/kin-orbit.jpg"
+    },
+    {
+      "id": "kin-stretch",
+      "categoria": "kinetic",
+      "titulo": "Estirar y soltar",
+      "descripcion": "Letras altas y condensadas que nacen aplastadas, se estiran como un resorte y rebotan en cascada en cada pulso sobre una línea que se hunde bajo su peso; al final se aplastan contra el piso y desaparecen.",
+      "duracion": 120,
+      "cuadroRepresentativo": 22,
+      "paleta": "rosa-negro",
+      "sonidos": [
+        "swish-up",
+        "pop",
+        "hit",
+        "swoosh"
+      ],
+      "tags": [
+        "elástico",
+        "rebote",
+        "estirar",
+        "letras",
+        "condensada",
+        "divertido"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "Elástico",
+          "descripcion": "La palabra o frase corta (va en mayúsculas). En vertical las palabras se apilan."
+        },
+        "bounces": {
+          "porDefecto": 3,
+          "descripcion": "Cascadas de rebote después de la entrada, una por pulso (0 para que solo entre y salga)."
+        },
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Pulsos por minuto: cada cascada de rebote arranca en un pulso."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el barrido de entrada, pops con las letras, un golpe por cascada y un swoosh al salir."
+        }
+      },
+      "consejos": [
+        "Una o dos palabras de 5 a 10 letras: las condensadas altas son las que mejor se estiran.",
+        "Las cascadas van una de izquierda a derecha y la siguiente al revés: con tres rebotes se arma un vaivén.",
+        "Ideal para marcas juguetonas, deportes o productos que se doblan, saltan o rebotan."
+      ],
+      "codigo": "src/elements/kinetic/Stretch.tsx",
+      "exporta": [
+        "Stretch",
+        "stretchEntry"
+      ],
+      "vistaPrevia": "docs/previews/kin-stretch.jpg"
+    },
+    {
+      "id": "kin-echo",
+      "categoria": "kinetic",
+      "titulo": "Eco",
+      "descripcion": "Una palabra sólida se mueve al ritmo y la siguen copias caladas con retraso, como un resorte: en cada aterrizaje la pila se estira y se vuelve a juntar en una extrusión prolija. En paletas multicolor el eco es un arcoíris.",
+      "duracion": 120,
+      "cuadroRepresentativo": 52,
+      "paleta": "neon",
+      "sonidos": [
+        "whoosh",
+        "swoosh",
+        "click",
+        "hit"
+      ],
+      "tags": [
+        "eco",
+        "copias",
+        "contorno",
+        "resorte",
+        "slinky",
+        "trail"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "Eco",
+          "descripcion": "La palabra (va en mayúsculas). Cortas quedan mejor; en vertical se apilan si hay varias."
+        },
+        "copies": {
+          "porDefecto": 8,
+          "descripcion": "Cantidad de copias caladas detrás de la palabra (de 1 a 14)."
+        },
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Pulsos por minuto: la palabra aterriza en cada pulso en un lugar nuevo."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el whoosh de entrada, un swoosh por movimiento, clics al aterrizar, un golpe al quedarse y un whoosh al salir."
+        }
+      },
+      "consejos": [
+        "Palabras de 3 a 8 letras: el eco se lee mejor cuando la palabra es grande.",
+        "Con 4 a 6 copias queda sutil; con 10 a 14, el rastro se vuelve el protagonista.",
+        "En neon o cinetica cada copia toma un acento: usala para música electrónica o gaming."
+      ],
+      "codigo": "src/elements/kinetic/Echo.tsx",
+      "exporta": [
+        "Echo",
+        "echoEntry"
+      ],
+      "vistaPrevia": "docs/previews/kin-echo.jpg"
+    },
+    {
+      "id": "kin-poster-grid",
+      "categoria": "kinetic",
+      "titulo": "Afiche suizo",
+      "descripcion": "Un afiche de estilo suizo que se arma solo: se dibuja la grilla, y al ritmo caen en sus celdas un número enorme, el título, una regla gruesa, etiquetas chicas y un círculo de color. Después todo viaja a una segunda composición y sale.",
+      "duracion": 165,
+      "cuadroRepresentativo": 70,
+      "paleta": "rojo-negro",
+      "sonidos": [
+        "tick",
+        "hit",
+        "swoosh",
+        "click",
+        "pop",
+        "whoosh"
+      ],
+      "tags": [
+        "afiche",
+        "suizo",
+        "grilla",
+        "número",
+        "editorial",
+        "layout"
+      ],
+      "props": {
+        "number": {
+          "porDefecto": "26",
+          "descripcion": "El número grande (una fecha, una edición, un precio). De 1 a 4 cifras queda enorme; también acepta letras."
+        },
+        "title": {
+          "porDefecto": "Ciclo de afiches",
+          "descripcion": "El título, en mayúsculas. Se parte en renglones solo y se achica para entrar en su celda."
+        },
+        "labels": {
+          "porDefecto": [
+            "Estudio Sol",
+            "Sala 3",
+            "Viernes 21 h"
+          ],
+          "descripcion": "Etiquetas chicas numeradas (hasta 4): lugar, hora, autor. Cortas se leen mejor."
+        },
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Pulsos por minuto: cada pieza cae en un pulso y el cambio de composición también."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan un golpe con el número, clics y tics con cada pieza, un pop con el círculo y un swoosh al reacomodarse."
+        }
+      },
+      "consejos": [
+        "Ideal para anunciar una fecha o una edición: el número manda y el resto acompaña.",
+        "Con un bpm más lento dale más duración: el armado ocupa unos 6 pulsos y medio antes de salir.",
+        "En paletas multicolor el círculo, la regla y los índices toman acentos distintos."
+      ],
+      "codigo": "src/elements/kinetic/PosterGrid.tsx",
+      "exporta": [
+        "PosterGrid",
+        "posterGridEntry"
+      ],
+      "vistaPrevia": "docs/previews/kin-poster-grid.jpg"
+    },
+    {
+      "id": "kin-tunnel",
+      "categoria": "kinetic",
+      "titulo": "Túnel de palabras",
+      "descripcion": "Viajás por un túnel de marcos: cada palabra viene desde el fondo, calada y tenue, se rellena al llegar frente a cámara en el pulso y después pasa a través de la cámara. La siguiente ya viene detrás.",
+      "duracion": 180,
+      "cuadroRepresentativo": 52,
+      "paleta": "cinetica",
+      "sonidos": [
+        "swish-up",
+        "tick",
+        "whoosh",
+        "hit"
+      ],
+      "tags": [
+        "túnel",
+        "profundidad",
+        "3d",
+        "velocidad",
+        "palabras",
+        "viaje"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "Más rápido que la luz",
+          "descripcion": "La frase. Va una palabra por vez, en mayúsculas; las cortas se ven enormes."
+        },
+        "beatsPerWord": {
+          "porDefecto": 2,
+          "descripcion": "Pulsos que cada palabra se queda frente a cámara (de 1 a 4)."
+        },
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Pulsos por minuto: cada palabra aterriza en un pulso."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan un tic al llegar cada palabra, un whoosh al pasar por la cámara y un golpe con la última."
+        }
+      },
+      "consejos": [
+        "Calculá la duración: palabras × pulsos por palabra × 1800 ÷ bpm cuadros, y sumale unos 40. Si no entra, se acelera sola.",
+        "Con 1 pulso por palabra queda frenético; con 2 o 3 se lee tranquilo.",
+        "En cinetica, neon o aura cada palabra y cada marco toman un acento distinto."
+      ],
+      "codigo": "src/elements/kinetic/Tunnel.tsx",
+      "exporta": [
+        "Tunnel",
+        "tunnelEntry"
+      ],
+      "vistaPrevia": "docs/previews/kin-tunnel.jpg"
+    },
+    {
+      "id": "kin-slices",
+      "categoria": "kinetic",
+      "titulo": "Rebanadas",
+      "descripcion": "Una palabra enorme cortada en tiras horizontales que entran disparadas desde lados alternados, frenan casi alineadas y en el pulso se juntan de golpe. Después, cada tanto, una tira da un tirón.",
+      "duracion": 120,
+      "cuadroRepresentativo": 26,
+      "paleta": "lima-negro",
+      "sonidos": [
+        "whoosh",
+        "swoosh",
+        "impact",
+        "tick",
+        "whoosh-reverse"
+      ],
+      "tags": [
+        "cortes",
+        "tiras",
+        "slices",
+        "golpe",
+        "glitch",
+        "título"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "Precisión",
+          "descripcion": "La palabra (va en mayúsculas). Una o dos palabras; en vertical se apilan."
+        },
+        "subtitle": {
+          "porDefecto": "Cada corte cuenta",
+          "descripcion": "Renglón chico debajo, en mono. Dejalo vacío para ocultarlo."
+        },
+        "slices": {
+          "porDefecto": 4,
+          "descripcion": "En cuántas tiras se corta la palabra (de 3 a 5)."
+        },
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Pulsos por minuto: las tiras se juntan en el segundo pulso y los tirones caen cada dos."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el whoosh de entrada, el golpe al juntarse, un tic con el subtítulo y el whoosh de salida."
+        }
+      },
+      "consejos": [
+        "Funciona mejor con una palabra de 5 a 10 letras: las tiras se leen como un solo bloque.",
+        "Con 3 tiras el golpe es más contundente; con 5 se ve más mecánico.",
+        "En paletas multicolor cada tira entra con un acento y se vuelve tinta al juntarse."
+      ],
+      "codigo": "src/elements/kinetic/Slices.tsx",
+      "exporta": [
+        "Slices",
+        "slicesEntry"
+      ],
+      "vistaPrevia": "docs/previews/kin-slices.jpg"
+    },
+    {
+      "id": "kin-beat-lyrics",
+      "categoria": "kinetic",
+      "titulo": "Letra al ritmo",
+      "descripcion": "Video de letra: cada frase se arma palabra por palabra en el pulso, mezclando tamaños, pesos y fuentes; las palabras clave caen grandes sobre un bloque. Cada frase se ubica distinto y le deja lugar a la siguiente.",
+      "duracion": 165,
+      "cuadroRepresentativo": 80,
+      "paleta": "naranja-tinta",
+      "sonidos": [
+        "tick",
+        "hit"
+      ],
+      "tags": [
+        "letra",
+        "lyrics",
+        "canción",
+        "ritmo",
+        "música",
+        "karaoke"
+      ],
+      "props": {
+        "lines": {
+          "porDefecto": [
+            "Bajá la luz",
+            "subí el ritmo",
+            "que la noche brille"
+          ],
+          "descripcion": "Las frases, una por renglón. Cada una se arma sola y se va antes de la siguiente."
+        },
+        "highlight": {
+          "porDefecto": [
+            "ritmo",
+            "brille"
+          ],
+          "descripcion": "Palabras que caen grandes sobre un bloque de color (una por frase queda mejor)."
+        },
+        "wordsPerBeat": {
+          "porDefecto": 2,
+          "descripcion": "Cuántas palabras entran por pulso: 1, 2 o 4."
+        },
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Pulsos por minuto de la canción: las palabras caen en el pulso y en sus mitades."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un tic con cada palabra y un golpe con las destacadas."
+        }
+      },
+      "consejos": [
+        "Poné el bpm de tu canción y arrancá el elemento justo en un pulso: todo cae a tiempo.",
+        "Cada frase dura sus palabras ÷ palabras por pulso, redondeado, más un pulso de respiro.",
+        "Las palabras de hasta 3 letras (la, el, que) se apilan chiquitas al costado de la siguiente."
+      ],
+      "codigo": "src/elements/kinetic/BeatLyrics.tsx",
+      "exporta": [
+        "BeatLyrics",
+        "beatLyricsEntry"
+      ],
+      "vistaPrevia": "docs/previews/kin-beat-lyrics.jpg"
+    },
+    {
+      "id": "kin-flip-words",
+      "categoria": "kinetic",
+      "titulo": "Rolodex 3D",
+      "descripcion": "Las palabras están en las caras de un tambor que gira sobre el eje X: en cada pulso da un giro con un clic, como un rolodex, y se ven las caras de arriba y de abajo en perspectiva. Tiene ranura, etiqueta y contador.",
+      "duracion": 150,
+      "cuadroRepresentativo": 62,
+      "paleta": "blanco-negro",
+      "sonidos": [
+        "whoosh",
+        "click",
+        "whoosh-reverse"
+      ],
+      "tags": [
+        "rolodex",
+        "3d",
+        "tambor",
+        "palabras",
+        "giro",
+        "lista"
+      ],
+      "props": {
+        "label": {
+          "porDefecto": "Hoy toca",
+          "descripcion": "Texto chico arriba del tambor. Dejalo vacío para ocultarlo."
+        },
+        "words": {
+          "porDefecto": [
+            "Diseñar",
+            "Animar",
+            "Probar",
+            "Lanzar"
+          ],
+          "descripcion": "Las palabras del tambor, en orden (van en mayúsculas). Todas comparten el tamaño de la más larga."
+        },
+        "beatsPerWord": {
+          "porDefecto": 2,
+          "descripcion": "Pulsos que se queda cada palabra antes del siguiente giro."
+        },
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Pulsos por minuto: cada giro hace clic justo en el pulso."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el whoosh al entrar y salir y un clic en cada giro."
+        }
+      },
+      "consejos": [
+        "Palabras de largo parecido quedan mejor: el tamaño lo marca la más larga.",
+        "Calculá la duración: palabras × pulsos por palabra × 1800 ÷ bpm cuadros, y sumale unos 40.",
+        "Con 1 pulso por palabra queda una ruleta rápida; con 2 o más se lee cada una."
+      ],
+      "codigo": "src/elements/kinetic/FlipWords.tsx",
+      "exporta": [
+        "FlipWords",
+        "flipWordsEntry"
+      ],
+      "vistaPrevia": "docs/previews/kin-flip-words.jpg"
+    },
+    {
+      "id": "kin-fill",
+      "categoria": "kinetic",
+      "titulo": "Relleno líquido",
+      "descripcion": "Una palabra enorme, solo contorno, se llena de líquido desde abajo: sube un escalón por pulso, con la superficie ondulada que se agita en cada subida y burbujas adentro de las letras. Llena queda sólida, con un golpe, y al final se vacía.",
+      "duracion": 120,
+      "cuadroRepresentativo": 46,
+      "paleta": "aura",
+      "sonidos": [
+        "swish-up",
+        "pop",
+        "hit",
+        "whoosh-reverse"
+      ],
+      "tags": [
+        "relleno",
+        "líquido",
+        "ola",
+        "carga",
+        "progreso",
+        "contorno"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "Energía",
+          "descripcion": "La palabra (va en mayúsculas). Una o dos palabras cortas quedan mejor."
+        },
+        "steps": {
+          "porDefecto": 4,
+          "descripcion": "En cuántos pulsos se llena (de 1 a 8): sube un escalón por pulso."
+        },
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Pulsos por minuto: el líquido sube en cada pulso."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan un pop en cada subida, un golpe al llenarse y un whoosh al vaciarse."
+        }
+      },
+      "consejos": [
+        "Sirve como barra de carga con onda: una palabra que se llena al ritmo.",
+        "Con más pasos (6 a 8) dale más duración: cada paso es un pulso.",
+        "En aura, cinetica o neon el líquido toma dos acentos, uno por ola."
+      ],
+      "codigo": "src/elements/kinetic/Fill.tsx",
+      "exporta": [
+        "Fill",
+        "fillEntry"
+      ],
+      "vistaPrevia": "docs/previews/kin-fill.jpg"
+    },
+    {
+      "id": "kin-video-type",
+      "categoria": "kinetic",
+      "titulo": "Video dentro del texto",
+      "descripcion": "Una palabra gigante hace de ventana: el video (children) solo se ve adentro de las letras, que crecen al ritmo y respiran en cada pulso. Al final la cámara se mete por el palo más grueso de una letra hasta que el video llena el cuadro.",
+      "duracion": 150,
+      "cuadroRepresentativo": 60,
+      "paleta": "crema-tinta",
+      "sonidos": [
+        "swish-up",
+        "tick",
+        "whoosh",
+        "hit"
+      ],
+      "tags": [
+        "video",
+        "máscara",
+        "texto",
+        "ventana",
+        "zoom",
+        "intro"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "Mirá",
+          "descripcion": "La palabra ventana (va en mayúsculas). Corta y gruesa deja ver más video: de 3 a 7 letras."
+        },
+        "subtitle": {
+          "porDefecto": "Reel de Estudio Sol",
+          "descripcion": "Renglón chico debajo de la palabra; se va antes del zoom. Vacío para ocultarlo."
+        },
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Pulsos por minuto: las letras crecen en medios pulsos y la palabra late en cada pulso."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan la subida de las letras, un tic con el subtítulo, el whoosh del zoom y un golpe al llenar el cuadro."
+        }
+      },
+      "consejos": [
+        "Poné tu video como children: <VideoType text=\"Mirá\">…tu video…</VideoType>. En la vitrina se ve una cámara de prueba.",
+        "El zoom termina 26 cuadros antes del final: encadená tu video a pantalla completa justo después.",
+        "Palabras de letras gruesas y pocas (MIRÁ, VER, HOY) muestran más video que las largas."
+      ],
+      "codigo": "src/elements/kinetic/VideoType.tsx",
+      "exporta": [
+        "VideoType",
+        "videoTypeEntry"
+      ],
+      "vistaPrevia": "docs/previews/kin-video-type.jpg"
     },
     {
       "id": "ov-tag",
@@ -3167,6 +5259,768 @@
         "polaroidStackEntry"
       ],
       "vistaPrevia": "docs/previews/fr-polaroid-stack.jpg"
+    },
+    {
+      "id": "fx-film-grain",
+      "categoria": "fx",
+      "titulo": "Grano de película",
+      "descripcion": "Grano de película que cambia en cada cuadro, con un parpadeo suave de exposición y viñeta opcional, en los colores de la paleta. Va encima de la toma, o solo con fondo transparente para usarlo en cualquier editor.",
+      "duracion": 120,
+      "cuadroRepresentativo": 75,
+      "paleta": "blanco-negro",
+      "sonidos": [],
+      "tags": [
+        "grano",
+        "película",
+        "film",
+        "textura",
+        "viñeta",
+        "analógico",
+        "overlay"
+      ],
+      "props": {
+        "intensity": {
+          "porDefecto": 0.5,
+          "descripcion": "Cantidad de grano, de 0 a 1. Entre 0,3 y 0,6 queda natural; más, sucio y gastado."
+        },
+        "size": {
+          "porDefecto": 1,
+          "descripcion": "Tamaño del grano: 1 = fino (35 mm), 2 = grueso (16 mm)."
+        },
+        "flicker": {
+          "porDefecto": 0.5,
+          "descripcion": "Parpadeo de exposición, de 0 a 1 (0 = estable)."
+        },
+        "vignette": {
+          "porDefecto": 0.5,
+          "descripcion": "Esquinas oscurecidas, de 0 a 1 (0 = sin viñeta)."
+        },
+        "seed": {
+          "porDefecto": 0,
+          "descripcion": "Semilla del grano: cambiala para que dos clips no tengan el mismo ruido."
+        }
+      },
+      "consejos": [
+        "Envolvé tu toma: <FilmGrain intensity={0.5}><OffthreadVideo src={…} /></FilmGrain>. El grano va arriba y la toma abajo.",
+        "Exportalo solo con fondo transparente (\"transparent\": true y ProRes 4444) y ponelo arriba de todo en CapCut o Premiere; en modo Superponer queda todavía más fílmico.",
+        "Sumá fx-dust para un look de película vieja, o usalo suave encima de fondos con degradé para disimular el banding."
+      ],
+      "codigo": "src/elements/fx/FilmGrain.tsx",
+      "exporta": [
+        "FilmGrain",
+        "filmGrainEntry"
+      ],
+      "vistaPrevia": "docs/previews/fx-film-grain.jpg"
+    },
+    {
+      "id": "fx-light-leak",
+      "categoria": "fx",
+      "titulo": "Filtraciones de luz",
+      "descripcion": "Manchas de luz suaves que entran por los bordes, se deslizan y se apagan, como en un rollo de película velado. Suman luz en los colores de la paleta. Van encima de la toma, o solas con fondo transparente.",
+      "duracion": 180,
+      "cuadroRepresentativo": 120,
+      "paleta": "naranja-tinta",
+      "sonidos": [],
+      "tags": [
+        "luz",
+        "light leak",
+        "película",
+        "velado",
+        "cálido",
+        "overlay",
+        "analógico"
+      ],
+      "props": {
+        "intensity": {
+          "porDefecto": 1,
+          "descripcion": "Fuerza de la luz, de 0 a 1. Con 0,4 queda sutil; con 1, quema los bordes."
+        },
+        "speed": {
+          "porDefecto": 1,
+          "descripcion": "Qué tan rápido entran, se mueven y se apagan las manchas (1 = normal, 0,5 = calmo, 2 = nervioso)."
+        },
+        "seed": {
+          "porDefecto": 2,
+          "descripcion": "Semilla: cambia por dónde entra cada mancha y cuándo."
+        }
+      },
+      "consejos": [
+        "Envolvé tu toma: <LightLeak intensity={0.7}><OffthreadVideo src={…} /></LightLeak>. La luz se suma en modo pantalla: nunca oscurece la imagen.",
+        "Para usarlo en CapCut o Premiere, exportalo con fondo transparente y poné la capa en modo Trama o Pantalla (Screen).",
+        "Queda muy bien en cortes lentos, intros de vlogs y videos de viaje; combinalo con fx-film-grain. En paletas multi toma los acentos más cálidos."
+      ],
+      "codigo": "src/elements/fx/LightLeak.tsx",
+      "exporta": [
+        "LightLeak",
+        "lightLeakEntry"
+      ],
+      "vistaPrevia": "docs/previews/fx-light-leak.jpg"
+    },
+    {
+      "id": "fx-dust",
+      "categoria": "fx",
+      "titulo": "Polvo y rayas",
+      "descripcion": "Suciedad de película vieja: motas de polvo y pelusas que cambian en cada cuadro, pelos que se enganchan unos cuadros y rayas verticales que titilan, en los colores de la paleta. Va encima de la toma, o sola con fondo transparente.",
+      "duracion": 120,
+      "cuadroRepresentativo": 64,
+      "paleta": "crema-tinta",
+      "sonidos": [],
+      "tags": [
+        "polvo",
+        "rayas",
+        "película vieja",
+        "suciedad",
+        "film",
+        "overlay",
+        "analógico"
+      ],
+      "props": {
+        "density": {
+          "porDefecto": 0.6,
+          "descripcion": "Cuánta suciedad aparece por cuadro, de 0 a 1."
+        },
+        "scratches": {
+          "porDefecto": 2,
+          "descripcion": "Cuántas rayas verticales puede haber a la vez, de 0 a 4."
+        },
+        "hairs": {
+          "porDefecto": true,
+          "descripcion": "Si cada tanto aparece un pelo enganchado en la ventanilla del proyector."
+        },
+        "seed": {
+          "porDefecto": 0,
+          "descripcion": "Semilla: cambia dónde cae cada mota y cada raya."
+        }
+      },
+      "consejos": [
+        "Envolvé tu toma: <Dust density={0.5}><OffthreadVideo src={…} /></Dust>, o exportalo solo con fondo transparente para ponerlo arriba de todo en tu editor.",
+        "Con fx-film-grain y fx-color-grade en «lavado» o «noir» arma un look de película de archivo completo.",
+        "Para algo sutil bajá density a 0,2 y dejá una sola raya; con density 1 queda como un rollo maltratado."
+      ],
+      "codigo": "src/elements/fx/Dust.tsx",
+      "exporta": [
+        "Dust",
+        "dustEntry"
+      ],
+      "vistaPrevia": "docs/previews/fx-dust.jpg"
+    },
+    {
+      "id": "fx-duotone",
+      "categoria": "fx",
+      "titulo": "Duotono",
+      "descripcion": "Pasa la toma a dos colores de la paleta: las sombras toman el oscuro y las luces el claro, el look binario de afiche. En las paletas multi podés elegir un par de acentos. La toma va adentro.",
+      "duracion": 120,
+      "cuadroRepresentativo": 80,
+      "paleta": "violeta-crema",
+      "sonidos": [],
+      "tags": [
+        "duotono",
+        "duotone",
+        "dos colores",
+        "afiche",
+        "look",
+        "color"
+      ],
+      "props": {
+        "pair": {
+          "porDefecto": 0,
+          "descripcion": "Par de colores: 0 = fondo y figura de la paleta; 1, 2 o 3 = pares de acentos, del más contrastado al menos (solo en paletas multi)."
+        },
+        "contrast": {
+          "porDefecto": 0.4,
+          "descripcion": "Contraste extra, de 0 a 1: con 0 la toma queda suave; con 1, casi gráfica."
+        },
+        "amount": {
+          "porDefecto": 1,
+          "descripcion": "Cuánto efecto, de 0 a 1: con 0,6 se ve la toma original teñida."
+        }
+      },
+      "consejos": [
+        "Envolvé tu toma: <Duotone><OffthreadVideo src={…} /></Duotone>. Para un antes y después, pasale reveal de 0 a 1 y aparece una línea que divide.",
+        "Funciona mejor con tomas de buen contraste: siluetas, retratos con luz de costado, ciudad. Si queda plano, subí contrast.",
+        "En aura, cinetica o neon probá pair 1, 2 y 3: cada par de acentos da un look distinto. Con texto encima, usá la figura de la paleta para que combine."
+      ],
+      "codigo": "src/elements/fx/Duotone.tsx",
+      "exporta": [
+        "Duotone",
+        "duotoneEntry"
+      ],
+      "vistaPrevia": "docs/previews/fx-duotone.jpg"
+    },
+    {
+      "id": "fx-binary",
+      "categoria": "fx",
+      "titulo": "Umbral binario",
+      "descripcion": "Corta la toma en exactamente dos colores de la paleta, como un esténcil o un afiche serigrafiado. El umbral puede ir y venir despacio para que las formas respiren. La toma va adentro.",
+      "duracion": 150,
+      "cuadroRepresentativo": 96,
+      "paleta": "azul-blanco",
+      "sonidos": [],
+      "tags": [
+        "umbral",
+        "threshold",
+        "esténcil",
+        "afiche",
+        "dos colores",
+        "binario",
+        "look"
+      ],
+      "props": {
+        "threshold": {
+          "porDefecto": 0.62,
+          "descripcion": "Brillo donde el oscuro pasa a claro, de 0 a 1. Más alto = más superficie oscura."
+        },
+        "sweep": {
+          "porDefecto": 0.12,
+          "descripcion": "Cuánto va y viene el umbral, de 0 a 0,4. Con 0 queda quieto."
+        },
+        "sweepSeconds": {
+          "porDefecto": 4,
+          "descripcion": "Segundos que tarda el umbral en ir y volver."
+        },
+        "smooth": {
+          "porDefecto": 0.35,
+          "descripcion": "Simplifica la imagen antes del corte, de 0 a 1: más alto da manchas limpias tipo afiche; 0 conserva el detalle fino."
+        },
+        "pair": {
+          "porDefecto": 0,
+          "descripcion": "Par de colores: 0 = fondo y figura de la paleta; 1, 2 o 3 = pares de acentos (solo en paletas multi)."
+        }
+      },
+      "consejos": [
+        "Envolvé tu toma: <Binary threshold={0.55}><OffthreadVideo src={…} /></Binary>. Ajustá threshold hasta que la cara o el objeto principal se lea bien.",
+        "Con sweep en 0,2 y una música lenta las formas respiran; para un corte en seco al ritmo, combinalo con fx-strobe.",
+        "En tomas con mucho ruido o textura subí smooth: las manchas quedan limpias y gráficas."
+      ],
+      "codigo": "src/elements/fx/Binary.tsx",
+      "exporta": [
+        "Binary",
+        "binaryEntry"
+      ],
+      "vistaPrevia": "docs/previews/fx-binary.jpg"
+    },
+    {
+      "id": "fx-color-grade",
+      "categoria": "fx",
+      "titulo": "Looks de color",
+      "descripcion": "Cinco looks de color para la toma: cálido, frío, cine (sombras verde azuladas y luces ámbar), lavado y noir en blanco y negro, con un toque opcional de los colores de la paleta. La toma va adentro.",
+      "duracion": 120,
+      "cuadroRepresentativo": 80,
+      "paleta": "cinetica",
+      "sonidos": [],
+      "tags": [
+        "color",
+        "look",
+        "grading",
+        "cálido",
+        "frío",
+        "cine",
+        "noir",
+        "lavado",
+        "LUT"
+      ],
+      "props": {
+        "look": {
+          "porDefecto": "cine",
+          "descripcion": "El look: «calido», «frio», «cine», «lavado» (negros levantados, poco color) o «noir» (blanco y negro con mucho contraste)."
+        },
+        "amount": {
+          "porDefecto": 1,
+          "descripcion": "Cuánto look, de 0 a 1: con 0,5 queda a mitad de camino del original."
+        },
+        "tint": {
+          "porDefecto": 0.2,
+          "descripcion": "Cuánto se tiñen las sombras con el color oscuro de la paleta y las luces con el claro, de 0 a 1. Con 0 el look es neutro."
+        }
+      },
+      "consejos": [
+        "Envolvé tu toma: <ColorGrade look=\"cine\"><OffthreadVideo src={…} /></ColorGrade>. Usá el mismo look en todas las tomas para que el video se sienta parejo.",
+        "«lavado» y «noir» combinan con fx-film-grain y fx-dust para un look de archivo; «cine» queda bien con fx-cine-bars.",
+        "Para comparar, pasale reveal de 0 a 1: la línea separa la toma original del look."
+      ],
+      "codigo": "src/elements/fx/ColorGrade.tsx",
+      "exporta": [
+        "COLOR_LOOKS",
+        "ColorGrade",
+        "colorGradeEntry"
+      ],
+      "vistaPrevia": "docs/previews/fx-color-grade.jpg"
+    },
+    {
+      "id": "fx-rgb-split",
+      "categoria": "fx",
+      "titulo": "Aberración cromática",
+      "descripcion": "Separa los canales rojo, verde y azul de la toma como un lente barato: nada en el centro y bordes de color que crecen hacia las esquinas. Fija o latiendo al ritmo. La toma va adentro.",
+      "duracion": 120,
+      "cuadroRepresentativo": 60,
+      "paleta": "neon",
+      "sonidos": [],
+      "tags": [
+        "aberración",
+        "rgb",
+        "glitch",
+        "lente",
+        "ritmo",
+        "música",
+        "look"
+      ],
+      "props": {
+        "amount": {
+          "porDefecto": 18,
+          "descripcion": "Cuánto se separan los colores en las esquinas, en u (el centro nunca se separa). Entre 8 y 24 queda bien."
+        },
+        "mode": {
+          "porDefecto": "ritmo",
+          "descripcion": "«fijo»: siempre igual; «ritmo»: late en cada golpe."
+        },
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Golpes por minuto para el modo «ritmo»."
+        },
+        "offset": {
+          "porDefecto": 0.5,
+          "descripcion": "Segundo del primer golpe, para alinearlo con la música."
+        }
+      },
+      "consejos": [
+        "Envolvé tu toma: <RgbSplit mode=\"ritmo\" bpm={128}><OffthreadVideo src={…} /></RgbSplit>. Con offset alineás el primer golpe con la música.",
+        "Se nota más en bordes con contraste: texto, interfaces, luces. En una cara, con amount 8 alcanza.",
+        "Combinalo con fx-zoom-punch o fx-strobe en los mismos golpes para un video musical."
+      ],
+      "codigo": "src/elements/fx/RgbSplit.tsx",
+      "exporta": [
+        "RgbSplit",
+        "rgbSplitEntry"
+      ],
+      "vistaPrevia": "docs/previews/fx-rgb-split.jpg"
+    },
+    {
+      "id": "fx-glow",
+      "categoria": "fx",
+      "titulo": "Brillo",
+      "descripcion": "Hace brillar las partes claras de la toma: se desenfocan en un halo suave y se suman encima, como la luz que se derrama en un lente. El halo puede tomar un color de la paleta. La toma va adentro.",
+      "duracion": 120,
+      "cuadroRepresentativo": 80,
+      "paleta": "aura",
+      "sonidos": [],
+      "tags": [
+        "brillo",
+        "glow",
+        "bloom",
+        "halo",
+        "luz",
+        "soñado",
+        "look"
+      ],
+      "props": {
+        "threshold": {
+          "porDefecto": 0.5,
+          "descripcion": "Desde qué brillo empieza a brillar, de 0 a 1. Más bajo, brilla más de la imagen; más alto, solo las luces."
+        },
+        "radius": {
+          "porDefecto": 26,
+          "descripcion": "Tamaño del halo, en u. Entre 12 y 36 queda bien."
+        },
+        "strength": {
+          "porDefecto": 1.3,
+          "descripcion": "Fuerza del brillo, de 0 a 2."
+        },
+        "tint": {
+          "porDefecto": 0.3,
+          "descripcion": "Cuánto toma el halo el color de la paleta, de 0 a 1 (0 = los colores de la toma)."
+        },
+        "accent": {
+          "porDefecto": 0,
+          "descripcion": "En paletas multi, qué acento usa el halo (0, 1, 2…). En las dúo usa el color claro."
+        }
+      },
+      "consejos": [
+        "Envolvé tu toma: <Glow><OffthreadVideo src={…} /></Glow>. Para un antes y después, pasale reveal de 0 a 1.",
+        "Luce sobre fondos oscuros con luces, neones, pantallas o texto claro. En una toma muy clara subí threshold a 0,7 o más para que no se lave toda.",
+        "Con tint en 0 el halo respeta los colores de la toma; con 0,6 o más, todo brilla del color de la paleta."
+      ],
+      "codigo": "src/elements/fx/Glow.tsx",
+      "exporta": [
+        "Glow",
+        "glowEntry"
+      ],
+      "vistaPrevia": "docs/previews/fx-glow.jpg"
+    },
+    {
+      "id": "fx-vhs",
+      "categoria": "fx",
+      "titulo": "VHS",
+      "descripcion": "Look de cinta VHS: el color se corre y se desfasa, la imagen tiembla de costado, una franja de líneas rotas baja cada tanto y abajo se deshilacha el borde. Suma líneas de barrido, nieve y el texto en pantalla con PLAY, fecha y hora. La toma va adentro.",
+      "duracion": 150,
+      "cuadroRepresentativo": 84,
+      "paleta": "amarillo-negro",
+      "sonidos": [],
+      "tags": [
+        "vhs",
+        "cinta",
+        "retro",
+        "noventas",
+        "analógico",
+        "glitch",
+        "look"
+      ],
+      "props": {
+        "intensity": {
+          "porDefecto": 0.75,
+          "descripcion": "Qué tan gastada se ve la cinta, de 0 a 1."
+        },
+        "label": {
+          "porDefecto": "PLAY",
+          "descripcion": "Texto de arriba a la izquierda, al lado del triángulo de play. Vacío lo oculta."
+        },
+        "date": {
+          "porDefecto": "14 MAR 1996",
+          "descripcion": "Fecha de abajo a la izquierda (inventala). Vacío la oculta."
+        },
+        "time": {
+          "porDefecto": "21:45:07",
+          "descripcion": "Hora debajo de la fecha; si es hh:mm:ss avanza cada segundo. Vacío la oculta."
+        },
+        "seed": {
+          "porDefecto": 0,
+          "descripcion": "Semilla del ruido: cambiala para que dos clips no tiemblen igual."
+        }
+      },
+      "consejos": [
+        "Envolvé tu toma: <Vhs><OffthreadVideo src={…} /></Vhs>. Para recuerdos o un flashback, con intensity 0,5 alcanza.",
+        "Cambiá label por «REW» o «PAUSA» y poné tu propia fecha; dejá los textos vacíos si querés solo la textura.",
+        "Queda mejor con tomas de cámara en mano y colores cálidos. Sumá fx-film-grain suave si querés todavía más textura."
+      ],
+      "codigo": "src/elements/fx/Vhs.tsx",
+      "exporta": [
+        "Vhs",
+        "vhsEntry"
+      ],
+      "vistaPrevia": "docs/previews/fx-vhs.jpg"
+    },
+    {
+      "id": "fx-crt",
+      "categoria": "fx",
+      "titulo": "Monitor CRT",
+      "descripcion": "Convierte la toma en un monitor de tubo: vidrio curvo con esquinas redondeadas, líneas de barrido, la trama de fósforo rojo, verde y azul, un brillo suave, parpadeo y el reflejo del vidrio. La toma va adentro.",
+      "duracion": 120,
+      "cuadroRepresentativo": 80,
+      "paleta": "menta-tinta",
+      "sonidos": [],
+      "tags": [
+        "crt",
+        "monitor",
+        "tubo",
+        "retro",
+        "líneas",
+        "pantalla",
+        "look"
+      ],
+      "props": {
+        "amount": {
+          "porDefecto": 0.85,
+          "descripcion": "Fuerza del look de tubo (líneas, brillo, bordes oscuros), de 0 a 1."
+        },
+        "curvature": {
+          "porDefecto": 0.5,
+          "descripcion": "Qué tan curvo es el vidrio, de 0 a 1 (0 = pantalla plana)."
+        },
+        "mask": {
+          "porDefecto": 0.5,
+          "descripcion": "Trama de fósforo rojo, verde y azul, de 0 a 1. Se aprecia mejor al ver el video en grande."
+        },
+        "flicker": {
+          "porDefecto": 0.4,
+          "descripcion": "Parpadeo y franja de refresco que baja, de 0 a 1."
+        }
+      },
+      "consejos": [
+        "Envolvé tu toma: <Crt><OffthreadVideo src={…} /></Crt>. Con grabaciones de pantalla, terminales o videojuegos queda perfecto.",
+        "Las líneas y la trama son finas a propósito: en las vistas previas chicas se esconden para no hacer moiré, pero en el video final (1080p o 4K) se ven.",
+        "Bajá curvature a 0,2 para un monitor moderno, o subila a 1 para un televisor viejo. El borde toma el color oscuro de la paleta."
+      ],
+      "codigo": "src/elements/fx/Crt.tsx",
+      "exporta": [
+        "Crt",
+        "crtEntry"
+      ],
+      "vistaPrevia": "docs/previews/fx-crt.jpg"
+    },
+    {
+      "id": "fx-camera-shake",
+      "categoria": "fx",
+      "titulo": "Temblor de cámara",
+      "descripcion": "Mueve la toma como una cámara en mano, o la sacude en los segundos que marques, como un golpe o una explosión, con un desenfoque breve en la dirección del movimiento. La toma se agranda apenas lo justo para que nunca se vean los bordes. La toma va adentro.",
+      "duracion": 150,
+      "cuadroRepresentativo": 43,
+      "paleta": "lima-negro",
+      "sonidos": [],
+      "tags": [
+        "temblor",
+        "shake",
+        "cámara en mano",
+        "golpe",
+        "impacto",
+        "movimiento"
+      ],
+      "props": {
+        "mode": {
+          "porDefecto": "ambos",
+          "descripcion": "«mano»: la deriva suave de una cámara en mano; «golpes»: sacudidas en cada golpe; «ambos»: las dos cosas."
+        },
+        "intensity": {
+          "porDefecto": 0.6,
+          "descripcion": "Fuerza del movimiento, de 0 a 1. Más fuerza agranda un poco más la toma para cubrir los bordes."
+        },
+        "hits": {
+          "porDefecto": [
+            1.4,
+            2.6,
+            3.8
+          ],
+          "descripcion": "Segundos donde la cámara recibe un golpe, por ejemplo [1.4, 2.6]. Se ignoran en el modo «mano»."
+        },
+        "blur": {
+          "porDefecto": 0.6,
+          "descripcion": "Desenfoque de movimiento en los golpes, de 0 a 1."
+        },
+        "seed": {
+          "porDefecto": 0,
+          "descripcion": "Semilla del movimiento: cambiala para que dos clips no se muevan igual."
+        }
+      },
+      "consejos": [
+        "Envolvé tu toma: <CameraShake mode=\"golpes\" hits={[2, 3.5]}><OffthreadVideo src={…} /></CameraShake>. Marcá los golpes donde pega el bombo o el corte.",
+        "Para que una toma de trípode parezca filmada en mano, usá mode «mano» con intensity entre 0,3 y 0,5.",
+        "Combinalo con fx-zoom-punch o fx-strobe en los mismos segundos para impactos de video musical."
+      ],
+      "codigo": "src/elements/fx/CameraShake.tsx",
+      "exporta": [
+        "CameraShake",
+        "cameraShakeEntry"
+      ],
+      "vistaPrevia": "docs/previews/fx-camera-shake.jpg"
+    },
+    {
+      "id": "fx-zoom-punch",
+      "categoria": "fx",
+      "titulo": "Zoom de golpe",
+      "descripcion": "Acerca la toma de golpe hacia un punto en los segundos que marques, la sostiene y vuelve suave, con un desenfoque radial breve en el movimiento. Seco o suave, con el zoom que quieras. La toma va adentro.",
+      "duracion": 150,
+      "cuadroRepresentativo": 30,
+      "paleta": "rojo-negro",
+      "sonidos": [],
+      "tags": [
+        "zoom",
+        "golpe",
+        "punch",
+        "ritmo",
+        "énfasis",
+        "movimiento"
+      ],
+      "props": {
+        "hits": {
+          "porDefecto": [
+            1,
+            2.3,
+            3.6
+          ],
+          "descripcion": "Segundos donde entra cada zoom, por ejemplo [1, 2.3]. Marcalos en los golpes de la música o en el remate de una frase."
+        },
+        "zoom": {
+          "porDefecto": 1.3,
+          "descripcion": "Cuánto se acerca: 1,3 = 30 % más cerca. Entre 1,15 y 1,6 queda bien."
+        },
+        "focus": {
+          "porDefecto": {
+            "x": 0.5,
+            "y": 0.38
+          },
+          "descripcion": "Punto hacia donde va el zoom, de 0 a 1 desde arriba a la izquierda: { x: 0.5, y: 0.38 } es una cara centrada."
+        },
+        "hold": {
+          "porDefecto": 0.45,
+          "descripcion": "Segundos que se queda cerca antes de volver."
+        },
+        "ease": {
+          "porDefecto": "seco",
+          "descripcion": "«seco»: entra de golpe con un pequeño rebote; «suave»: entra en un instante con aceleración."
+        },
+        "blur": {
+          "porDefecto": 0.7,
+          "descripcion": "Desenfoque radial en los movimientos rápidos, de 0 a 1."
+        }
+      },
+      "consejos": [
+        "Envolvé tu toma: <ZoomPunch hits={[1.2, 2.8]} focus={{ x: 0.5, y: 0.35 }}><OffthreadVideo src={…} /></ZoomPunch>. Poné el foco en la cara o en lo que querés remarcar.",
+        "Para videos hablados, usá ease «suave», zoom 1,15 y hold largo (1 o 2 segundos): parece un cambio de plano.",
+        "Combinalo con fx-camera-shake o fx-strobe en los mismos segundos para un golpe más fuerte."
+      ],
+      "codigo": "src/elements/fx/ZoomPunch.tsx",
+      "exporta": [
+        "ZoomPunch",
+        "zoomPunchEntry"
+      ],
+      "vistaPrevia": "docs/previews/fx-zoom-punch.jpg"
+    },
+    {
+      "id": "fx-cine-bars",
+      "categoria": "fx",
+      "titulo": "Barras de cine",
+      "descripcion": "Dos barras del color de fondo de la paleta entran hasta dejar la imagen en formato de cine (2,39:1 por defecto), con una línea de subtítulo opcional. Va encima de la toma, o sola con fondo transparente para usarla en cualquier editor.",
+      "duracion": 150,
+      "cuadroRepresentativo": 75,
+      "paleta": "blanco-negro",
+      "sonidos": [],
+      "tags": [
+        "barras",
+        "cine",
+        "letterbox",
+        "cinemascope",
+        "subtítulo",
+        "overlay"
+      ],
+      "props": {
+        "ratio": {
+          "porDefecto": 2.39,
+          "descripcion": "Proporción de la imagen entre las barras: 2,39 = cinemascope; 2 = más alta; 1,85 = cine clásico. Si el cuadro es más ancho, las barras van a los costados. En vertical y cuadrado, las barras ocupan lo mismo que en 16:9."
+        },
+        "subtitle": {
+          "porDefecto": "Esa noche, el mar estaba quieto.",
+          "descripcion": "Subtítulo opcional al pie de la imagen. Vacío = sin subtítulo."
+        },
+        "exit": {
+          "porDefecto": true,
+          "descripcion": "Si las barras se van al final del clip."
+        }
+      },
+      "consejos": [
+        "Envolvé tu toma: <CineBars ratio={2.39}><OffthreadVideo src={…} /></CineBars>. Las barras entran solas al principio del clip.",
+        "Exportalas solas con fondo transparente (\"transparent\": true y ProRes 4444) y ponelas arriba de todo en CapCut o Premiere.",
+        "En vertical y cuadrado las barras ocupan la misma parte de la altura que en 16:9, así la imagen no queda como una tira finita y hay aire arriba y abajo para títulos."
+      ],
+      "codigo": "src/elements/fx/CineBars.tsx",
+      "exporta": [
+        "CineBars",
+        "cineBarsEntry"
+      ],
+      "vistaPrevia": "docs/previews/fx-cine-bars.jpg"
+    },
+    {
+      "id": "fx-flare",
+      "categoria": "fx",
+      "titulo": "Destello anamórfico",
+      "descripcion": "Una luz cruza el cuadro con la estela horizontal larga de los lentes anamórficos, un núcleo caliente, un velo suave y reflejos ovalados, en los colores de la paleta. Va encima de la toma, o solo con fondo transparente para usarlo en cualquier editor.",
+      "duracion": 120,
+      "cuadroRepresentativo": 48,
+      "paleta": "cian-negro",
+      "sonidos": [],
+      "tags": [
+        "destello",
+        "flare",
+        "anamórfico",
+        "luz",
+        "estela",
+        "cine",
+        "overlay"
+      ],
+      "props": {
+        "intensity": {
+          "porDefecto": 1,
+          "descripcion": "Brillo, de 0 a 1,5."
+        },
+        "y": {
+          "porDefecto": 0.32,
+          "descripcion": "Altura de la luz: 0 = arriba, 1 = abajo."
+        },
+        "direction": {
+          "porDefecto": "derecha",
+          "descripcion": "Hacia dónde viaja la luz: «derecha» o «izquierda»."
+        },
+        "delay": {
+          "porDefecto": 0.3,
+          "descripcion": "Segundo en que la luz entra al cuadro."
+        },
+        "seconds": {
+          "porDefecto": 3.2,
+          "descripcion": "Segundos que tarda en cruzar el cuadro."
+        },
+        "ghosts": {
+          "porDefecto": true,
+          "descripcion": "Reflejos ovalados en la línea que pasa por el centro."
+        },
+        "accent": {
+          "porDefecto": 1,
+          "descripcion": "En paletas multi, qué acento tiñe la estela (0, 1, 2…). En las dúo usa el color claro."
+        }
+      },
+      "consejos": [
+        "Envolvé tu toma: <Flare y={0.3}><OffthreadVideo src={…} /></Flare>. Luce más sobre tomas oscuras o de noche.",
+        "Exportalo solo con fondo transparente (\"transparent\": true y ProRes 4444) y en CapCut o Premiere ponelo en modo Trama (Screen).",
+        "Con seconds 0,6 funciona como transición de luz entre dos clips; con 6 u 8, como un paso lento sobre un título."
+      ],
+      "codigo": "src/elements/fx/Flare.tsx",
+      "exporta": [
+        "Flare",
+        "flareEntry"
+      ],
+      "vistaPrevia": "docs/previews/fx-flare.jpg"
+    },
+    {
+      "id": "fx-strobe",
+      "categoria": "fx",
+      "titulo": "Flashes al ritmo",
+      "descripcion": "Destellos de pantalla completa en un color de la paleta en cada golpe de la música: un cuadro fuerte que se apaga en los dos siguientes. Con el modo seguro nunca pasa de 3 por segundo. Va encima de la toma, o solo con fondo transparente para usarlo en cualquier editor.",
+      "duracion": 120,
+      "cuadroRepresentativo": 46,
+      "paleta": "rosa-negro",
+      "sonidos": [],
+      "tags": [
+        "flash",
+        "strobe",
+        "ritmo",
+        "música",
+        "beat",
+        "destello",
+        "overlay"
+      ],
+      "props": {
+        "bpm": {
+          "porDefecto": 120,
+          "descripcion": "Golpes por minuto de la música."
+        },
+        "every": {
+          "porDefecto": 1,
+          "descripcion": "Cada cuántos golpes hay flash: 1 = en todos, 2 = uno sí y uno no, 4 = uno por compás."
+        },
+        "color": {
+          "porDefecto": "tinta",
+          "descripcion": "«tinta» o «papel»: el color de figura o de fondo de la paleta; «alterna»: uno y uno; «acentos»: recorre los acentos (paletas multi)."
+        },
+        "intensity": {
+          "porDefecto": 0.85,
+          "descripcion": "Fuerza del flash, de 0 a 1."
+        },
+        "offset": {
+          "porDefecto": 0.5,
+          "descripcion": "Segundo del primer golpe, para alinearlo con la música."
+        },
+        "safe": {
+          "porDefecto": true,
+          "descripcion": "Modo seguro: como máximo 3 flashes por segundo (recomendado)."
+        }
+      },
+      "consejos": [
+        "Ojo: los flashes pueden afectar a personas con epilepsia fotosensible. Dejá safe en true (máximo 3 por segundo), no abuses y avisá al principio del video si hay muchos.",
+        "Envolvé tu toma: <Strobe bpm={128} offset={0.2}><OffthreadVideo src={…} /></Strobe>, o exportalo solo con fondo transparente (\"transparent\": true y ProRes 4444) y ponelo arriba de todo en CapCut o Premiere.",
+        "Con color «alterna» y every 2 queda un pulso más elegante; combinalo con fx-zoom-punch en los mismos golpes."
+      ],
+      "codigo": "src/elements/fx/Strobe.tsx",
+      "exporta": [
+        "Strobe",
+        "strobeEntry"
+      ],
+      "vistaPrevia": "docs/previews/fx-strobe.jpg"
     },
     {
       "id": "bg-aura",
@@ -5131,6 +7985,190 @@
         "showreelEntry"
       ],
       "vistaPrevia": "docs/previews/recipe-showreel.jpg"
+    },
+    {
+      "id": "recipe-looks",
+      "categoria": "recipes",
+      "titulo": "Una toma, muchos looks",
+      "descripcion": "La misma toma de cámara pasa por varios looks: barras de cine con grano, duotono y umbral binario con los dos colores de la paleta, VHS, monitor CRT y un etalonaje de cine con filtraciones de luz y destello. Sirve para elegir el look de tu video o como intro de un video con estilo.",
+      "duracion": 480,
+      "cuadroRepresentativo": 111,
+      "paleta": "amarillo-negro",
+      "sonidos": [
+        "pop",
+        "whoosh",
+        "tick",
+        "glitch",
+        "swish-up",
+        "swoosh",
+        "click",
+        "whoosh-reverse",
+        "hit",
+        "ding"
+      ],
+      "tags": [
+        "receta",
+        "looks",
+        "efectos",
+        "duotono",
+        "vhs",
+        "crt",
+        "cine",
+        "grano"
+      ],
+      "props": {
+        "opening": {
+          "porDefecto": "Una toma, muchos looks",
+          "descripcion": "Subtítulo de la primera toma, entre las barras de cine."
+        },
+        "closing": {
+          "porDefecto": "Elegí tu look",
+          "descripcion": "Título de la última escena."
+        },
+        "music": {
+          "porDefecto": true,
+          "descripcion": "Si suena la música de fondo."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los efectos."
+        }
+      },
+      "consejos": [
+        "Cambiá `FakeCamera` por tu toma (`<OffthreadVideo src={staticFile(\"media/camara.mp4\")} />`): cada look se aplica sobre lo que pongas adentro.",
+        "Los looks que cambian la imagen (duotono, umbral, VHS, CRT, color) envuelven la toma; los que se dibujan encima (grano, filtraciones, destello, barras) se pueden apilar uno adentro del otro.",
+        "Probalo con otras paletas: el duotono y el umbral toman los dos colores de la paleta que elijas."
+      ],
+      "codigo": "src/elements/recipes/Looks.tsx",
+      "exporta": [
+        "Looks",
+        "looksEntry"
+      ],
+      "vistaPrevia": "docs/previews/recipe-looks.jpg"
+    },
+    {
+      "id": "recipe-cinetica",
+      "categoria": "recipes",
+      "titulo": "Tipografía cinética al ritmo",
+      "descripcion": "Ocho escenas de tipografía cinética que caen con la música: palabras que golpean, un carrusel de palabras clave, un título cortado en tiras, un túnel de palabras, un afiche suizo que se reacomoda, letras que se llenan de líquido y una palabra gigante con el video adentro. Cierra con un bloque justificado a todo el ancho.",
+      "duracion": 765,
+      "cuadroRepresentativo": 435,
+      "paleta": "cinetica",
+      "sonidos": [
+        "hit",
+        "impact",
+        "whoosh",
+        "pop",
+        "swoosh",
+        "click",
+        "tick",
+        "whoosh-reverse",
+        "swish-up",
+        "type",
+        "ding"
+      ],
+      "tags": [
+        "receta",
+        "tipografía cinética",
+        "ritmo",
+        "texto",
+        "música",
+        "transiciones"
+      ],
+      "props": {
+        "opening": {
+          "porDefecto": "Cada palabra cae en el golpe",
+          "descripcion": "Frase de la primera escena: cae una palabra en cada golpe."
+        },
+        "closing": {
+          "porDefecto": "Hacé que tus ideas ocupen todo el espacio",
+          "descripcion": "Frase de la última escena, justificada a todo el ancho."
+        },
+        "music": {
+          "porDefecto": true,
+          "descripcion": "Si suena la música de fondo."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los efectos."
+        }
+      },
+      "consejos": [
+        "Todo va a 120 BPM: cada escena dura un número entero de golpes (15 cuadros) y los cortes caen con la música. Si tu tema tiene otro tempo, cambiá `BPM` arriba del archivo: las escenas y los elementos se acomodan solos.",
+        "Las escenas claras usan `Flip`, que da vuelta la paleta: así se alternan fondo oscuro y claro con los mismos colores.",
+        "Cambiá `FakeCamera` por tu toma (`<OffthreadVideo src={staticFile(\"media/camara.mp4\")} />`): en la escena de la palabra gigante el video se ve adentro de las letras."
+      ],
+      "codigo": "src/elements/recipes/Cinetica.tsx",
+      "exporta": [
+        "Cinetica",
+        "cineticaEntry"
+      ],
+      "vistaPrevia": "docs/previews/recipe-cinetica.jpg"
+    },
+    {
+      "id": "recipe-transiciones",
+      "categoria": "recipes",
+      "titulo": "Reel de transiciones",
+      "descripcion": "Las transiciones nuevas una detrás de otra, al ritmo de la música, cada una con su nombre y su id del catálogo en una esquina. Entre transición y transición se turnan un número gigante, una toma de cámara y una palabra, con los colores de la paleta. Sirve para elegir transiciones o como cortina de un video.",
+      "duracion": 1260,
+      "cuadroRepresentativo": 346,
+      "paleta": "aura",
+      "sonidos": [
+        "whoosh",
+        "swoosh",
+        "impact",
+        "tick",
+        "whoosh-reverse",
+        "click",
+        "hit",
+        "pop",
+        "shutter",
+        "glitch",
+        "swish-up",
+        "ding",
+        "type",
+        "sparkle"
+      ],
+      "tags": [
+        "receta",
+        "transiciones",
+        "reel",
+        "catálogo",
+        "ritmo"
+      ],
+      "props": {
+        "opening": {
+          "porDefecto": "Transiciones",
+          "descripcion": "Palabra de la primera escena, cortada en tiras."
+        },
+        "subtitle": {
+          "porDefecto": "Pantalla completa, con sonido",
+          "descripcion": "Línea chica debajo de la palabra."
+        },
+        "closing": {
+          "porDefecto": "Elegí la tuya",
+          "descripcion": "Título de la última escena."
+        },
+        "music": {
+          "porDefecto": true,
+          "descripcion": "Si suena la música de fondo."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los efectos."
+        }
+      },
+      "consejos": [
+        "Para armar tu propio reel, cambiá la lista `SHOW` del archivo: cada fila es una transición del catálogo (`TR`) con la ficha que le da el nombre.",
+        "Cada transición arranca en un golpe de la música (120 BPM, 15 cuadros) y la siguiente llega tres golpes después.",
+        "Cambiá `FakeCamera` por tus tomas para ver cada transición sobre tu propio material."
+      ],
+      "codigo": "src/elements/recipes/Transiciones.tsx",
+      "exporta": [
+        "Transiciones",
+        "transicionesEntry"
+      ],
+      "vistaPrevia": "docs/previews/recipe-transiciones.jpg"
     }
   ]
 }

@@ -320,7 +320,11 @@ function claudePrompt(entry) {
           ? "entre la escena 1 y la 2"
           : entry.category === "backgrounds"
             ? "de fondo en todo el video"
-            : "en el segundo 5";
+            : entry.category === "fx"
+              ? "sobre toda mi toma de cámara"
+              : entry.category === "kinetic"
+                ? "como escena después de la intro"
+                : "en el segundo 5";
   return `Sumá **${entry.title}** (\`${entry.id}\`) de Clapy ${where}${what}. Formato vertical 1080 y paleta \`${palette}\`.`;
 }
 

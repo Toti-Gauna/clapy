@@ -120,8 +120,7 @@ function ZoomThroughPresentation({
           cost no longer grows with the zoom (important at 4K). */}
       <AbsoluteFill
         style={{
-          opacity: active && entering ? fade : undefined,
-          visibility: hidden || (entering && p <= 0) ? "hidden" : undefined,
+          opacity: hidden || (entering && p <= 0) ? 0 : active && entering ? fade : undefined,
           filter: blurred ? `url(#${id})` : undefined,
           overflow: "hidden",
         }}

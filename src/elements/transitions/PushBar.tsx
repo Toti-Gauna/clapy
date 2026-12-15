@@ -92,7 +92,7 @@ function PushBarPresentation({
       <AbsoluteFill
         style={{
           transform: active ? `translate(${tx}px, ${ty}px)` : undefined,
-          visibility: entering && p <= 0 ? "hidden" : undefined,
+          opacity: entering && p <= 0 ? 0 : undefined,
         }}
       >
         {children}

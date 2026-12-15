@@ -149,7 +149,7 @@ function InkBlobPresentation({
           {second ? <path d={second} fill={c2} /> : null}
         </svg>
       ) : null}
-      <AbsoluteFill style={{ clipPath, visibility: entering && p <= 0 ? "hidden" : undefined }}>
+      <AbsoluteFill style={{ clipPath, opacity: entering && p <= 0 ? 0 : undefined }}>
         <AbsoluteFill style={{ transform: active ? `scale(${zoom})` : undefined, transformOrigin: origin }}>{children}</AbsoluteFill>
       </AbsoluteFill>
       {rim > 0 && reveal ? (

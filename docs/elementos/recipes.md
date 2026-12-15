@@ -4,7 +4,7 @@
 
 Videos completos de ejemplo que combinan varios elementos.
 
-[← Catálogo](README.md) · 6 elementos · cada vista previa muestra 16:9, 9:16 y 1:1
+[← Catálogo](README.md) · 9 elementos · cada vista previa muestra 16:9, 9:16 y 1:1
 
 | Elemento | id | Duración | Sonido |
 | --- | --- | --- | --- |
@@ -14,6 +14,9 @@ Videos completos de ejemplo que combinan varios elementos.
 | [Clip de podcast](#recipe-podcast) | `recipe-podcast` | 18,6 s | hit, swoosh, click, swish-up, pop, ding, whoosh-reverse, whoosh, tick, sparkle |
 | [Tutorial paso a paso](#recipe-tutorial) | `recipe-tutorial` | 18,9 s | whoosh, tick, swoosh, type, click, swish-up, ding, whoosh-reverse, pop |
 | [Showreel](#recipe-showreel) | `recipe-showreel` | 13,5 s | pop, tick, swish-up, click, swoosh, whoosh, ding, hit, impact, sparkle, riser, type, glitch |
+| [Una toma, muchos looks](#recipe-looks) | `recipe-looks` | 16 s | pop, whoosh, tick, glitch, swish-up, swoosh, click, whoosh-reverse, hit, ding |
+| [Tipografía cinética al ritmo](#recipe-cinetica) | `recipe-cinetica` | 25,5 s | hit, impact, whoosh, pop, swoosh, click, tick, whoosh-reverse, swish-up, type, ding |
+| [Reel de transiciones](#recipe-transiciones) | `recipe-transiciones` | 42 s | whoosh, swoosh, impact, tick, whoosh-reverse, click, hit, pop, shutter, glitch, swish-up, ding, type, sparkle |
 
 ---
 
@@ -241,5 +244,111 @@ npx remotion render src/index.ts recipe-showreel out/recipe-showreel.mp4 --props
 ```
 
 > **Pedíselo a Claude:** Armá mi video con la receta **Showreel** (`recipe-showreel`) de Clapy, con mis archivos de `public/media` en lugar de los ejemplos. Formato vertical 1080 y paleta `amarillo-negro`.
+
+---
+
+<a id="recipe-looks"></a>
+
+### Una toma, muchos looks
+
+`recipe-looks` · 16 s · paleta de muestra `amarillo-negro` · sonido: pop, whoosh, tick, glitch, swish-up, swoosh, click, whoosh-reverse, hit, ding
+
+![Una toma, muchos looks en 16:9, 9:16 y 1:1](../previews/recipe-looks.jpg)
+
+La misma toma de cámara pasa por varios looks: barras de cine con grano, duotono y umbral binario con los dos colores de la paleta, VHS, monitor CRT y un etalonaje de cine con filtraciones de luz y destello. Sirve para elegir el look de tu video o como intro de un video con estilo.
+
+![Secuencia de Una toma, muchos looks](../previews/recipe-looks.sec.jpg)
+
+| Prop | Por defecto | Qué hace |
+| --- | --- | --- |
+| `opening` | `"Una toma, muchos looks"` | Subtítulo de la primera toma, entre las barras de cine. |
+| `closing` | `"Elegí tu look"` | Título de la última escena. |
+| `music` | `true` | Si suena la música de fondo. |
+| `sound` | `true` | Si suenan los efectos. |
+
+**Consejos**
+
+- Cambiá `FakeCamera` por tu toma (`<OffthreadVideo src={staticFile("media/camara.mp4")} />`): cada look se aplica sobre lo que pongas adentro.
+- Los looks que cambian la imagen (duotono, umbral, VHS, CRT, color) envuelven la toma; los que se dibujan encima (grano, filtraciones, destello, barras) se pueden apilar uno adentro del otro.
+- Probalo con otras paletas: el duotono y el umbral toman los dos colores de la paleta que elijas.
+
+**Código:** [`src/elements/recipes/Looks.tsx`](../../src/elements/recipes/Looks.tsx) · exporta `Looks`, `looksEntry`
+
+```bash
+npx remotion render src/index.ts recipe-looks out/recipe-looks.mp4 --props='{"preset":"vertical-1080","palette":"amarillo-negro","props":{"opening":"Una toma, muchos looks"}}'
+```
+
+> **Pedíselo a Claude:** Armá mi video con la receta **Una toma, muchos looks** (`recipe-looks`) de Clapy, con `opening` = "Una toma, muchos looks", con mis archivos de `public/media` en lugar de los ejemplos. Formato vertical 1080 y paleta `amarillo-negro`.
+
+---
+
+<a id="recipe-cinetica"></a>
+
+### Tipografía cinética al ritmo
+
+`recipe-cinetica` · 25,5 s · paleta de muestra `cinetica` · sonido: hit, impact, whoosh, pop, swoosh, click, tick, whoosh-reverse, swish-up, type, ding
+
+![Tipografía cinética al ritmo en 16:9, 9:16 y 1:1](../previews/recipe-cinetica.jpg)
+
+Ocho escenas de tipografía cinética que caen con la música: palabras que golpean, un carrusel de palabras clave, un título cortado en tiras, un túnel de palabras, un afiche suizo que se reacomoda, letras que se llenan de líquido y una palabra gigante con el video adentro. Cierra con un bloque justificado a todo el ancho.
+
+![Secuencia de Tipografía cinética al ritmo](../previews/recipe-cinetica.sec.jpg)
+
+| Prop | Por defecto | Qué hace |
+| --- | --- | --- |
+| `opening` | `"Cada palabra cae en el golpe"` | Frase de la primera escena: cae una palabra en cada golpe. |
+| `closing` | `"Hacé que tus ideas ocupen todo el espacio"` | Frase de la última escena, justificada a todo el ancho. |
+| `music` | `true` | Si suena la música de fondo. |
+| `sound` | `true` | Si suenan los efectos. |
+
+**Consejos**
+
+- Todo va a 120 BPM: cada escena dura un número entero de golpes (15 cuadros) y los cortes caen con la música. Si tu tema tiene otro tempo, cambiá `BPM` arriba del archivo: las escenas y los elementos se acomodan solos.
+- Las escenas claras usan `Flip`, que da vuelta la paleta: así se alternan fondo oscuro y claro con los mismos colores.
+- Cambiá `FakeCamera` por tu toma (`<OffthreadVideo src={staticFile("media/camara.mp4")} />`): en la escena de la palabra gigante el video se ve adentro de las letras.
+
+**Código:** [`src/elements/recipes/Cinetica.tsx`](../../src/elements/recipes/Cinetica.tsx) · exporta `Cinetica`, `cineticaEntry`
+
+```bash
+npx remotion render src/index.ts recipe-cinetica out/recipe-cinetica.mp4 --props='{"preset":"vertical-1080","palette":"cinetica","props":{"opening":"Cada palabra cae en el golpe"}}'
+```
+
+> **Pedíselo a Claude:** Armá mi video con la receta **Tipografía cinética al ritmo** (`recipe-cinetica`) de Clapy, con `opening` = "Cada palabra cae en el golpe", con mis archivos de `public/media` en lugar de los ejemplos. Formato vertical 1080 y paleta `cinetica`.
+
+---
+
+<a id="recipe-transiciones"></a>
+
+### Reel de transiciones
+
+`recipe-transiciones` · 42 s · paleta de muestra `aura` · sonido: whoosh, swoosh, impact, tick, whoosh-reverse, click, hit, pop, shutter, glitch, swish-up, ding, type, sparkle
+
+![Reel de transiciones en 16:9, 9:16 y 1:1](../previews/recipe-transiciones.jpg)
+
+Las transiciones nuevas una detrás de otra, al ritmo de la música, cada una con su nombre y su id del catálogo en una esquina. Entre transición y transición se turnan un número gigante, una toma de cámara y una palabra, con los colores de la paleta. Sirve para elegir transiciones o como cortina de un video.
+
+![Secuencia de Reel de transiciones](../previews/recipe-transiciones.sec.jpg)
+
+| Prop | Por defecto | Qué hace |
+| --- | --- | --- |
+| `opening` | `"Transiciones"` | Palabra de la primera escena, cortada en tiras. |
+| `subtitle` | `"Pantalla completa, con sonido"` | Línea chica debajo de la palabra. |
+| `closing` | `"Elegí la tuya"` | Título de la última escena. |
+| `music` | `true` | Si suena la música de fondo. |
+| `sound` | `true` | Si suenan los efectos. |
+
+**Consejos**
+
+- Para armar tu propio reel, cambiá la lista `SHOW` del archivo: cada fila es una transición del catálogo (`TR`) con la ficha que le da el nombre.
+- Cada transición arranca en un golpe de la música (120 BPM, 15 cuadros) y la siguiente llega tres golpes después.
+- Cambiá `FakeCamera` por tus tomas para ver cada transición sobre tu propio material.
+
+**Código:** [`src/elements/recipes/Transiciones.tsx`](../../src/elements/recipes/Transiciones.tsx) · exporta `Transiciones`, `transicionesEntry`
+
+```bash
+npx remotion render src/index.ts recipe-transiciones out/recipe-transiciones.mp4 --props='{"preset":"vertical-1080","palette":"aura","props":{"opening":"Transiciones"}}'
+```
+
+> **Pedíselo a Claude:** Armá mi video con la receta **Reel de transiciones** (`recipe-transiciones`) de Clapy, con `opening` = "Transiciones", con mis archivos de `public/media` en lugar de los ejemplos. Formato vertical 1080 y paleta `aura`.
 
 ---

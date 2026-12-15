@@ -77,7 +77,7 @@ function ShutterPresentation({
 
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ clipPath, visibility: entering && p <= 0 ? "hidden" : undefined }}>
+      <AbsoluteFill style={{ clipPath, opacity: entering && p <= 0 ? 0 : undefined }}>
         <AbsoluteFill style={{ transform: active ? `scale(${zoom})` : undefined }}>{children}</AbsoluteFill>
       </AbsoluteFill>
       {entering && active ? (

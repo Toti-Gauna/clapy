@@ -124,10 +124,18 @@ export function luminance(hex: string): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-/** The palette color (paper or ink) that reads best on top of `bg`. */
+/** WCAG contrast ratio between two colors: 1 (same) to 21 (black on white). */
+export function contrastRatio(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/**
+ * The palette color (paper or ink) that reads best on top of `bg`: the one with the higher
+ * contrast ratio. On mid-tone accents (orange, pink) that is usually the dark one.
+ */
 export function onColor(p: Palette, bg: string): string {
-  const lb = luminance(bg);
-  return Math.abs(lb - luminance(p.paper)) > Math.abs(lb - luminance(p.ink)) ? p.paper : p.ink;
+  return contrastRatio(bg, p.paper) > contrastRatio(bg, p.ink) ? p.paper : p.ink;
 }
 
 /** `#rrggbb` + opacity → `rgba(...)`. */

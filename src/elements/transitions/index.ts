@@ -1,36 +1,48 @@
 import type { AnyEntry } from "../../registry/types";
+import { barcodeEntry } from "./Barcode";
+import { blinds3DEntry } from "./Blinds3D";
+import { cardStackEntry } from "./CardStack";
+import { chevronsEntry } from "./Chevrons";
 import { circleIrisEntry } from "./CircleIris";
+import { clockWipeEntry } from "./ClockWipe";
+import { cubeEntry } from "./Cube";
+import { doorsEntry } from "./Doors";
+import { dropBounceEntry } from "./DropBounce";
+import { elasticSlideEntry } from "./ElasticSlide";
+import { filmRollEntry } from "./FilmRoll";
 import { flashInvertEntry } from "./FlashInvert";
+import { flip3dEntry } from "./Flip3D";
 import { glitchCutEntry } from "./GlitchCut";
+import { gridFlipEntry } from "./GridFlip";
+import { halftoneEntry } from "./Halftone";
+import { hexagonsEntry } from "./Hexagons";
 import { inkBlobEntry } from "./InkBlob";
+import { lightLeakEntry } from "./LightLeak";
 import { lightSweepEntry } from "./LightSweep";
 import { mosaicEntry } from "./Mosaic";
+import { pageTurnEntry } from "./PageTurn";
+import { paperTearEntry } from "./PaperTear";
+import { pinwheelEntry } from "./Pinwheel";
 import { pixelPortalEntry } from "./PixelPortal";
+import { pixelSortEntry } from "./PixelSort";
 import { pushBarEntry } from "./PushBar";
+import { rgbSplitEntry } from "./RgbSplit";
+import { rippleEntry } from "./Ripple";
 import { shapeWipeEntry } from "./ShapeWipe";
 import { shutterEntry } from "./Shutter";
+import { spinEntry } from "./Spin";
 import { splitEntry } from "./Split";
 import { stripesEntry } from "./Stripes";
+import { tvOffEntry } from "./TvOff";
+import { typeMaskEntry } from "./TypeMask";
 import { whipPanEntry } from "./WhipPan";
+import { wordWipeEntry } from "./WordWipe";
+import { zigzagEntry } from "./Zigzag";
 import { zoomThroughEntry } from "./ZoomThrough";
 
-// Every transition is a @remotion/transitions presentation factory plus its recommended timing:
-//   <TransitionSeries.Transition presentation={pixelPortal({ seed: { x: 0.3, y: 0.6 } })} timing={pixelPortalTiming} />
-export { pixelPortal, pixelPortalTiming, PIXEL_PORTAL_DEFAULTS, type PixelPortalOptions } from "./PixelPortal";
-export { circleIris, circleIrisTiming, CIRCLE_IRIS_DEFAULTS, type CircleIrisOptions } from "./CircleIris";
-export { stripes, stripesTiming, STRIPES_DEFAULTS, type StripesOptions } from "./Stripes";
-export { shutter, shutterTiming, SHUTTER_DEFAULTS, type ShutterOptions } from "./Shutter";
-export { split, splitTiming, SPLIT_DEFAULTS, type SplitOptions } from "./Split";
-export { pushBar, pushBarTiming, PUSH_BAR_DEFAULTS, type PushBarOptions } from "./PushBar";
-export { glitchCut, glitchCutTiming, GLITCH_CUT_DEFAULTS, type GlitchCutOptions } from "./GlitchCut";
-export { flashInvert, flashInvertTiming, FLASH_INVERT_DEFAULTS, type FlashInvertOptions } from "./FlashInvert";
-export { mosaic, mosaicTiming, MOSAIC_DEFAULTS, type MosaicOptions } from "./Mosaic";
-export { inkBlob, inkBlobTiming, INK_BLOB_DEFAULTS, type InkBlobOptions } from "./InkBlob";
-export { shapeWipe, shapeWipeTiming, SHAPE_WIPE_DEFAULTS, type ShapeWipeOptions, type ShapeWipeShape } from "./ShapeWipe";
-export { whipPan, whipPanTiming, WHIP_PAN_DEFAULTS, type WhipPanOptions } from "./WhipPan";
-export { lightSweep, lightSweepTiming, LIGHT_SWEEP_DEFAULTS, type LightSweepOptions } from "./LightSweep";
-export { zoomThrough, zoomThroughTiming, ZOOM_THROUGH_DEFAULTS, type ZoomThroughOptions } from "./ZoomThrough";
+export * from "./factories";
 
+/** Entries of this category, in the order they appear in the docs. */
 export const entries: AnyEntry[] = [
   pixelPortalEntry,
   circleIrisEntry,
@@ -46,4 +58,30 @@ export const entries: AnyEntry[] = [
   whipPanEntry,
   lightSweepEntry,
   zoomThroughEntry,
+  clockWipeEntry,
+  chevronsEntry,
+  blinds3DEntry,
+  gridFlipEntry,
+  cubeEntry,
+  pageTurnEntry,
+  pinwheelEntry,
+  paperTearEntry,
+  halftoneEntry,
+  zigzagEntry,
+  barcodeEntry,
+  rippleEntry,
+  hexagonsEntry,
+  typeMaskEntry,
+  wordWipeEntry,
+  cardStackEntry,
+  flip3dEntry,
+  doorsEntry,
+  spinEntry,
+  elasticSlideEntry,
+  dropBounceEntry,
+  rgbSplitEntry,
+  pixelSortEntry,
+  tvOffEntry,
+  lightLeakEntry,
+  filmRollEntry,
 ];

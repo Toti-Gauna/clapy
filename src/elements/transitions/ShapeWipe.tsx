@@ -155,7 +155,7 @@ function ShapeWipePresentation({
           {svgShape(1, c2)}
         </svg>
       ) : null}
-      <AbsoluteFill style={{ clipPath, visibility: entering && p <= 0 ? "hidden" : undefined }}>
+      <AbsoluteFill style={{ clipPath, opacity: entering && p <= 0 ? 0 : undefined }}>
         <AbsoluteFill
           style={{
             transform: !entering && active ? `scale(${push})` : undefined,

@@ -74,7 +74,7 @@ function LightSweepPresentation({
         style={{
           maskImage: entering && active ? mask : undefined,
           WebkitMaskImage: entering && active ? mask : undefined,
-          visibility: entering && p <= 0 ? "hidden" : undefined,
+          opacity: entering && p <= 0 ? 0 : undefined,
         }}
       >
         <AbsoluteFill style={{ transform: active ? `scale(${zoom})` : undefined }}>{children}</AbsoluteFill>

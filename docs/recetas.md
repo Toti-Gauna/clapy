@@ -15,6 +15,9 @@ Las vistas previas, las props y los comandos de cada una están en el
 | [`recipe-podcast`](elementos/recipes.md#recipe-podcast) | Clips de podcast | 19 s | tipografía cinética → audiograma → cita → «Suscribite» |
 | [`recipe-tutorial`](elementos/recipes.md#recipe-tutorial) | Tutoriales paso a paso | 19 s | rótulo 01 → navegador con clics → rótulo 02 → checklist → placa final |
 | [`recipe-showreel`](elementos/recipes.md#recipe-showreel) | Reel rápido de efectos | 13 s | 9 elementos en su mejor momento, cada uno en su paleta |
+| [`recipe-looks`](elementos/recipes.md#recipe-looks) | Elegir el look de tu video | 16 s | barras de cine → duotono → umbral binario → VHS → monitor CRT → cine → título |
+| [`recipe-cinetica`](elementos/recipes.md#recipe-cinetica) | Tipografía cinética al ritmo | 26 s | palabras que golpean → carrusel → título en tiras → túnel → afiche → relleno → palabra con video → bloque justificado |
+| [`recipe-transiciones`](elementos/recipes.md#recipe-transiciones) | Elegir transiciones | 42 s | las 26 transiciones nuevas seguidas, cada una con su nombre y su id |
 
 ## Verlas y exportarlas
 
@@ -40,7 +43,7 @@ Cada receta es una lista de escenas (`Cut`) y un componente que dibuja cada esce
 - **`Cut`** dice cuántos cuadros dura cada escena (`d`) y con qué transición pasa a la siguiente
   (`next`). Las transiciones del catálogo están listas en
   [`_transitions.ts`](../src/elements/recipes/_transitions.ts): `TR.portal`, `TR.iris`,
-  `TR.stripes`, `TR.glitch`, `TR.whip` y el resto.
+  `TR.glitch`, `TR.cube`, `TR.page`, `TR.tvOff`, `TR.typeMask` y el resto de las 40.
 - **`reelLength`** calcula la duración total: la suma de las escenas menos lo que se superponen
   las transiciones.
 - **`Flip`** invierte la paleta en una escena (la tinta pasa a ser el fondo), para alternar escenas

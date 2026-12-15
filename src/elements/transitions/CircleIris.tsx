@@ -94,7 +94,7 @@ function CircleIrisPresentation({
     sceneStyle = {
       transform: active ? `scale(${zoom})` : undefined,
       transformOrigin: `${sx}px ${sy}px`,
-      visibility: p <= 0 || (active && !opening) ? "hidden" : undefined,
+      opacity: p <= 0 || (active && !opening) ? 0 : undefined,
       clipPath: !closeOpen && active ? `circle(${r1(R)}px at ${r1(sx)}px ${r1(sy)}px)` : undefined,
     };
   } else {
@@ -102,7 +102,7 @@ function CircleIrisPresentation({
     sceneStyle = {
       transform: active && closeOpen ? `scale(${zoom})` : undefined,
       transformOrigin: `${sx}px ${sy}px`,
-      visibility: closeOpen && opening ? "hidden" : undefined,
+      opacity: closeOpen && opening ? 0 : undefined,
     };
   }
 

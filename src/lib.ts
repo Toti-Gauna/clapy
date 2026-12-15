@@ -8,35 +8,7 @@
 export * from "./system";
 export * from "./demo";
 export { ALL_ENTRIES, getEntry, CATEGORIES, defineEntry, type Entry, type AnyEntry, type Category } from "./registry";
-export {
-  pixelPortal,
-  pixelPortalTiming,
-  circleIris,
-  circleIrisTiming,
-  stripes,
-  stripesTiming,
-  shutter,
-  shutterTiming,
-  split,
-  splitTiming,
-  pushBar,
-  pushBarTiming,
-  glitchCut,
-  glitchCutTiming,
-  flashInvert,
-  flashInvertTiming,
-  mosaic,
-  mosaicTiming,
-  inkBlob,
-  inkBlobTiming,
-  shapeWipe,
-  shapeWipeTiming,
-  whipPan,
-  whipPanTiming,
-  lightSweep,
-  lightSweepTiming,
-  zoomThrough,
-  zoomThroughTiming,
-} from "./elements/transitions";
+// Every transition, each with its timing, defaults and options type.
+export * from "./elements/transitions/factories";
 export { Reel, Paper, Flip, MusicBed, reelLength, cutStarts, stackLines, type Cut } from "./elements/recipes/_kit";
 export { TR } from "./elements/recipes/_transitions";

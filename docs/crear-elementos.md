@@ -7,11 +7,19 @@ referencia es [`src/elements/overlays/Tag.tsx`](../src/elements/overlays/Tag.tsx
 ## 1. Dónde va
 
 - El componente va en `src/elements/<categoría>/<Nombre>.tsx`.
-- Se registra en `src/elements/<categoría>/index.ts`, agregando su entrada al array `entries`.
+- Se registra en `src/elements/<categoría>/index.ts`, agregando su entrada al array `entries`. Una transición, además, exporta su función en `src/elements/transitions/factories.ts` y suma su atajo a `TR` en `src/elements/recipes/_transitions.ts`.
 - Si varios elementos de una categoría comparten código, va en `src/elements/<categoría>/_shared.tsx`.
 
-Categorías: `intros`, `transitions`, `text`, `overlays`, `frames`, `backgrounds`, `motion`,
-`audio`, `outros`, `recipes`.
+Categorías y prefijo del id:
+
+| Categoría | Prefijo | Categoría | Prefijo |
+| --- | --- | --- | --- |
+| `intros` | `intro-` | `fx` | `fx-` |
+| `transitions` | `tr-` | `backgrounds` | `bg-` |
+| `text` | `txt-` | `motion` | `mg-` |
+| `kinetic` | `kin-` | `audio` | `au-` |
+| `overlays` | `ov-` | `outros` | `outro-` |
+| `frames` | `fr-` | `recipes` | `recipe-` |
 
 ## 2. Props
 
@@ -52,7 +60,7 @@ Categorías: `intros`, `transitions`, `text`, `overlays`, `frames`, `backgrounds
 - `palette.paper` es el fondo y `palette.ink` la figura (texto, formas, líneas).
 - `accentAt(palette, i)` devuelve el acento número `i`. En las paletas de dos colores es siempre `ink`.
 - `pairAt(palette, i)` devuelve pares fondo/figura alternados, para barridos y bloques.
-- `onColor(palette, color)` da el color de la paleta que mejor se lee encima de `color`.
+- `onColor(palette, color)` da el color de la paleta que mejor se lee encima de `color`: el de más contraste (`contrastRatio`). Sobre naranjas y rosas suele ser el oscuro.
 - `alpha(color, 0.5)` agrega transparencia.
 - No escribas colores sueltos (`#FFD400`) dentro de un elemento. El contenido demo, como la
   pantalla de ejemplo, puede usar grises neutros.

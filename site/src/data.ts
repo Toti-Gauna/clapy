@@ -89,6 +89,10 @@ export function claudePrompt(
           ? "entre las escenas de mi video"
           : entry.category === "backgrounds"
             ? "de fondo"
-            : "en mi video";
+            : entry.category === "fx"
+              ? "sobre mi toma de cámara"
+              : entry.category === "kinetic"
+                ? "como una escena de mi video"
+                : "en mi video";
   return `Usá ${entry.title} (${entry.id}) de Clapy ${where}${withProps}. ${format}`;
 }

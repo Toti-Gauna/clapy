@@ -61,7 +61,7 @@ import { accentAt, alpha, onColor, pairAt } from "../system";
 
 accentAt(palette, 2);          // el acento número 2 (da la vuelta si se pasa)
 pairAt(palette, i);            // { bg, fg } alternados: en dúo invierte; en multi recorre los acentos
-onColor(palette, "#FFD400");   // paper o ink, el que mejor se lee encima de ese color
+onColor(palette, "#FFD400");   // paper o ink, el de más contraste encima de ese color
 alpha(palette.ink, 0.3);       // el mismo color con 30 % de opacidad
 ```
 

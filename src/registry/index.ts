@@ -1,7 +1,9 @@
 import { entries as audio } from "../elements/audio";
 import { entries as backgrounds } from "../elements/backgrounds";
 import { entries as frames } from "../elements/frames";
+import { entries as fx } from "../elements/fx";
 import { entries as intros } from "../elements/intros";
+import { entries as kinetic } from "../elements/kinetic";
 import { entries as motion } from "../elements/motion";
 import { entries as outros } from "../elements/outros";
 import { entries as overlays } from "../elements/overlays";
@@ -17,8 +19,10 @@ export const ALL_ENTRIES: AnyEntry[] = [
   ...intros,
   ...transitions,
   ...text,
+  ...kinetic,
   ...overlays,
   ...frames,
+  ...fx,
   ...backgrounds,
   ...motion,
   ...audio,

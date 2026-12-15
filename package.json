@@ -1,0 +1,41 @@
+{
+  "name": "clapy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Clapy docs: intros, transiciones, overlays y motion graphics premium para hacer videos con Claude, adaptados a todas las resoluciones.",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "check": "node tools/check.mjs",
+    "docs": "node tools/build-docs.mjs",
+    "sfx": "node tools/sfx.mjs",
+    "render": "remotion render src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "site:dev": "vite --config site/vite.config.ts",
+    "site:build": "vite build --config site/vite.config.ts"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/fonts": "4.0.549",
+    "@remotion/layout-utils": "^4.0.549",
+    "@remotion/media-utils": "4.0.549",
+    "@remotion/motion-blur": "^4.0.549",
+    "@remotion/noise": "4.0.549",
+    "@remotion/paths": "4.0.549",
+    "@remotion/player": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "@remotion/shapes": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.3"
+  }
+}

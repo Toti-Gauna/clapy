@@ -1,10 +1,11 @@
+import { useDemoHidden } from "./context";
 import { AbsoluteFill } from "remotion";
 import { FONT } from "../system/fonts";
 import { pairAt } from "../system/palettes";
 import { useClapy } from "../system/provider";
 
 /** A plain, bold scene card ("A", "B"...) used to demo transitions and layouts. */
-export function DemoScene({ label = "A", title = "Escena", variant = 0 }: { label?: string; title?: string; variant?: number }) {
+function DemoSceneInner({ label = "A", title = "Escena", variant = 0 }: { label?: string; title?: string; variant?: number }) {
   const { palette, u } = useClapy();
   const { bg, fg } = pairAt(palette, variant);
   return (
@@ -15,4 +16,9 @@ export function DemoScene({ label = "A", title = "Escena", variant = 0 }: { labe
       </div>
     </AbsoluteFill>
   );
+}
+
+/** Hidden in transparent exports (see ./context). */
+export function DemoScene(props: Parameters<typeof DemoSceneInner>[0]) {
+  return useDemoHidden() ? null : <DemoSceneInner {...props} />;
 }

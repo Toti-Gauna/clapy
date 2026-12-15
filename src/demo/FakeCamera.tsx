@@ -1,10 +1,11 @@
+import { useDemoHidden } from "./context";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 
 /**
  * A stand-in for a webcam shot: a room, a window with blinds and an abstract silhouette.
  * Not a real person, so the demos never need anyone's footage. Sizes itself with container units.
  */
-export function FakeCamera({ tone = "#2B2F3A" }: { tone?: string }) {
+function FakeCameraInner({ tone = "#2B2F3A" }: { tone?: string }) {
   const frame = useCurrentFrame();
   const bob = Math.sin(frame / 22) * 0.6;
   const sway = Math.sin(frame / 37) * 0.5;
@@ -62,4 +63,9 @@ export function FakeCamera({ tone = "#2B2F3A" }: { tone?: string }) {
       <AbsoluteFill style={{ background: "radial-gradient(120% 90% at 50% 45%, transparent 60%, rgba(0,0,0,0.25) 100%)" }} />
     </AbsoluteFill>
   );
+}
+
+/** Hidden in transparent exports (see ./context). */
+export function FakeCamera(props: Parameters<typeof FakeCameraInner>[0]) {
+  return useDemoHidden() ? null : <FakeCameraInner {...props} />;
 }

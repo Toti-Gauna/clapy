@@ -46,6 +46,11 @@ export type Entry<P extends Record<string, unknown> = Record<string, unknown>> =
   durationInFrames: number;
   /** The most representative frame, used for the docs previews. */
   stillFrame: number;
+  /**
+   * Optional: the 5 frames shown in the docs sequence strip. By default they are spread over the
+   * whole showcase (and, for transitions, around `stillFrame`).
+   */
+  timeline?: number[];
   /** Palette for the docs previews (default amarillo-negro). */
   palette?: PaletteId;
   /** Sound effects the element plays, if any. */

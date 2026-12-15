@@ -8,11 +8,13 @@
     "studio": "remotion studio src/index.ts",
     "check": "node tools/check.mjs",
     "docs": "node tools/build-docs.mjs",
+    "check:links": "node tools/check-links.mjs",
     "sfx": "node tools/sfx.mjs",
     "render": "remotion render src/index.ts",
     "typecheck": "tsc --noEmit",
-    "site:dev": "vite --config site/vite.config.ts",
-    "site:build": "vite build --config site/vite.config.ts"
+    "site:dev": "vite --config site/vite.config.mjs",
+    "site:build": "vite build --config site/vite.config.mjs",
+    "site:preview": "vite preview --config site/vite.config.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.549",

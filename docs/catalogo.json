@@ -1,0 +1,99 @@
+{
+  "generado": "npm run docs",
+  "categorias": [
+    {
+      "id": "intros",
+      "label": "Intros",
+      "description": "Aperturas: nombres, logos y títulos que se arman en los primeros segundos."
+    },
+    {
+      "id": "transitions",
+      "label": "Transiciones",
+      "description": "Pases de una escena a otra, a pantalla completa y con sonido."
+    },
+    {
+      "id": "text",
+      "label": "Texto animado",
+      "description": "Tipografía en movimiento: palabras, números, citas, marquesinas y subtítulos."
+    },
+    {
+      "id": "overlays",
+      "label": "Overlays",
+      "description": "Lo que va encima del video: lower thirds, avisos, tarjetas, señaladores y barras."
+    },
+    {
+      "id": "frames",
+      "label": "Marcos y layouts",
+      "description": "Cómo mostrar grabaciones: dispositivos, pantalla partida, cámara en burbuja, recortes."
+    },
+    {
+      "id": "backgrounds",
+      "label": "Fondos",
+      "description": "Fondos animados que funcionan detrás de cualquier cosa."
+    },
+    {
+      "id": "motion",
+      "label": "Motion graphics",
+      "description": "Formas, líneas, íconos y partículas para acentuar momentos."
+    },
+    {
+      "id": "audio",
+      "label": "Audio visual",
+      "description": "Gráficos que reaccionan al sonido: ondas, barras y anillos."
+    },
+    {
+      "id": "outros",
+      "label": "Cierres",
+      "description": "Finales: firmas, tarjetas de cierre, llamados a la acción y créditos."
+    },
+    {
+      "id": "recipes",
+      "label": "Recetas",
+      "description": "Videos completos de ejemplo que combinan varios elementos."
+    }
+  ],
+  "elementos": [
+    {
+      "id": "ov-tag",
+      "categoria": "overlays",
+      "titulo": "Etiqueta",
+      "descripcion": "Una píldora corta (EN VIVO, NUEVO, DEMO) que entra desde el costado y se va sola. Es el elemento de referencia de cómo se arma un elemento de Clapy.",
+      "duracion": 90,
+      "cuadroRepresentativo": 30,
+      "paleta": "amarillo-negro",
+      "sonidos": [
+        "pop"
+      ],
+      "tags": [
+        "etiqueta",
+        "badge",
+        "en vivo"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "En vivo",
+          "descripcion": "Texto de la etiqueta (corto, se muestra en mayúsculas)."
+        },
+        "position": {
+          "porDefecto": "top-left",
+          "descripcion": "Esquina: top-left, top-right, bottom-left o bottom-right. Siempre dentro del área segura."
+        },
+        "hold": {
+          "porDefecto": 60,
+          "descripcion": "Cuadros que queda quieta antes de irse."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un «pop» al entrar."
+        }
+      },
+      "consejos": [],
+      "codigo": "src/elements/overlays/Tag.tsx",
+      "exporta": [
+        "Tag",
+        "tagEntry"
+      ],
+      "vistaPrevia": "docs/previews/ov-tag.jpg"
+    }
+  ]
+}

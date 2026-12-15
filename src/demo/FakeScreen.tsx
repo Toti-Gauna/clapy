@@ -1,3 +1,4 @@
+import { useDemoHidden } from "./context";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { FONT } from "../system/fonts";
 import { accentAt, alpha } from "../system/palettes";
@@ -7,7 +8,7 @@ import { useClapy } from "../system/provider";
  * A made-up desktop screen recording (browser bar + web app + taskbar) to demo screen layouts
  * without real footage. It sizes itself with container units, so it fits any box.
  */
-export function FakeScreen({
+function FakeScreenInner({
   chrome = true,
   taskbar = true,
   title = "Proyecto Alfa",
@@ -170,4 +171,9 @@ export function FakeScreen({
       )}
     </AbsoluteFill>
   );
+}
+
+/** Hidden in transparent exports (see ./context). */
+export function FakeScreen(props: Parameters<typeof FakeScreenInner>[0]) {
+  return useDemoHidden() ? null : <FakeScreenInner {...props} />;
 }

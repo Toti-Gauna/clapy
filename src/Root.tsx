@@ -1,5 +1,5 @@
 import { Composition, Folder, type CalculateMetadataFunction } from "remotion";
-import { DocCurves, DocPalettes, DocPresets, DocType } from "./docs-art/DocArt";
+import { DocCurves, DocHero, DocPalettes, DocPresets, DocType } from "./docs-art/DocArt";
 import { ALL_ENTRIES } from "./registry";
 import { CATEGORY_IDS } from "./registry/types";
 import { Showcase, type ShowcaseProps } from "./showcase/Showcase";
@@ -70,6 +70,7 @@ export function Root() {
       )}
       {/* Reference images for the docs (npm run docs -- --art). */}
       <Folder name="docs">
+        <Composition id="doc-hero" component={DocHero} durationInFrames={1} fps={30} width={1920} height={640} />
         <Composition id="doc-palettes" component={DocPalettes} durationInFrames={1} fps={30} width={1920} height={1320} />
         <Composition id="doc-presets" component={DocPresets} durationInFrames={1} fps={30} width={1920} height={1110} />
         <Composition id="doc-type" component={DocType} durationInFrames={1} fps={30} width={1920} height={1080} />

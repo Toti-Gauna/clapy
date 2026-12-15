@@ -261,3 +261,63 @@ export function DocCurves() {
     </AbsoluteFill>
   );
 }
+
+// -------------------------------------------------------------------------------------------
+// README banner
+
+export function DocHero() {
+  const y = BRAND.ink;
+  const k = BRAND.paper;
+  const c = "#F4F1EA";
+  // Binary pixel cluster (deterministic pattern).
+  const pixels: Array<[number, number]> = [];
+  for (let r = 0; r < 5; r++) {
+    for (let col = 0; col < 7; col++) {
+      if ((r * 7 + col * 3 + r * col) % 3 !== 0) pixels.push([col, r]);
+    }
+  }
+  return (
+    <AbsoluteFill style={{ background: k, overflow: "hidden" }}>
+      <svg width={1920} height={640} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <pattern id="hz" width={44} height={44} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width={22} height={44} fill={y} />
+          </pattern>
+        </defs>
+        {/* Hazard band crossing the art. */}
+        <g transform="rotate(-14 1500 520)">
+          <rect x={1000} y={488} width={1100} height={64} fill="url(#hz)" />
+        </g>
+        {/* The three shapes every element is checked in: 16:9, 9:16 and 1:1, stacked like cards. */}
+        <rect x={1130} y={120} width={512} height={288} rx={16} fill={k} stroke={c} strokeOpacity={0.9} strokeWidth={4} />
+        {/* Gate circle and ring inside the 16:9 card. */}
+        <circle cx={1386} cy={264} r={98} fill={y} />
+        <circle cx={1386} cy={264} r={134} fill="none" stroke={y} strokeWidth={5} />
+        <circle cx={1386} cy={264} r={22} fill={k} />
+        <rect x={1180} y={330} width={214} height={214} rx={16} fill={k} stroke={c} strokeOpacity={0.55} strokeWidth={4} />
+        <rect x={1218} y={392} width={138} height={18} rx={9} fill={c} opacity={0.85} />
+        <rect x={1218} y={424} width={96} height={18} rx={9} fill={c} opacity={0.4} />
+        <rect x={1218} y={470} width={64} height={36} rx={18} fill={y} />
+        <rect x={1600} y={70} width={198} height={352} rx={16} fill={k} stroke={y} strokeWidth={4} />
+        {/* Pixels inside the vertical card. */}
+        {pixels.map(([px, py], i) => (
+          <rect key={i} x={1626 + px * 21} y={290 + py * 21} width={17} height={17} fill={y} opacity={i % 4 === 0 ? 0.45 : 1} />
+        ))}
+        {/* Small orbit. */}
+        <circle cx={1699} cy={170} r={54} fill="none" stroke={c} strokeOpacity={0.5} strokeWidth={3} strokeDasharray="4 10" />
+        <circle cx={1753} cy={170} r={10} fill={c} />
+      </svg>
+      <div style={{ position: "absolute", left: 110, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center", gap: 22 }}>
+        <div style={{ fontFamily: FONT.display, fontWeight: 800, fontSize: 200, lineHeight: 0.86, color: y, letterSpacing: -4 }}>Clapy</div>
+        <div style={{ fontFamily: FONT.ui, fontWeight: 800, fontSize: 50, lineHeight: 1.1, color: c, maxWidth: 940 }}>
+          Efectos premium para hacer videos con Claude.
+        </div>
+        <div style={{ fontFamily: FONT.mono, fontSize: 25, color: alpha(c, 0.72), lineHeight: 1.6 }}>
+          <div style={{ color: y }}>intros · transiciones · textos · overlays</div>
+          <div style={{ color: y }}>marcos · fondos · motion · audio · cierres</div>
+          <div>12 formatos · 14 paletas · 16 sonidos · Remotion</div>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+}

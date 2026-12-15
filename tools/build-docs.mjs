@@ -5,6 +5,7 @@
 //   node tools/build-docs.mjs --only=a,b      render only these elements (pages are always rewritten)
 //   node tools/build-docs.mjs --no-render     only rewrite the pages and docs/catalogo.json
 //   node tools/build-docs.mjs --art           also render the reference images in docs/media
+//   node tools/build-docs.mjs --art-only      only the reference images
 //   node tools/build-docs.mjs --concurrency=3 renders in parallel (default 2)
 //
 // Output:
@@ -258,7 +259,7 @@ function buildCollage(entries) {
 /** Reference images of the system (palettes, formats, type, curves). */
 async function renderArt({ serveUrl, browser }) {
   fs.mkdirSync(MEDIA, { recursive: true });
-  const ids = ["doc-palettes", "doc-presets", "doc-type", "doc-curves"];
+  const ids = ["doc-hero", "doc-palettes", "doc-presets", "doc-type", "doc-curves"];
   for (const id of ids) {
     try {
       const composition = await selectComposition({ serveUrl, id, inputProps: {}, puppeteerInstance: browser, browserExecutable, chromiumOptions, logLevel: "error" });
@@ -418,7 +419,9 @@ function updateReadme({ entries, categories, categoryIds }) {
   const b = text.indexOf(end);
   if (a < 0 || b < a) return;
   const used = categoryIds.filter((c) => entries.some((e) => e.category === c));
-  const lines = ["", "| Categoría | Elementos | Algunos |", "| --- | --- | --- |"];
+  const lines = [""];
+  if (fs.existsSync(path.join(MEDIA, "collage.jpg"))) lines.push("![Algunos elementos de Clapy](docs/media/collage.jpg)", "");
+  lines.push("| Categoría | Elementos | Algunos |", "| --- | --- | --- |");
   for (const cat of used) {
     const list = entries.filter((e) => e.category === cat);
     const some = list
@@ -459,6 +462,18 @@ function writeCatalogJson({ entries, categories, categoryIds }, sources) {
 
 // ---------------------------------------------------------------------------------------------
 
+if (opt["art-only"]) {
+  // Only the reference images in docs/media (no catalog needed).
+  const serveUrl = await bundle({ entryPoint: path.join(ROOT, "src/index.ts") });
+  const browser = await openBrowser("chrome", { browserExecutable, chromiumOptions, logLevel: "error" });
+  try {
+    await renderArt({ serveUrl, browser });
+  } finally {
+    await browser.close({ silent: true });
+  }
+  process.exit(0);
+}
+
 const catalog = await loadCatalog();
 const sources = findSources();
 console.log(`Catálogo: ${catalog.entries.length} elementos`);
@@ -498,6 +513,14 @@ if (needsBrowser) {
 }
 
 buildCollage(catalog.entries);
+// The README shows one element in the three shapes: the signature intro if it exists.
+{
+  const pick = ["intro-kinetic-gate", "ov-tag"].find((id) => fs.existsSync(path.join(PREVIEWS, `${id}.jpg`)));
+  if (pick) {
+    fs.mkdirSync(MEDIA, { recursive: true });
+    fs.copyFileSync(path.join(PREVIEWS, `${pick}.jpg`), path.join(MEDIA, "ejemplo-formatos.jpg"));
+  }
+}
 writePages(catalog, sources);
 writeCatalogJson(catalog, sources);
 updateReadme(catalog);

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/media/collage.jpg" alt="Algunos elementos de Clapy" width="100%">
+  <img src="docs/media/hero.png" alt="Clapy: efectos premium para hacer videos con Claude" width="100%">
 </p>
 
 # Clapy
@@ -26,6 +26,11 @@ overlays, marcos, fondos, motion graphics, gráficos que reaccionan al audio y c
 ## El catálogo
 
 <!-- catalogo:inicio -->
+
+El catálogo se está completando: intros, transiciones, textos animados, overlays, marcos, fondos,
+motion graphics, audio visual, cierres y recetas. Miralo en la [galería en vivo](https://toti-gauna.github.io/clapy/)
+o en [docs/elementos](docs/elementos/README.md).
+
 <!-- catalogo:fin -->
 
 ## Un elemento, todos los formatos
@@ -34,7 +39,7 @@ Nada está medido en píxeles fijos. Los elementos usan unidades que dependen de
 (`u` y `ut`), se ubican dentro del área segura y cambian de layout en vertical. El mismo elemento
 en 16:9, 9:16 y 1:1:
 
-![Intro en tres formatos](docs/previews/intro-kinetic-gate.jpg)
+![Un elemento en 16:9, 9:16 y 1:1](docs/media/ejemplo-formatos.jpg)
 
 Para cambiar de formato alcanza con una prop:
 

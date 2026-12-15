@@ -5,5 +5,5 @@ site/dist/
 *.log
 # Your own footage, music and renders: never commit personal material to a public repo.
 # Put them in public/media/ and use staticFile("media/<file>").
-media/
-public/media/
+/media/
+/public/media/

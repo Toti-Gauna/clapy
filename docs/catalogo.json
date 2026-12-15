@@ -54,6 +54,1910 @@
   ],
   "elementos": [
     {
+      "id": "intro-kinetic-gate",
+      "categoria": "intros",
+      "titulo": "Portal cinético",
+      "descripcion": "La intro insignia: una pelotita cae, rebota y se abre en círculos de color que escriben el monograma trazo a trazo; después el nombre se arma letra por letra con una línea en mono abajo.",
+      "duracion": 135,
+      "cuadroRepresentativo": 66,
+      "paleta": "cinetica",
+      "sonidos": [
+        "pop",
+        "tick",
+        "swish-up",
+        "click",
+        "swoosh",
+        "whoosh",
+        "ding"
+      ],
+      "tags": [
+        "intro",
+        "nombre",
+        "monograma",
+        "círculos",
+        "rebote",
+        "firma"
+      ],
+      "props": {
+        "name": {
+          "porDefecto": "Martina Sol",
+          "descripcion": "Nombre completo. La primera palabra va en el color principal y el resto en un acento (en paletas dúo, calado)."
+        },
+        "subtitle": {
+          "porDefecto": "Directora creativa",
+          "descripcion": "Línea chica en mono debajo del nombre (rol, canal o lema). Vacío para no mostrarla."
+        },
+        "monogram": {
+          "porDefecto": "MS",
+          "descripcion": "Iniciales que se dibujan trazo a trazo (letras A–Z y números). Vacío usa las iniciales del nombre. Cada letra extra suma medio segundo."
+        },
+        "speed": {
+          "porDefecto": 1,
+          "descripcion": "Velocidad: 1 es normal, 1.5 más rápido, 0.8 más pausado. Ajustá la duración del video en la misma proporción."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los rebotes, los barridos, las letras y el «ding» final."
+        }
+      },
+      "consejos": [
+        "Pensada para abrir un video personal o de portfolio: en «cinetica» cada barrido cambia de color; en una paleta dúo alterna tinta y papel.",
+        "Termina quieta con el nombre armado: cortá directo al contenido o encadená con una transición. Para cerrar con el mismo look usá «Firma» (outro-signature).",
+        "Con monogramas de 1 o 2 letras queda más limpia; con 3 sumá 15 cuadros a la duración."
+      ],
+      "codigo": "src/elements/intros/KineticGate.tsx",
+      "exporta": [
+        "layoutMonogram",
+        "MonoStrokes",
+        "useLockupLayout",
+        "dotPosition",
+        "lockupColors",
+        "Lockup",
+        "gateTimeline",
+        "KineticGate",
+        "kineticGateEntry"
+      ],
+      "vistaPrevia": "docs/previews/intro-kinetic-gate.jpg"
+    },
+    {
+      "id": "intro-duo-slam",
+      "categoria": "intros",
+      "titulo": "Golpe de afiche",
+      "descripcion": "Palabras enormes en tipografía condensada que caen de a una con destellos que invierten los colores, y una franja de rayas que barre la pantalla hasta dejar el título.",
+      "duracion": 105,
+      "cuadroRepresentativo": 28,
+      "paleta": "rojo-negro",
+      "sonidos": [
+        "hit",
+        "impact",
+        "swoosh",
+        "click"
+      ],
+      "tags": [
+        "intro",
+        "afiche",
+        "golpe",
+        "estroboscópico",
+        "condensada",
+        "rayas"
+      ],
+      "props": {
+        "words": {
+          "porDefecto": [
+            "Menos",
+            "ruido.",
+            "Más",
+            "impacto."
+          ],
+          "descripcion": "Palabras que golpean una tras otra (de 2 a 6 funciona mejor; cortas pegan más)."
+        },
+        "title": {
+          "porDefecto": "Motion que pega",
+          "descripcion": "Título final, en mayúsculas condensadas. Se acomoda solo en una a tres líneas."
+        },
+        "subtitle": {
+          "porDefecto": "Episodio 01",
+          "descripcion": "Línea chica en mono debajo del título; también aparece arriba a la derecha durante los golpes."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los golpes, el barrido de la franja y el cierre."
+        }
+      },
+      "consejos": [
+        "Ideal para cortes rápidos, reels y aperturas con música fuerte: cada palabra dura 9 cuadros (0,3 s), así que ponela sobre el beat.",
+        "En paletas dúo invierte papel y tinta en cada golpe; en multicolor recorre los acentos.",
+        "Evitá frases largas en «words»: la gracia es una palabra por golpe."
+      ],
+      "codigo": "src/elements/intros/DuoSlam.tsx",
+      "exporta": [
+        "DuoSlam",
+        "duoSlamEntry"
+      ],
+      "vistaPrevia": "docs/previews/intro-duo-slam.jpg"
+    },
+    {
+      "id": "intro-split-reveal",
+      "categoria": "intros",
+      "titulo": "Revelado partido",
+      "descripcion": "Cada renglón del título se parte en dos franjas: barras de color entran desde lados opuestos, lo tapan y se van destapando el texto, entre dos líneas finas.",
+      "duracion": 105,
+      "cuadroRepresentativo": 50,
+      "paleta": "azul-blanco",
+      "sonidos": [
+        "swoosh",
+        "whoosh",
+        "click",
+        "whoosh-reverse"
+      ],
+      "tags": [
+        "intro",
+        "título",
+        "barras",
+        "máscara",
+        "revelado"
+      ],
+      "props": {
+        "title": {
+          "porDefecto": "Nueva temporada",
+          "descripcion": "Título. Se acomoda solo en una a tres líneas (más líneas en vertical)."
+        },
+        "subtitle": {
+          "porDefecto": "Capítulo 1 · El comienzo",
+          "descripcion": "Bajada debajo de la línea inferior. Vacío para no mostrarla."
+        },
+        "label": {
+          "porDefecto": "Estreno",
+          "descripcion": "Etiqueta corta en mono arriba del título. Vacío para no mostrarla."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los barridos de las barras y la salida."
+        }
+      },
+      "consejos": [
+        "Funciona como apertura de capítulo o de sección; con «cinetica» cada barra toma otro color.",
+        "Sale sola en los últimos 16 cuadros: dejala entera y cortá al contenido."
+      ],
+      "codigo": "src/elements/intros/SplitReveal.tsx",
+      "exporta": [
+        "SplitReveal",
+        "splitRevealEntry"
+      ],
+      "vistaPrevia": "docs/previews/intro-split-reveal.jpg"
+    },
+    {
+      "id": "intro-stripes",
+      "categoria": "intros",
+      "titulo": "Cinta de peligro",
+      "descripcion": "Un telón de rayas diagonales, como cinta de obra, cruza la pantalla y deja el título enmarcado entre dos cintas con un cartelito; al final las rayas vuelven y se van para el otro lado.",
+      "duracion": 120,
+      "cuadroRepresentativo": 48,
+      "paleta": "amarillo-negro",
+      "sonidos": [
+        "whoosh",
+        "hit",
+        "swoosh",
+        "pop"
+      ],
+      "tags": [
+        "intro",
+        "rayas",
+        "cinta",
+        "peligro",
+        "amarillo",
+        "afiche"
+      ],
+      "props": {
+        "title": {
+          "porDefecto": "Prohibido aburrirse",
+          "descripcion": "Título en mayúsculas condensadas (se acomoda en una a tres líneas)."
+        },
+        "label": {
+          "porDefecto": "Nuevo video",
+          "descripcion": "Cartel chico en mono sobre la cinta de arriba. Vacío para no mostrarlo."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los barridos del telón, el golpe del título y el cartel."
+        }
+      },
+      "consejos": [
+        "Su paleta natural es «amarillo-negro»; en paletas multicolor las rayas usan el segundo acento.",
+        "Sirve para avisos, «en construcción», reglas o advertencias con humor.",
+        "Entra y sale sola: pegala antes del contenido sin transición extra."
+      ],
+      "codigo": "src/elements/intros/Stripes.tsx",
+      "exporta": [
+        "StripesIntro",
+        "stripesIntroEntry"
+      ],
+      "vistaPrevia": "docs/previews/intro-stripes.jpg"
+    },
+    {
+      "id": "intro-grid-build",
+      "categoria": "intros",
+      "titulo": "Grilla de píxeles",
+      "descripcion": "Una grilla binaria arma el título en píxeles gigantes con una ola de celdas y un cabezal que barre, y después los píxeles se resuelven en la tipografía real.",
+      "duracion": 105,
+      "cuadroRepresentativo": 34,
+      "paleta": "lima-negro",
+      "sonidos": [
+        "sparkle",
+        "riser",
+        "click",
+        "hit",
+        "type"
+      ],
+      "tags": [
+        "intro",
+        "píxeles",
+        "grilla",
+        "binario",
+        "8 bits",
+        "título"
+      ],
+      "props": {
+        "title": {
+          "porDefecto": "Hola",
+          "descripcion": "Texto que se arma en píxeles (letras, números y ¡!¿?.,:-). Corto queda mejor: de 2 a 8 letras."
+        },
+        "subtitle": {
+          "porDefecto": "Bienvenidos al canal",
+          "descripcion": "Línea en mono que se escribe debajo cuando aparece la tipografía. Vacío para no mostrarla."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el brillo de las celdas, la subida, el «clic» de bloqueo y el golpe final."
+        }
+      },
+      "consejos": [
+        "Ideal para canales de tecnología, juegos o datos. En paletas multicolor cada fila de píxeles toma un acento.",
+        "Con títulos largos parte el texto en líneas; más de 10 letras por línea achica mucho los píxeles."
+      ],
+      "codigo": "src/elements/intros/GridBuild.tsx",
+      "exporta": [
+        "GridBuild",
+        "gridBuildEntry"
+      ],
+      "vistaPrevia": "docs/previews/intro-grid-build.jpg"
+    },
+    {
+      "id": "intro-countdown",
+      "categoria": "intros",
+      "titulo": "Cuenta regresiva",
+      "descripcion": "Cuenta 3-2-1 de película: un anillo barre el dial, las marcas se encienden a su paso y cada número entra con un golpe; termina en un destello que deja el título.",
+      "duracion": 120,
+      "cuadroRepresentativo": 34,
+      "paleta": "crema-tinta",
+      "sonidos": [
+        "tick",
+        "click",
+        "riser",
+        "impact"
+      ],
+      "tags": [
+        "intro",
+        "cuenta regresiva",
+        "3 2 1",
+        "dial",
+        "película",
+        "en vivo"
+      ],
+      "props": {
+        "from": {
+          "porDefecto": 3,
+          "descripcion": "Desde qué número cuenta (1 a 9). Cada número dura 24 cuadros; sumá 24 cuadros a la duración por cada número extra."
+        },
+        "title": {
+          "porDefecto": "Empezamos",
+          "descripcion": "Título que aparece después del destello."
+        },
+        "subtitle": {
+          "porDefecto": "En vivo desde el estudio",
+          "descripcion": "Línea en mono debajo del título. Vacío para no mostrarla."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los ticks de cada número, la subida y el golpe final."
+        }
+      },
+      "consejos": [
+        "Perfecta antes de un vivo, un lanzamiento o un reto. Con «crema-tinta» parece un líder de película.",
+        "En paletas dúo el fondo se invierte en cada número; en multicolor recorre los acentos."
+      ],
+      "codigo": "src/elements/intros/Countdown.tsx",
+      "exporta": [
+        "Countdown",
+        "countdownEntry"
+      ],
+      "vistaPrevia": "docs/previews/intro-countdown.jpg"
+    },
+    {
+      "id": "intro-glitch",
+      "categoria": "intros",
+      "titulo": "Glitch",
+      "descripcion": "Título con falla digital: franjas desplazadas, copias corridas de color, líneas de barrido y bloques que titilan hasta que todo se acomoda; se apaga como un televisor viejo.",
+      "duracion": 105,
+      "cuadroRepresentativo": 9,
+      "paleta": "neon",
+      "sonidos": [
+        "glitch",
+        "type",
+        "shutter"
+      ],
+      "tags": [
+        "intro",
+        "glitch",
+        "digital",
+        "falla",
+        "tecnología",
+        "tv"
+      ],
+      "props": {
+        "title": {
+          "porDefecto": "Señal recuperada",
+          "descripcion": "Título en mayúsculas condensadas (una a tres líneas)."
+        },
+        "subtitle": {
+          "porDefecto": "Transmisión 01",
+          "descripcion": "Línea en mono que se escribe debajo, con cursor. Vacío para no mostrarla."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los glitches, el tipeo y el apagado final."
+        }
+      },
+      "consejos": [
+        "En paletas dúo las copias corridas se hacen con tinta y con papel (recortes), así que sigue funcionando en dos colores.",
+        "Va muy bien en temas de tecnología, misterio o hackeo; combiná con «intro-terminal» para una serie."
+      ],
+      "codigo": "src/elements/intros/Glitch.tsx",
+      "exporta": [
+        "Glitch",
+        "glitchEntry"
+      ],
+      "vistaPrevia": "docs/previews/intro-glitch.jpg"
+    },
+    {
+      "id": "intro-terminal",
+      "categoria": "intros",
+      "titulo": "Terminal",
+      "descripcion": "Una terminal escribe un comando, imprime su salida con estados y una barra de progreso, y después el título grande se tipea en mono con cursor de bloque.",
+      "duracion": 135,
+      "cuadroRepresentativo": 62,
+      "paleta": "menta-tinta",
+      "sonidos": [
+        "pop",
+        "type",
+        "click",
+        "tick",
+        "ding",
+        "swoosh"
+      ],
+      "tags": [
+        "intro",
+        "terminal",
+        "código",
+        "programación",
+        "mono",
+        "dev"
+      ],
+      "props": {
+        "command": {
+          "porDefecto": "npx clapy intro --estilo terminal",
+          "descripcion": "Comando que se tipea en la terminal (un carácter por cuadro)."
+        },
+        "lines": {
+          "porDefecto": [
+            "paleta cargada: menta-tinta",
+            "fuentes listas",
+            "16 efectos en el catálogo",
+            "armando el título"
+          ],
+          "descripcion": "Líneas de salida; cada una aparece con [ok]. La última muestra un indicador girando hasta que termina la barra."
+        },
+        "title": {
+          "porDefecto": "Hola, mundo",
+          "descripcion": "Título grande que se escribe en mono al final."
+        },
+        "subtitle": {
+          "porDefecto": "// episodio 01: arrancamos",
+          "descripcion": "Comentario chico debajo del título. Vacío para no mostrarlo."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el tipeo, el enter, las líneas y el cierre."
+        }
+      },
+      "consejos": [
+        "Para contenido de programación o tecnología. Mantené el comando en menos de 40 caracteres para que la letra no se achique.",
+        "Si alargás el comando o sumás líneas, sumá cuadros a la duración: el título aparece después de la barra."
+      ],
+      "codigo": "src/elements/intros/Terminal.tsx",
+      "exporta": [
+        "Terminal",
+        "terminalEntry"
+      ],
+      "vistaPrevia": "docs/previews/intro-terminal.jpg"
+    },
+    {
+      "id": "intro-circle-burst",
+      "categoria": "intros",
+      "titulo": "Estallido de círculos",
+      "descripcion": "Un punto se junta y estalla en anillos concéntricos escalonados y partículas; un disco crece detrás y el título salta letra por letra con rebote, invirtiendo el color sobre el disco.",
+      "duracion": 105,
+      "cuadroRepresentativo": 56,
+      "paleta": "aura",
+      "sonidos": [
+        "pop",
+        "swish-up",
+        "impact",
+        "sparkle",
+        "whoosh-reverse"
+      ],
+      "tags": [
+        "intro",
+        "círculos",
+        "estallido",
+        "partículas",
+        "anillos",
+        "festejo"
+      ],
+      "props": {
+        "title": {
+          "porDefecto": "¡Bienvenidos!",
+          "descripcion": "Título que salta letra por letra (una a tres líneas)."
+        },
+        "subtitle": {
+          "porDefecto": "Temporada 2 · Episodio 1",
+          "descripcion": "Línea en mono debajo del disco. Vacío para no mostrarla."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el punto, el estallido, las chispas y la salida."
+        }
+      },
+      "consejos": [
+        "Buena para festejos, anuncios y bienvenidas. En paletas multicolor cada anillo y partícula toma un acento.",
+        "La parte del título que cae sobre el disco cambia de color sola, así se lee en cualquier paleta."
+      ],
+      "codigo": "src/elements/intros/CircleBurst.tsx",
+      "exporta": [
+        "CircleBurst",
+        "circleBurstEntry"
+      ],
+      "vistaPrevia": "docs/previews/intro-circle-burst.jpg"
+    },
+    {
+      "id": "intro-logo-orbit",
+      "categoria": "intros",
+      "titulo": "Órbita de logo",
+      "descripcion": "Tres puntos orbitan con estela, se cierran en espiral y chocan en el centro; salen convertidos en un logo geométrico (círculo, cuadrado y triángulo) y aparece el nombre de la marca.",
+      "duracion": 120,
+      "cuadroRepresentativo": 70,
+      "paleta": "violeta-crema",
+      "sonidos": [
+        "whoosh",
+        "riser",
+        "hit",
+        "pop",
+        "swoosh",
+        "whoosh-reverse"
+      ],
+      "tags": [
+        "intro",
+        "logo",
+        "órbita",
+        "formas",
+        "marca",
+        "geométrico"
+      ],
+      "props": {
+        "name": {
+          "porDefecto": "Órbita",
+          "descripcion": "Nombre de la marca, al lado del logo en horizontal y debajo en vertical."
+        },
+        "tagline": {
+          "porDefecto": "Estudio de motion",
+          "descripcion": "Bajada en mono debajo del nombre. Vacío para no mostrarla."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan las órbitas, la subida, el choque, los «pop» de las formas y la salida."
+        }
+      },
+      "consejos": [
+        "Para marcas, estudios o productos sin logo propio: el logo geométrico es neutro y toma los colores de la paleta.",
+        "Con nombres largos el conjunto se achica solo para entrar en el área segura."
+      ],
+      "codigo": "src/elements/intros/LogoOrbit.tsx",
+      "exporta": [
+        "LogoOrbit",
+        "logoOrbitEntry"
+      ],
+      "vistaPrevia": "docs/previews/intro-logo-orbit.jpg"
+    },
+    {
+      "id": "intro-kinetic-type",
+      "categoria": "intros",
+      "titulo": "Tipografía cinética",
+      "descripcion": "Tres o cuatro frases cortas, cada una con su propio movimiento (golpe de escala, pila deslizante, giro y cascada de letras), mientras el fondo cambia de color entre frase y frase.",
+      "duracion": 144,
+      "cuadroRepresentativo": 52,
+      "paleta": "rosa-negro",
+      "sonidos": [
+        "hit",
+        "swoosh",
+        "click",
+        "swish-up",
+        "pop",
+        "ding"
+      ],
+      "tags": [
+        "intro",
+        "tipografía",
+        "kinetic",
+        "frases",
+        "ritmo",
+        "energía"
+      ],
+      "props": {
+        "phrases": {
+          "porDefecto": [
+            "Ideas",
+            "que se mueven",
+            "a tu ritmo",
+            "¡Arrancamos!"
+          ],
+          "descripcion": "Frases cortas, en orden. La última siempre cae en cascada; las demás rotan entre golpe de escala, pila (una palabra por línea) y giro. Funciona mejor con 3 o 4 frases de 1 a 3 palabras."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los golpes, los barridos y la caída de las letras."
+        }
+      },
+      "consejos": [
+        "Las frases se reparten la duración: si sumás frases, alargá el video para que cada una respire.",
+        "En la pila, la última palabra va resaltada en un bloque: poné ahí la palabra clave.",
+        "Con paletas multicolor cada frase toma un acento distinto y aparece una franja de color delante de cada barrido."
+      ],
+      "codigo": "src/elements/intros/KineticType.tsx",
+      "exporta": [
+        "KineticType",
+        "kineticTypeEntry"
+      ],
+      "vistaPrevia": "docs/previews/intro-kinetic-type.jpg"
+    },
+    {
+      "id": "tr-pixel-portal",
+      "categoria": "transitions",
+      "titulo": "Portal de píxeles",
+      "descripcion": "La transición insignia: la escena que sale se rompe en píxeles, un anillo dentado de bloques de color se abre desde un punto con la escena nueva adentro, los bloques vuelan hacia la cámara y la imagen nueva se enfoca.",
+      "duracion": 90,
+      "cuadroRepresentativo": 43,
+      "paleta": "cinetica",
+      "sonidos": [
+        "glitch",
+        "whoosh",
+        "hit"
+      ],
+      "tags": [
+        "píxeles",
+        "portal",
+        "glitch",
+        "anillo",
+        "partículas",
+        "insignia"
+      ],
+      "props": {
+        "seed": {
+          "porDefecto": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "descripcion": "Punto donde se abre el portal, de 0 a 1 ({ x: 0.5, y: 0.5 } es el centro). Ponelo sobre lo importante de la escena que entra."
+        },
+        "blockSize": {
+          "porDefecto": 36,
+          "descripcion": "Tamaño de los bloques de píxel, en u (36 por defecto; 24 es más fino, 60 más grueso)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el glitch, el whoosh y el golpe en los cuadros justos de la transición."
+        }
+      },
+      "consejos": [
+        "Funciona mejor entre dos escenas muy distintas (un título y una cámara, una pantalla y una cara): el anillo de color tapa el corte.",
+        "Poné la semilla sobre la cara o el objeto de la escena nueva, así lo primero que se ve adentro del portal es lo importante.",
+        "Usalo una o dos veces por video, en los cambios de tema; para cortes rápidos dentro del mismo tema, mejor un corte glitch o un empuje."
+      ],
+      "codigo": "src/elements/transitions/PixelPortal.tsx",
+      "exporta": [
+        "PIXEL_PORTAL_DEFAULTS",
+        "pixelPortalTiming",
+        "pixelPortal",
+        "pixelPortalEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-pixel-portal.jpg"
+    },
+    {
+      "id": "tr-circle-iris",
+      "categoria": "transitions",
+      "titulo": "Iris circular",
+      "descripcion": "El clásico iris de cine: la escena se cierra en un círculo con un anillo de tinta que persigue el borde, queda un punto que late y la escena nueva se abre desde ahí.",
+      "duracion": 90,
+      "cuadroRepresentativo": 53,
+      "paleta": "amarillo-negro",
+      "sonidos": [
+        "whoosh-reverse",
+        "pop",
+        "swoosh"
+      ],
+      "tags": [
+        "iris",
+        "círculo",
+        "anillo",
+        "clásico",
+        "cine"
+      ],
+      "props": {
+        "seed": {
+          "porDefecto": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "descripcion": "Centro del iris, de 0 a 1 ({ x: 0.5, y: 0.5 } es el centro). Ponelo sobre la cara o el objeto que querés señalar."
+        },
+        "ringWidth": {
+          "porDefecto": 26,
+          "descripcion": "Grosor del anillo de tinta, en u."
+        },
+        "mode": {
+          "porDefecto": "close-open",
+          "descripcion": "close-open: cierra sobre la escena que sale y abre la nueva (28 cuadros). open: solo abre la nueva encima de la vieja (mejor con unos 20 cuadros)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el whoosh de cierre, el pop del punto y el swoosh de apertura."
+        }
+      },
+      "consejos": [
+        "Cerrá sobre algo concreto (una cara, un botón, un logo) moviendo la semilla: el iris dirige la mirada.",
+        "Queda muy bien al cerrar un capítulo o antes de un remate; para cortes frecuentes usá el modo open, que es más corto."
+      ],
+      "codigo": "src/elements/transitions/CircleIris.tsx",
+      "exporta": [
+        "CIRCLE_IRIS_DEFAULTS",
+        "circleIrisTiming",
+        "circleIris",
+        "circleIrisEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-circle-iris.jpg"
+    },
+    {
+      "id": "tr-stripes",
+      "categoria": "transitions",
+      "titulo": "Franjas diagonales",
+      "descripcion": "Franjas en diagonal, de colores alternados, cruzan la pantalla una detrás de otra y dejan la escena nueva a su paso. Gráfica, rápida y muy de afiche.",
+      "duracion": 90,
+      "cuadroRepresentativo": 44,
+      "paleta": "rojo-negro",
+      "sonidos": [
+        "whoosh",
+        "swoosh"
+      ],
+      "tags": [
+        "franjas",
+        "diagonal",
+        "barrido",
+        "rayas",
+        "afiche"
+      ],
+      "props": {
+        "direction": {
+          "porDefecto": "right",
+          "descripcion": "Hacia dónde viajan las franjas: left, right, up o down."
+        },
+        "count": {
+          "porDefecto": 6,
+          "descripcion": "Cantidad de franjas (4 a 8 queda bien). Cada una lleva una franja fina del otro color."
+        },
+        "tilt": {
+          "porDefecto": 24,
+          "descripcion": "Inclinación de las franjas, en grados (0 = rectas, 24 por defecto)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el whoosh y el swoosh de las franjas."
+        }
+      },
+      "consejos": [
+        "En una paleta de dos colores las franjas alternan tinta y papel: el momento en que tapan todo es un fondo rayado muy gráfico.",
+        "Usá la misma dirección en todo el video para que los cambios de escena se lean como avance."
+      ],
+      "codigo": "src/elements/transitions/Stripes.tsx",
+      "exporta": [
+        "STRIPES_DEFAULTS",
+        "stripesTiming",
+        "stripes",
+        "stripesEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-stripes.jpg"
+    },
+    {
+      "id": "tr-shutter",
+      "categoria": "transitions",
+      "titulo": "Persiana",
+      "descripcion": "Como una persiana americana: las láminas giran y se cierran sobre la escena una tras otra, y al abrirse ya está la escena nueva. Seco y con ritmo, con sonido de obturador.",
+      "duracion": 90,
+      "cuadroRepresentativo": 44,
+      "paleta": "azul-blanco",
+      "sonidos": [
+        "shutter"
+      ],
+      "tags": [
+        "persiana",
+        "láminas",
+        "obturador",
+        "cortina"
+      ],
+      "props": {
+        "slats": {
+          "porDefecto": 8,
+          "descripcion": "Cantidad de láminas (6 a 12)."
+        },
+        "axis": {
+          "porDefecto": "auto",
+          "descripcion": "Dirección de las láminas: auto (horizontales en apaisado y cuadrado, verticales en vertical), horizontal o vertical."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena el obturador al cerrar y al abrir."
+        }
+      },
+      "consejos": [
+        "Va muy bien con cortes al ritmo de la música: el cierre cae en un golpe y la apertura en el siguiente.",
+        "Con pocas láminas (5 o 6) se siente más pesado y teatral; con 12 o más, más nervioso."
+      ],
+      "codigo": "src/elements/transitions/Shutter.tsx",
+      "exporta": [
+        "SHUTTER_DEFAULTS",
+        "shutterTiming",
+        "shutter",
+        "shutterEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-shutter.jpg"
+    },
+    {
+      "id": "tr-split",
+      "categoria": "transitions",
+      "titulo": "Pantalla partida",
+      "descripcion": "Una línea fina destella en el medio, la escena se parte en dos mitades que se abren hacia los costados y en el hueco aparece la escena nueva.",
+      "duracion": 90,
+      "cuadroRepresentativo": 47,
+      "paleta": "crema-tinta",
+      "sonidos": [
+        "tick",
+        "whoosh"
+      ],
+      "tags": [
+        "partida",
+        "mitades",
+        "apertura",
+        "línea",
+        "corte"
+      ],
+      "props": {
+        "axis": {
+          "porDefecto": "auto",
+          "descripcion": "Dirección del corte: auto (vertical en apaisado y cuadrado, horizontal en vertical), vertical u horizontal."
+        },
+        "tilt": {
+          "porDefecto": 0,
+          "descripcion": "Inclinación del corte en grados: 0 es recto; entre 8 y 15 queda una diagonal con más energía."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el tic de la línea y el whoosh de la apertura."
+        }
+      },
+      "consejos": [
+        "Ideal para pasar de una presentación a un tema nuevo: se siente como abrir una puerta.",
+        "Mientras se abren las mitades, la escena que sale se dibuja dos veces: si tiene audio propio, ponelo en una pista aparte para que no se duplique."
+      ],
+      "codigo": "src/elements/transitions/Split.tsx",
+      "exporta": [
+        "SPLIT_DEFAULTS",
+        "splitTiming",
+        "split",
+        "splitEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-split.jpg"
+    },
+    {
+      "id": "tr-push-bar",
+      "categoria": "transitions",
+      "titulo": "Empuje con barra",
+      "descripcion": "La escena nueva empuja a la vieja fuera del cuadro, encabezada por una barra sólida con filetes, como una franja de carrera, que se estira con la velocidad. Directo, limpio y con mucha energía.",
+      "duracion": 90,
+      "cuadroRepresentativo": 44,
+      "paleta": "lima-negro",
+      "sonidos": [
+        "swoosh"
+      ],
+      "tags": [
+        "empuje",
+        "push",
+        "barra",
+        "deslizar"
+      ],
+      "props": {
+        "direction": {
+          "porDefecto": "left",
+          "descripcion": "Hacia dónde se mueve todo: left, right, up o down."
+        },
+        "barWidth": {
+          "porDefecto": 90,
+          "descripcion": "Grosor de la barra principal en reposo, en u (los filetes se calculan a partir de ella y todo se estira casi al doble en el momento más rápido)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena el swoosh del empuje."
+        }
+      },
+      "consejos": [
+        "Mantené la misma dirección para avanzar (left) y la contraria para volver atrás: el espectador lo lee como navegación.",
+        "En vertical queda muy bien con direction up, como si se deslizara al siguiente video."
+      ],
+      "codigo": "src/elements/transitions/PushBar.tsx",
+      "exporta": [
+        "PUSH_BAR_DEFAULTS",
+        "pushBarTiming",
+        "pushBar",
+        "pushBarEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-push-bar.jpg"
+    },
+    {
+      "id": "tr-glitch-cut",
+      "categoria": "transitions",
+      "titulo": "Corte glitch",
+      "descripcion": "Un corte de 12 cuadros con error digital: la imagen se desgarra en franjas corridas, aparecen copias desfasadas en dos colores, un destello y la escena nueva entra impresa en negativo antes de asentarse.",
+      "duracion": 90,
+      "cuadroRepresentativo": 43,
+      "paleta": "cian-negro",
+      "sonidos": [
+        "glitch",
+        "hit"
+      ],
+      "tags": [
+        "glitch",
+        "error",
+        "digital",
+        "corte",
+        "rgb"
+      ],
+      "props": {
+        "slices": {
+          "porDefecto": 7,
+          "descripcion": "Cantidad de franjas que se corren en cada cuadro."
+        },
+        "shift": {
+          "porDefecto": 90,
+          "descripcion": "Corrimiento máximo de una franja, en u."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el glitch y el golpe del destello."
+        }
+      },
+      "consejos": [
+        "Es un corte, no un pase largo: usalo para cambios bruscos, remates o saltos de tema.",
+        "Combina con textos y overlays de estética tecnológica; no lo uses en momentos emotivos o lentos."
+      ],
+      "codigo": "src/elements/transitions/GlitchCut.tsx",
+      "exporta": [
+        "GLITCH_CUT_DEFAULTS",
+        "glitchCutTiming",
+        "glitchCut",
+        "glitchCutEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-glitch-cut.jpg"
+    },
+    {
+      "id": "tr-flash-invert",
+      "categoria": "transitions",
+      "titulo": "Destello invertido",
+      "descripcion": "Estrobo en dos colores para los drops: dos o tres cuadros sueltos se imprimen en negativo con un golpe de zoom y el corte cae justo en uno de ellos.",
+      "duracion": 90,
+      "cuadroRepresentativo": 45,
+      "paleta": "rosa-negro",
+      "sonidos": [
+        "tick",
+        "impact"
+      ],
+      "tags": [
+        "flash",
+        "estrobo",
+        "drop",
+        "negativo",
+        "beat"
+      ],
+      "props": {
+        "flashes": {
+          "porDefecto": 3,
+          "descripcion": "Cuántos cuadros invertidos: 1 (solo el corte), 2 o 3."
+        },
+        "punch": {
+          "porDefecto": 0.05,
+          "descripcion": "Zoom extra en los cuadros invertidos (0.05 = 5 %; 0 lo apaga)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el tic previo y el impacto del corte."
+        }
+      },
+      "consejos": [
+        "Poné el cuadro 4 de la transición justo en el golpe de la música: el corte y el impacto caen juntos.",
+        "Usalo pocas veces y solo en los picos de energía; repetido pierde fuerza y cansa la vista.",
+        "Los destellos rápidos pueden molestar a personas sensibles a la luz: no encadenes muchos seguidos."
+      ],
+      "codigo": "src/elements/transitions/FlashInvert.tsx",
+      "exporta": [
+        "FLASH_INVERT_DEFAULTS",
+        "flashInvertTiming",
+        "flashInvert",
+        "flashInvertEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-flash-invert.jpg"
+    },
+    {
+      "id": "tr-mosaic",
+      "categoria": "transitions",
+      "titulo": "Mosaico",
+      "descripcion": "La pantalla se vuelve una grilla de baldosas: en una ola que sale de un punto, cada una entra girando como un cuadrado sólido en damero de dos colores y se da vuelta como una carta para mostrar la escena nueva.",
+      "duracion": 90,
+      "cuadroRepresentativo": 44,
+      "paleta": "blanco-negro",
+      "sonidos": [
+        "type",
+        "pop"
+      ],
+      "tags": [
+        "mosaico",
+        "baldosas",
+        "grilla",
+        "damero",
+        "píxeles",
+        "binario"
+      ],
+      "props": {
+        "cell": {
+          "porDefecto": 120,
+          "descripcion": "Tamaño de cada baldosa, en u (entre 60 y 200 queda bien; más chico, más textura)."
+        },
+        "seed": {
+          "porDefecto": {
+            "x": 0.12,
+            "y": 0.2
+          },
+          "descripcion": "Punto donde arranca la ola, de 0 a 1 en x e y ({ x: 0.5, y: 0.5 } es el centro)."
+        },
+        "scatter": {
+          "porDefecto": 0.35,
+          "descripcion": "Cuánto desorden hay en el orden de las baldosas: 0 es una ola limpia desde el punto, 1 es puro ruido."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los clics de las baldosas y el pop del medio."
+        }
+      },
+      "consejos": [
+        "Poné el punto de inicio donde está la acción de la escena que sale: la ola parece nacer de ahí.",
+        "Con scatter en 0 se lee como una onda prolija; entre 0.6 y 1 se siente más digital y nervioso.",
+        "Las baldosas grandes (160 u o más) quedan mejor en pantallas chicas y en vertical."
+      ],
+      "codigo": "src/elements/transitions/Mosaic.tsx",
+      "exporta": [
+        "MOSAIC_DEFAULTS",
+        "mosaicTiming",
+        "mosaic",
+        "mosaicEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-mosaic.jpg"
+    },
+    {
+      "id": "tr-ink-blob",
+      "categoria": "transitions",
+      "titulo": "Mancha de tinta",
+      "descripcion": "Una mancha orgánica de tinta se expande desde un punto, tira gotas que después se traga y deja ver la escena nueva adentro, con un filo del otro color (en paletas multicolor, en capas de dos acentos). Suave, líquida y muy gráfica.",
+      "duracion": 90,
+      "cuadroRepresentativo": 46,
+      "paleta": "violeta-crema",
+      "sonidos": [
+        "pop",
+        "whoosh"
+      ],
+      "tags": [
+        "tinta",
+        "mancha",
+        "orgánico",
+        "líquido",
+        "blob",
+        "acuarela"
+      ],
+      "props": {
+        "seed": {
+          "porDefecto": {
+            "x": 0.36,
+            "y": 0.58
+          },
+          "descripcion": "Punto donde cae la tinta, de 0 a 1 en x e y ({ x: 0.5, y: 0.5 } es el centro)."
+        },
+        "wobble": {
+          "porDefecto": 0.7,
+          "descripcion": "Qué tan irregular es el borde: 0 es casi un círculo, 1 es muy líquido."
+        },
+        "drops": {
+          "porDefecto": 8,
+          "descripcion": "Cantidad de gotas que salpica alrededor (0 a 16)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el pop de la gota y el whoosh de la expansión."
+        }
+      },
+      "consejos": [
+        "Hacé caer la tinta donde está el foco de la escena que entra: la mancha parece abrir una ventana justo ahí.",
+        "Con wobble bajo (0.2 a 0.4) queda elegante y suave; arriba de 0.8 se vuelve más divertido y caricaturesco."
+      ],
+      "codigo": "src/elements/transitions/InkBlob.tsx",
+      "exporta": [
+        "INK_BLOB_DEFAULTS",
+        "inkBlobTiming",
+        "inkBlob",
+        "inkBlobEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-ink-blob.jpg"
+    },
+    {
+      "id": "tr-shape-wipe",
+      "categoria": "transitions",
+      "titulo": "Barrido con forma",
+      "descripcion": "Tres formas anidadas aparecen de un golpe en un punto (dos de color y, adentro, la escena nueva) y la cámara se zambulle en ellas hasta que la de adentro cubre todo el cuadro. Círculo, triángulo, estrella, chevrón o cuadrado.",
+      "duracion": 90,
+      "cuadroRepresentativo": 42,
+      "paleta": "naranja-tinta",
+      "sonidos": [
+        "pop",
+        "whoosh"
+      ],
+      "tags": [
+        "forma",
+        "triángulo",
+        "estrella",
+        "chevrón",
+        "círculo",
+        "cuadrado",
+        "zoom"
+      ],
+      "props": {
+        "shape": {
+          "porDefecto": "triangle",
+          "descripcion": "Forma: circle, triangle, star, chevron o square."
+        },
+        "seed": {
+          "porDefecto": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "descripcion": "Punto donde aparecen las formas, de 0 a 1 en x e y ({ x: 0.5, y: 0.5 } es el centro)."
+        },
+        "spin": {
+          "porDefecto": 120,
+          "descripcion": "Cuántos grados giran las formas durante la transición (0 las deja quietas; negativo gira al revés)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el pop de las formas y el whoosh de la zambullida."
+        }
+      },
+      "consejos": [
+        "Elegí la forma por el tono del video: chevron para avanzar o pasar de tema, triangle o square para algo más gráfico, circle para algo más amable.",
+        "Ubicá el punto sobre algo importante de la escena que sale: la cámara parece meterse ahí.",
+        "La estrella es divertida pero muy retro: usala con intención (humor, guiño noventoso)."
+      ],
+      "codigo": "src/elements/transitions/ShapeWipe.tsx",
+      "exporta": [
+        "SHAPE_WIPE_DEFAULTS",
+        "shapeWipeTiming",
+        "shapeWipe",
+        "shapeWipeEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-shape-wipe.jpg"
+    },
+    {
+      "id": "tr-whip-pan",
+      "categoria": "transitions",
+      "titulo": "Paneo látigo",
+      "descripcion": "La cámara pega un latigazo de costado de una escena a la otra, con desenfoque de movimiento que sigue la velocidad y líneas de velocidad encima. El clásico de los videos con energía.",
+      "duracion": 90,
+      "cuadroRepresentativo": 44,
+      "paleta": "menta-tinta",
+      "sonidos": [
+        "swoosh"
+      ],
+      "tags": [
+        "paneo",
+        "latigazo",
+        "whip",
+        "desenfoque",
+        "velocidad"
+      ],
+      "props": {
+        "direction": {
+          "porDefecto": "left",
+          "descripcion": "Hacia dónde se va la imagen: left, right, up o down."
+        },
+        "blur": {
+          "porDefecto": 1,
+          "descripcion": "Fuerza del desenfoque de movimiento: 0 lo apaga, 1 es lo normal, hasta 2."
+        },
+        "lines": {
+          "porDefecto": 12,
+          "descripcion": "Cantidad de líneas de velocidad encima (0 las apaga; 8 a 16 queda bien)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena el swoosh del latigazo."
+        }
+      },
+      "consejos": [
+        "Encadená varios en la misma dirección para un montaje rápido; alterná left y right para un ida y vuelta.",
+        "Queda más natural si las dos escenas ya tienen algo de movimiento hacia el mismo lado.",
+        "En vertical probá direction up: se siente como deslizar al siguiente video."
+      ],
+      "codigo": "src/elements/transitions/WhipPan.tsx",
+      "exporta": [
+        "WHIP_PAN_DEFAULTS",
+        "whipPanTiming",
+        "whipPan",
+        "whipPanEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-whip-pan.jpg"
+    },
+    {
+      "id": "tr-light-sweep",
+      "categoria": "transitions",
+      "titulo": "Barrido de luz",
+      "descripcion": "Una banda de luz brillante, teñida con la paleta, cruza el cuadro en diagonal y la escena nueva aparece justo detrás, como si la luz la fuera revelando. Elegante, ideal para marcas y momentos premium.",
+      "duracion": 90,
+      "cuadroRepresentativo": 44,
+      "paleta": "neon",
+      "sonidos": [
+        "whoosh",
+        "sparkle"
+      ],
+      "tags": [
+        "luz",
+        "brillo",
+        "reflejo",
+        "barrido",
+        "elegante",
+        "glow"
+      ],
+      "props": {
+        "tilt": {
+          "porDefecto": 20,
+          "descripcion": "Inclinación de la banda respecto de la vertical, en grados (0 es vertical; 15 a 30 queda bien)."
+        },
+        "direction": {
+          "porDefecto": "right",
+          "descripcion": "Hacia dónde viaja la luz: right o left."
+        },
+        "width": {
+          "porDefecto": 360,
+          "descripcion": "Ancho de la banda con su brillo, en u."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el whoosh suave y el brillo."
+        }
+      },
+      "consejos": [
+        "Brilla más en paletas oscuras (neon, aura, cinética invertida): sobre fondos claros se lee como un destello que lava la imagen.",
+        "Combina muy bien con logos y títulos: el reflejo pasa por encima como sobre una superficie pulida."
+      ],
+      "codigo": "src/elements/transitions/LightSweep.tsx",
+      "exporta": [
+        "LIGHT_SWEEP_DEFAULTS",
+        "lightSweepTiming",
+        "lightSweep",
+        "lightSweepEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-light-sweep.jpg"
+    },
+    {
+      "id": "tr-zoom-through",
+      "categoria": "transitions",
+      "titulo": "Zoom a través",
+      "descripcion": "La cámara se zambulle en un punto de la escena que sale, cada vez más rápido, y sale de la escena nueva por el mismo punto, con líneas de velocidad radiales y un destello en el corte.",
+      "duracion": 90,
+      "cuadroRepresentativo": 44,
+      "paleta": "aura",
+      "sonidos": [
+        "whoosh",
+        "hit"
+      ],
+      "tags": [
+        "zoom",
+        "acercamiento",
+        "velocidad",
+        "túnel",
+        "impacto"
+      ],
+      "props": {
+        "seed": {
+          "porDefecto": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "descripcion": "Punto en el que se mete la cámara, de 0 a 1 en x e y ({ x: 0.5, y: 0.5 } es el centro)."
+        },
+        "depth": {
+          "porDefecto": 5,
+          "descripcion": "Qué tan profundo es el zoom: 2 es suave, 5 es fuerte, hasta 10."
+        },
+        "lines": {
+          "porDefecto": 30,
+          "descripcion": "Cantidad de líneas de velocidad radiales (0 las apaga)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el whoosh y el golpe del corte."
+        }
+      },
+      "consejos": [
+        "Elegí como punto algo que tenga sentido atravesar: una palabra, un ícono, el centro de un gráfico.",
+        "Muchos creadores evitan hacer zoom sobre video filmado: al ampliar tanto se nota la pérdida de calidad. Funciona mejor sobre gráficos, texto o capturas nítidas, o con depth bajo (2 a 3).",
+        "Con el corte en el beat de la música pega el doble: el golpe cae justo en el medio de la transición."
+      ],
+      "codigo": "src/elements/transitions/ZoomThrough.tsx",
+      "exporta": [
+        "ZOOM_THROUGH_DEFAULTS",
+        "zoomThroughTiming",
+        "zoomThrough",
+        "zoomThroughEntry"
+      ],
+      "vistaPrevia": "docs/previews/tr-zoom-through.jpg"
+    },
+    {
+      "id": "txt-word-pop",
+      "categoria": "text",
+      "titulo": "Palabras que saltan",
+      "descripcion": "Una frase que aparece palabra por palabra con un salto (escala y subida). Las palabras clave caen sobre un bloque de color. Ideal para remarcar una idea o un gancho al inicio de un video.",
+      "duracion": 120,
+      "cuadroRepresentativo": 60,
+      "paleta": "lima-negro",
+      "sonidos": [
+        "pop"
+      ],
+      "tags": [
+        "palabras",
+        "kinetic",
+        "gancho",
+        "resaltado",
+        "frase"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "Hacé videos que se sientan premium",
+          "descripcion": "La frase. Usá \\n para forzar un salto de línea. El tamaño se ajusta solo para que entre."
+        },
+        "highlight": {
+          "porDefecto": [
+            "videos",
+            "premium"
+          ],
+          "descripcion": "Palabras o frases que van sobre un bloque de acento (sin importar mayúsculas, tildes ni signos)."
+        },
+        "perWord": {
+          "porDefecto": 5,
+          "descripcion": "Cuadros entre una palabra y la siguiente (5 = 6 palabras por segundo)."
+        },
+        "font": {
+          "porDefecto": "display",
+          "descripcion": "Tipografía: display (Unbounded, ancha) o condensed (Anton, tipo afiche)."
+        },
+        "uppercase": {
+          "porDefecto": true,
+          "descripcion": "Si el texto va en mayúsculas."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un «pop» con cada palabra (más fuerte en las resaltadas)."
+        }
+      },
+      "consejos": [
+        "Funciona mejor con frases cortas (3 a 8 palabras). Para textos largos usá txt-typewriter o txt-captions.",
+        "Resaltá una o dos palabras como mucho: si todo está resaltado, nada se destaca.",
+        "Bajá perWord a 3 para un ritmo frenético o subilo a 8 para una lectura pausada."
+      ],
+      "codigo": "src/elements/text/WordPop.tsx",
+      "exporta": [
+        "WordPop",
+        "wordPopEntry"
+      ],
+      "vistaPrevia": "docs/previews/txt-word-pop.jpg"
+    },
+    {
+      "id": "txt-typewriter",
+      "categoria": "text",
+      "titulo": "Máquina de escribir",
+      "descripcion": "Un texto que se escribe letra por letra con ritmo humano (pausas en comas y puntos) y un cursor que parpadea. Sirve para ideas, guiones, prompts o mensajes de terminal.",
+      "duracion": 150,
+      "cuadroRepresentativo": 112,
+      "paleta": "cian-negro",
+      "sonidos": [
+        "type"
+      ],
+      "tags": [
+        "máquina de escribir",
+        "terminal",
+        "tipeo",
+        "cursor",
+        "prompt"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "Escribí una idea.\nClaude la convierte\nen un video.",
+          "descripcion": "El texto. Usá \\n para cada línea nueva; las líneas largas se cortan solas."
+        },
+        "cps": {
+          "porDefecto": 16,
+          "descripcion": "Velocidad en caracteres por segundo (12 = pausado, 25 = rápido)."
+        },
+        "font": {
+          "porDefecto": "mono",
+          "descripcion": "Tipografía: mono (JetBrains Mono, tipo terminal), ui (Inter) o display (Unbounded)."
+        },
+        "cursor": {
+          "porDefecto": "bloque",
+          "descripcion": "Forma del cursor: bloque (lleno) o linea (fina)."
+        },
+        "prompt": {
+          "porDefecto": "",
+          "descripcion": "Texto fijo antes de la primera línea, ya escrito y en color de acento (por ejemplo «>»). Vacío para no usarlo."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena el tecleo con cada letra."
+        }
+      },
+      "consejos": [
+        "Calculá el tiempo: un texto de 60 letras a 16 cps tarda unos 4 segundos, más las pausas de la puntuación.",
+        "Con font mono y prompt «>» parece una terminal; con display queda como un titular que se escribe en vivo.",
+        "Dejá al menos un segundo al final para que el cursor parpadee y se lea la frase completa."
+      ],
+      "codigo": "src/elements/text/Typewriter.tsx",
+      "exporta": [
+        "Typewriter",
+        "typewriterEntry"
+      ],
+      "vistaPrevia": "docs/previews/txt-typewriter.jpg"
+    },
+    {
+      "id": "txt-marker-highlight",
+      "categoria": "text",
+      "titulo": "Resaltador",
+      "descripcion": "Una frase en la que un resaltador pasa por detrás de las palabras clave: el bloque de tinta entra de izquierda a derecha y el texto cambia de color justo en el borde. Para subrayar el remate de una idea.",
+      "duracion": 120,
+      "cuadroRepresentativo": 84,
+      "paleta": "crema-tinta",
+      "sonidos": [
+        "swoosh"
+      ],
+      "tags": [
+        "resaltador",
+        "marcador",
+        "subrayado",
+        "frase",
+        "editorial"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "Menos efectos al azar, más diseño con intención.",
+          "descripcion": "La frase completa. Usá \\n para forzar un salto de línea; el tamaño se ajusta solo."
+        },
+        "highlight": {
+          "porDefecto": [
+            "diseño con intención"
+          ],
+          "descripcion": "Palabras o frases a resaltar (sin importar mayúsculas, tildes ni signos). Las palabras seguidas forman un solo trazo."
+        },
+        "font": {
+          "porDefecto": "display",
+          "descripcion": "Tipografía: display (Unbounded), ui (Inter) o condensed (Anton)."
+        },
+        "uppercase": {
+          "porDefecto": false,
+          "descripcion": "Si el texto va en mayúsculas."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un trazo con cada pasada del resaltador."
+        }
+      },
+      "consejos": [
+        "Resaltá el final de la frase: el ojo lee primero todo y el trazo remata la idea.",
+        "En paletas de varios colores cada trazo usa un acento distinto; en las de dos colores es siempre tinta.",
+        "Si la frase es larga, cortala con \\n en el lugar justo para que el trazo no quede partido en dos líneas."
+      ],
+      "codigo": "src/elements/text/MarkerHighlight.tsx",
+      "exporta": [
+        "MarkerHighlight",
+        "markerHighlightEntry"
+      ],
+      "vistaPrevia": "docs/previews/txt-marker-highlight.jpg"
+    },
+    {
+      "id": "txt-big-number",
+      "categoria": "text",
+      "titulo": "Número grande",
+      "descripcion": "Un contador que gira como un odómetro de 0 al valor final, con prefijo y sufijo, cifras de ancho fijo, una regla de marcas que se acelera y un golpe final. Para datos, métricas y resultados.",
+      "duracion": 120,
+      "cuadroRepresentativo": 84,
+      "paleta": "blanco-negro",
+      "sonidos": [
+        "tick",
+        "hit"
+      ],
+      "tags": [
+        "número",
+        "contador",
+        "dato",
+        "estadística",
+        "odómetro"
+      ],
+      "props": {
+        "value": {
+          "porDefecto": 120,
+          "descripcion": "Valor final del contador (puede tener decimales)."
+        },
+        "decimals": {
+          "porDefecto": 0,
+          "descripcion": "Cantidad de decimales que se muestran (0 a 4). Usa coma decimal y punto de miles: 1.250,5."
+        },
+        "prefix": {
+          "porDefecto": "+",
+          "descripcion": "Texto antes del número, en chico y arriba («+», «$», «US$»). Vacío para no usarlo."
+        },
+        "suffix": {
+          "porDefecto": "%",
+          "descripcion": "Texto después del número, en chico y arriba («%», «k», «M»). Vacío para no usarlo."
+        },
+        "label": {
+          "porDefecto": "Más ventas en un año",
+          "descripcion": "Leyenda debajo del número, en mayúsculas."
+        },
+        "countFrames": {
+          "porDefecto": 54,
+          "descripcion": "Cuadros que tarda en llegar al valor (54 = 1,8 s). El conteo arranca lento y acelera."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los ticks del conteo y el golpe final."
+        }
+      },
+      "consejos": [
+        "Redondeá el dato: «+120 %» se lee de un vistazo, «+119,73 %» no.",
+        "Para montos grandes usá el sufijo: value 2,5 con decimals 1 y suffix «M» queda más limpio que 2.500.000.",
+        "Dejá al menos un segundo después del golpe para que el número se lea quieto."
+      ],
+      "codigo": "src/elements/text/BigNumber.tsx",
+      "exporta": [
+        "BigNumber",
+        "bigNumberEntry"
+      ],
+      "vistaPrevia": "docs/previews/txt-big-number.jpg"
+    },
+    {
+      "id": "txt-quote",
+      "categoria": "text",
+      "titulo": "Cita",
+      "descripcion": "Una tarjeta de cita: las comillas grandes se dibujan, la frase aparece línea por línea y al final entra el autor. Para testimonios, frases célebres o una idea que querés que quede.",
+      "duracion": 150,
+      "cuadroRepresentativo": 100,
+      "paleta": "violeta-crema",
+      "sonidos": [
+        "swish-up",
+        "tick"
+      ],
+      "tags": [
+        "cita",
+        "testimonio",
+        "frase",
+        "comillas",
+        "editorial"
+      ],
+      "props": {
+        "quote": {
+          "porDefecto": "Lo simple, bien hecho, siempre se ve caro.",
+          "descripcion": "La frase, sin comillas (se dibujan solas). Usá \\n para forzar un salto de línea."
+        },
+        "author": {
+          "porDefecto": "Martina Sol",
+          "descripcion": "Nombre de quien la dijo."
+        },
+        "role": {
+          "porDefecto": "Directora creativa",
+          "descripcion": "Línea chica debajo del autor: cargo, libro o fecha. Vacío para no mostrarla."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un barrido suave al entrar y un tick con el autor."
+        }
+      },
+      "consejos": [
+        "Las citas cortas pegan más: hasta 15 palabras se leen cómodas en 4 o 5 segundos.",
+        "Dejala en pantalla un segundo extra por cada línea: la gente lee más lento de lo que creés.",
+        "Combina con bg- de fondo suave y con una transición lenta; evitá efectos ruidosos alrededor."
+      ],
+      "codigo": "src/elements/text/Quote.tsx",
+      "exporta": [
+        "Quote",
+        "quoteEntry"
+      ],
+      "vistaPrevia": "docs/previews/txt-quote.jpg"
+    },
+    {
+      "id": "txt-marquee",
+      "categoria": "text",
+      "titulo": "Marquesina",
+      "descripcion": "Bandas de texto que corren sin fin, una o dos en sentidos opuestos, rectas o cruzadas en X. Para titulares tipo «último momento», cortinas entre escenas o un fondo con mucha energía.",
+      "duracion": 120,
+      "cuadroRepresentativo": 60,
+      "paleta": "rojo-negro",
+      "sonidos": [
+        "whoosh",
+        "swoosh"
+      ],
+      "tags": [
+        "marquesina",
+        "ticker",
+        "banda",
+        "último momento",
+        "cinta"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "Último momento",
+          "descripcion": "Texto de la primera banda (se repite y va en mayúsculas)."
+        },
+        "text2": {
+          "porDefecto": "No te lo pierdas",
+          "descripcion": "Texto de la segunda banda. Vacío para repetir el de la primera."
+        },
+        "rows": {
+          "porDefecto": 2,
+          "descripcion": "Cantidad de bandas: 1 o 2. Con 2 corren en sentidos opuestos."
+        },
+        "tilt": {
+          "porDefecto": -6,
+          "descripcion": "Inclinación en grados (0 = rectas). Entre -8 y 8 se ve dinámica sin perder lectura."
+        },
+        "crossed": {
+          "porDefecto": false,
+          "descripcion": "Con 2 bandas inclinadas, si se cruzan en X (tipo cinta de peligro) en vez de ir una pegada a la otra."
+        },
+        "speed": {
+          "porDefecto": 7,
+          "descripcion": "Velocidad en unidades por cuadro (7 ≈ 210 px por segundo en Full HD)."
+        },
+        "separator": {
+          "porDefecto": "punto",
+          "descripcion": "Separador entre repeticiones: punto, estrella, rombo o flecha (apunta hacia donde corre)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un whoosh al entrar y un swoosh al salir."
+        }
+      },
+      "consejos": [
+        "Textos de 2 a 4 palabras: la banda los repite, así que cortos se leen mejor.",
+        "Con crossed en true y tilt -8 queda el clásico cruce de cintas; la banda de abajo se lee menos, así que poné ahí el texto secundario.",
+        "Sobre video, una sola banda recta abajo funciona como cintillo de noticias."
+      ],
+      "codigo": "src/elements/text/Marquee.tsx",
+      "exporta": [
+        "Marquee",
+        "marqueeEntry"
+      ],
+      "vistaPrevia": "docs/previews/txt-marquee.jpg"
+    },
+    {
+      "id": "txt-stacked-title",
+      "categoria": "text",
+      "titulo": "Título apilado",
+      "descripcion": "Un título editorial en líneas apiladas que llenan el mismo ancho, cada una subiendo desde su propia máscara, con un número de índice y una etiqueta. Para portadas, capítulos y aperturas con mucha presencia.",
+      "duracion": 120,
+      "cuadroRepresentativo": 70,
+      "paleta": "naranja-tinta",
+      "sonidos": [
+        "whoosh",
+        "tick"
+      ],
+      "tags": [
+        "título",
+        "editorial",
+        "apilado",
+        "tipografía",
+        "portada"
+      ],
+      "props": {
+        "lines": {
+          "porDefecto": [
+            "Diseño",
+            "que se",
+            "mueve"
+          ],
+          "descripcion": "Las líneas del título, una por elemento. Cada una se agranda o achica para llenar el mismo ancho."
+        },
+        "label": {
+          "porDefecto": "Capítulo uno",
+          "descripcion": "Etiqueta chica arriba, en mayúsculas (sección, capítulo, fecha)."
+        },
+        "index": {
+          "porDefecto": "01",
+          "descripcion": "Número de índice en el recuadro («01»). Vacío para ocultarlo."
+        },
+        "outline": {
+          "porDefecto": 1,
+          "descripcion": "Qué línea va solo en contorno (0 es la primera). -1 para ninguna."
+        },
+        "align": {
+          "porDefecto": "left",
+          "descripcion": "Alineación del bloque: left (a la izquierda del área segura) o center."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un whoosh al entrar y un tick por línea."
+        }
+      },
+      "consejos": [
+        "Tres líneas de 1 a 2 palabras dan el mejor bloque; las líneas cortas crecen y las largas se achican.",
+        "Alterná largos: una línea corta entre dos largas crea un ritmo visual muy de revista.",
+        "Usá outline en la línea menos importante (un «que», un «de») para que el peso quede en las palabras clave."
+      ],
+      "codigo": "src/elements/text/StackedTitle.tsx",
+      "exporta": [
+        "StackedTitle",
+        "stackedTitleEntry"
+      ],
+      "vistaPrevia": "docs/previews/txt-stacked-title.jpg"
+    },
+    {
+      "id": "txt-letters-scatter",
+      "categoria": "text",
+      "titulo": "Letras dispersas",
+      "descripcion": "Las letras llegan volando desde posiciones y ángulos al azar (siempre los mismos), se arman en la palabra, quedan quietas y se vuelven a dispersar. Para títulos con energía o la idea de «poner orden».",
+      "duracion": 120,
+      "cuadroRepresentativo": 64,
+      "paleta": "cinetica",
+      "sonidos": [
+        "whoosh-reverse",
+        "impact",
+        "whoosh"
+      ],
+      "tags": [
+        "letras",
+        "dispersión",
+        "kinetic",
+        "título",
+        "partículas"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "Del caos al orden",
+          "descripcion": "El texto (va en mayúsculas). Usá \\n para forzar un salto de línea."
+        },
+        "seed": {
+          "porDefecto": 7,
+          "descripcion": "Semilla: cambiala para obtener otro reparto de letras. El mismo número da siempre el mismo resultado."
+        },
+        "spread": {
+          "porDefecto": 1,
+          "descripcion": "Qué tan lejos arrancan y terminan las letras: 0,3 cerca, 1 normal, 1,5 desde fuera del cuadro."
+        },
+        "font": {
+          "porDefecto": "display",
+          "descripcion": "Tipografía: display (Unbounded) o condensed (Anton)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un whoosh al juntarse, un impacto al armarse y otro whoosh al dispersarse."
+        }
+      },
+      "consejos": [
+        "Textos de 1 a 4 palabras: con muchas letras el vuelo se vuelve ruido.",
+        "En paletas de varios colores las letras vuelan con los acentos y aterrizan en tinta.",
+        "Probá varias semillas hasta encontrar el reparto que más te guste; después queda fijo."
+      ],
+      "codigo": "src/elements/text/LettersScatter.tsx",
+      "exporta": [
+        "LettersScatter",
+        "lettersScatterEntry"
+      ],
+      "vistaPrevia": "docs/previews/txt-letters-scatter.jpg"
+    },
+    {
+      "id": "txt-captions",
+      "categoria": "text",
+      "titulo": "Subtítulos",
+      "descripcion": "Subtítulos para videos hablados en cuatro estilos (clásico, caja, karaoke e impacto), sincronizados palabra por palabra. Van abajo dentro del área segura y, en vertical, por encima de los botones de la app.",
+      "duracion": 210,
+      "cuadroRepresentativo": 64,
+      "paleta": "rosa-negro",
+      "sonidos": [],
+      "tags": [
+        "subtítulos",
+        "captions",
+        "karaoke",
+        "talking head",
+        "accesibilidad"
+      ],
+      "props": {
+        "words": {
+          "porDefecto": [
+            {
+              "text": "Esto",
+              "start": 0.3,
+              "end": 0.52
+            },
+            {
+              "text": "es",
+              "start": 0.52,
+              "end": 0.66
+            },
+            {
+              "text": "Clapy:",
+              "start": 0.66,
+              "end": 1.2
+            },
+            {
+              "text": "efectos",
+              "start": 1.45,
+              "end": 1.86
+            },
+            {
+              "text": "premium",
+              "start": 1.86,
+              "end": 2.38
+            },
+            {
+              "text": "para",
+              "start": 2.38,
+              "end": 2.56
+            },
+            {
+              "text": "tus",
+              "start": 2.56,
+              "end": 2.72
+            },
+            {
+              "text": "videos,",
+              "start": 2.72,
+              "end": 3.2
+            },
+            {
+              "text": "en",
+              "start": 3.36,
+              "end": 3.48
+            },
+            {
+              "text": "cualquier",
+              "start": 3.48,
+              "end": 3.9
+            },
+            {
+              "text": "formato.",
+              "start": 3.9,
+              "end": 4.5
+            },
+            {
+              "text": "Probá",
+              "start": 4.85,
+              "end": 5.18
+            },
+            {
+              "text": "los",
+              "start": 5.18,
+              "end": 5.32
+            },
+            {
+              "text": "cuatro",
+              "start": 5.32,
+              "end": 5.66
+            },
+            {
+              "text": "estilos.",
+              "start": 5.66,
+              "end": 6.3
+            }
+          ],
+          "descripcion": "Lista de palabras con su tiempo en segundos: { text, start, end }. Sale de cualquier transcripción (Whisper, por ejemplo); si tenés milisegundos, dividí por 1000."
+        },
+        "style": {
+          "porDefecto": "caja",
+          "descripcion": "clasico (frase completa sobre una franja), caja (bloque sólido: la palabra que se dice se enciende y se marca con una píldora), karaoke (la palabra dicha se pinta) o impacto (1 o 2 palabras grandes con bloque de acento)."
+        },
+        "maxWords": {
+          "porDefecto": 0,
+          "descripcion": "Máximo de palabras por subtítulo. 0 usa el del estilo: 7 en clásico, 3 en caja, 5 en karaoke y 2 en impacto."
+        }
+      },
+      "consejos": [
+        "En videos verticales usá caja o impacto: se leen en el celular sin subir el volumen.",
+        "Cortá los subtítulos en las pausas naturales: el componente ya corta en puntos, comas y silencios largos.",
+        "No los combines con un lower third en el mismo momento: los dos compiten por la parte de abajo."
+      ],
+      "codigo": "src/elements/text/Captions.tsx",
+      "exporta": [
+        "Captions",
+        "captionsEntry"
+      ],
+      "vistaPrevia": "docs/previews/txt-captions.jpg"
+    },
+    {
+      "id": "txt-split-flap",
+      "categoria": "text",
+      "titulo": "Cartel de aeropuerto",
+      "descripcion": "Un tablero de paletas como los de las estaciones: cada letra gira mostrando caracteres al azar hasta caer en la palabra, con el clic de las paletas. Para anuncios, destinos, cuentas regresivas o revelar un nombre.",
+      "duracion": 120,
+      "cuadroRepresentativo": 80,
+      "paleta": "menta-tinta",
+      "sonidos": [
+        "click"
+      ],
+      "tags": [
+        "split flap",
+        "aeropuerto",
+        "tablero",
+        "letras",
+        "revelar"
+      ],
+      "props": {
+        "text": {
+          "porDefecto": "LANZAMIENTO",
+          "descripcion": "Texto a revelar (se pasa a mayúsculas). Usá \\n para cortar filas; si no, una frase larga se reparte sola en filas para que las fichas queden grandes. Letras, números y espacios."
+        },
+        "label": {
+          "porDefecto": "Próxima salida",
+          "descripcion": "Encabezado chico arriba del tablero. Vacío para ocultarlo."
+        },
+        "flips": {
+          "porDefecto": 6,
+          "descripcion": "Vueltas mínimas de cada paleta antes de caer en su letra (cada una suma algunas al azar)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena el clic de las paletas."
+        }
+      },
+      "consejos": [
+        "Hasta 12 caracteres por fila se leen bien en vertical; para más, dividí en dos filas con \\n.",
+        "Subí flips para un suspenso más largo; con 3 o 4 revela casi de inmediato.",
+        "Queda muy bien antes de un corte: el último clic marca el tiempo para la escena siguiente."
+      ],
+      "codigo": "src/elements/text/SplitFlap.tsx",
+      "exporta": [
+        "SplitFlap",
+        "splitFlapEntry"
+      ],
+      "vistaPrevia": "docs/previews/txt-split-flap.jpg"
+    },
+    {
       "id": "ov-tag",
       "categoria": "overlays",
       "titulo": "Etiqueta",
@@ -94,6 +1998,3139 @@
         "tagEntry"
       ],
       "vistaPrevia": "docs/previews/ov-tag.jpg"
+    },
+    {
+      "id": "ov-lower-third",
+      "categoria": "overlays",
+      "titulo": "Lower third",
+      "descripcion": "Nombre y cargo en el tercio inferior, en cuatro estilos (sólido, línea, vidrio y etiqueta): las barras entran barriendo y el texto sube desde una máscara. Abajo a la izquierda en horizontal y centrado sobre la zona segura en vertical.",
+      "duracion": 120,
+      "cuadroRepresentativo": 60,
+      "paleta": "azul-blanco",
+      "sonidos": [
+        "swoosh",
+        "swish-up",
+        "pop"
+      ],
+      "tags": [
+        "lower third",
+        "nombre",
+        "cargo",
+        "zócalo",
+        "presentación"
+      ],
+      "props": {
+        "name": {
+          "porDefecto": "Martina Sol",
+          "descripcion": "Nombre de la persona. Si es largo, la letra se achica para que entre."
+        },
+        "role": {
+          "porDefecto": "Directora creativa",
+          "descripcion": "Cargo, empresa o descripción corta. Vacío para mostrar solo el nombre."
+        },
+        "style": {
+          "porDefecto": "solido",
+          "descripcion": "solido (barras de color), linea (panel con una línea de acento), vidrio (panel esmerilado con avatar de iniciales) o etiqueta (rótulos inclinados tipo sticker)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena al entrar y al salir."
+        }
+      },
+      "consejos": [
+        "Mostralo la primera vez que aparece cada persona, unos 3 a 4 segundos: después ya no hace falta.",
+        "vidrio queda muy bien sobre footage con mucho detalle; solido y etiqueta funcionan sobre cualquier cosa.",
+        "No lo combines con subtítulos en el mismo momento: los dos compiten por la parte de abajo del cuadro."
+      ],
+      "codigo": "src/elements/overlays/LowerThird.tsx",
+      "exporta": [
+        "LowerThird",
+        "lowerThirdEntry"
+      ],
+      "vistaPrevia": "docs/previews/ov-lower-third.jpg"
+    },
+    {
+      "id": "ov-toast",
+      "categoria": "overlays",
+      "titulo": "Notificaciones (toasts)",
+      "descripcion": "Avisos tipo app con un ícono que se dibuja, título y texto: entran deslizando, se apilan de a tres como máximo y se van solos. Abajo al centro quedan perfectos como títulos sobre grabaciones de pantalla.",
+      "duracion": 150,
+      "cuadroRepresentativo": 84,
+      "paleta": "aura",
+      "sonidos": [
+        "pop"
+      ],
+      "tags": [
+        "notificación",
+        "toast",
+        "aviso",
+        "grabación de pantalla",
+        "tutorial"
+      ],
+      "props": {
+        "toasts": {
+          "porDefecto": [
+            {
+              "icon": "check",
+              "title": "Proyecto guardado",
+              "body": "Todos los cambios están en la nube."
+            },
+            {
+              "icon": "bolt",
+              "title": "Atajo: Ctrl + K",
+              "body": "Abre la paleta de comandos desde cualquier pantalla."
+            },
+            {
+              "icon": "bell",
+              "title": "Nuevo comentario en el video",
+              "body": ""
+            }
+          ],
+          "descripcion": "Lista de avisos { icon, title, body }. Íconos: check, info, bell, star, bolt, heart, play, link, pin, at, chat, camera, globe, music, user, arrow-up, arrow-down. Con body vacío queda un aviso de una línea."
+        },
+        "position": {
+          "porDefecto": "bottom-center",
+          "descripcion": "bottom-center (abajo al centro, el nuevo empuja a los anteriores hacia arriba) o top-right (arriba a la derecha, como las notificaciones del sistema)."
+        },
+        "every": {
+          "porDefecto": 30,
+          "descripcion": "Cuadros entre un aviso y el siguiente."
+        },
+        "hold": {
+          "porDefecto": 72,
+          "descripcion": "Cuadros que queda cada aviso antes de irse (el cuarto empuja afuera al primero)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un «pop» con cada aviso."
+        }
+      },
+      "consejos": [
+        "Para tutoriales usalos como títulos de paso: un aviso de una línea («Paso 2 · Elegí la plantilla») abajo al centro.",
+        "Dejá cada aviso al menos 2 segundos (hold 60) para que se alcance a leer el cuerpo.",
+        "Arriba a la derecha imitan una notificación real del sistema: ideal para «te llegó un mensaje» en una historia."
+      ],
+      "codigo": "src/elements/overlays/Toast.tsx",
+      "exporta": [
+        "Toast",
+        "toastEntry"
+      ],
+      "vistaPrevia": "docs/previews/ov-toast.jpg"
+    },
+    {
+      "id": "ov-card",
+      "categoria": "overlays",
+      "titulo": "Tarjeta de info",
+      "descripcion": "Una tarjeta compacta con ícono, título y subtítulo que aparece con un pop en una esquina y se va sola. Para mencionar una herramienta, un sitio, una canción o dónde encontrar algo.",
+      "duracion": 120,
+      "cuadroRepresentativo": 54,
+      "paleta": "menta-tinta",
+      "sonidos": [
+        "pop",
+        "swoosh"
+      ],
+      "tags": [
+        "tarjeta",
+        "info",
+        "card",
+        "mención",
+        "enlace"
+      ],
+      "props": {
+        "title": {
+          "porDefecto": "Streaming",
+          "descripcion": "Título de la tarjeta (una línea; si es largo termina en «…»)."
+        },
+        "subtitle": {
+          "porDefecto": "la plataforma de ejemplo",
+          "descripcion": "Línea chica debajo. Vacío para no mostrarla."
+        },
+        "icon": {
+          "porDefecto": "play",
+          "descripcion": "Ícono que se dibuja: check, info, bell, star, bolt, heart, play, link, pin, at, chat, camera, globe, music, user, arrow-up o arrow-down."
+        },
+        "position": {
+          "porDefecto": "top-right",
+          "descripcion": "Esquina del área segura: top-left, top-right, bottom-left o bottom-right. En vertical las de abajo suben sobre los botones de la app."
+        },
+        "arrow": {
+          "porDefecto": true,
+          "descripcion": "Si muestra una flechita a la derecha, como un enlace."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un «pop» al entrar y un swoosh al salir."
+        }
+      },
+      "consejos": [
+        "Ponela del lado contrario a la cara o al foco de la toma para no tapar nada.",
+        "Título de una o dos palabras y subtítulo corto: se lee en el segundo que dura el pop.",
+        "Para varias menciones seguidas usá ov-toast, que apila los avisos."
+      ],
+      "codigo": "src/elements/overlays/Card.tsx",
+      "exporta": [
+        "Card",
+        "cardEntry"
+      ],
+      "vistaPrevia": "docs/previews/ov-card.jpg"
+    },
+    {
+      "id": "ov-callout",
+      "categoria": "overlays",
+      "titulo": "Señalador",
+      "descripcion": "Resalta una zona de una grabación de pantalla con un círculo o un rectángulo que se dibuja, oscurece el resto si querés y señala con una línea hasta una etiqueta. Para mostrar dónde hacer clic.",
+      "duracion": 120,
+      "cuadroRepresentativo": 60,
+      "paleta": "amarillo-negro",
+      "sonidos": [
+        "swoosh",
+        "pop"
+      ],
+      "tags": [
+        "señalador",
+        "callout",
+        "resaltar",
+        "tutorial",
+        "grabación de pantalla"
+      ],
+      "props": {
+        "target": {
+          "porDefecto": {
+            "x": 0.052,
+            "y": 0.385,
+            "w": 0.135,
+            "h": 0.075
+          },
+          "descripcion": "Zona a resaltar en fracciones del cuadro: { x, y, w, h } de 0 a 1 (x e y son la esquina de arriba a la izquierda)."
+        },
+        "shape": {
+          "porDefecto": "rectangulo",
+          "descripcion": "Forma del resaltado: circulo (elipse) o rectangulo (con esquinas redondeadas)."
+        },
+        "label": {
+          "porDefecto": "Hacé clic acá",
+          "descripcion": "Texto de la etiqueta. Si no entra, la letra se achica."
+        },
+        "side": {
+          "porDefecto": "auto",
+          "descripcion": "Lado de la etiqueta: auto (el que tenga más lugar), left o right."
+        },
+        "dim": {
+          "porDefecto": true,
+          "descripcion": "Si oscurece todo menos la zona resaltada (efecto reflector)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un swoosh al dibujarse y un «pop» con la etiqueta."
+        }
+      },
+      "consejos": [
+        "Medí la zona sobre un cuadro de tu grabación: x = izquierda / ancho, y = arriba / alto.",
+        "Con dim el ojo va directo al lugar; sin dim queda más liviano para varias marcas seguidas.",
+        "Combinalo con ov-cursor-click: primero señalás, después el cursor hace clic."
+      ],
+      "codigo": "src/elements/overlays/Callout.tsx",
+      "exporta": [
+        "Callout",
+        "calloutEntry"
+      ],
+      "vistaPrevia": "docs/previews/ov-callout.jpg"
+    },
+    {
+      "id": "ov-progress",
+      "categoria": "overlays",
+      "titulo": "Barra de progreso con capítulos",
+      "descripcion": "Una barra que se llena durante todo el video, partida en capítulos: el tramo actual se engrosa y una etiqueta lo sigue con el número y el nombre del capítulo. Arriba o abajo, dentro de la zona segura.",
+      "duracion": 150,
+      "cuadroRepresentativo": 100,
+      "paleta": "cian-negro",
+      "sonidos": [
+        "swoosh",
+        "tick"
+      ],
+      "tags": [
+        "progreso",
+        "capítulos",
+        "barra",
+        "timeline",
+        "youtube"
+      ],
+      "props": {
+        "chapters": {
+          "porDefecto": [
+            {
+              "title": "Intro",
+              "at": 0
+            },
+            {
+              "title": "El problema",
+              "at": 1.1
+            },
+            {
+              "title": "La solución",
+              "at": 2.4
+            },
+            {
+              "title": "Resultados",
+              "at": 3.6
+            }
+          ],
+          "descripcion": "Lista de capítulos { title, at }: at es el segundo en que empieza cada uno, contado desde el inicio del elemento. El primero siempre arranca en 0."
+        },
+        "position": {
+          "porDefecto": "bottom",
+          "descripcion": "top (arriba) o bottom (abajo). La barra ocupa todo el ancho de la zona segura."
+        },
+        "label": {
+          "porDefecto": true,
+          "descripcion": "Si muestra la etiqueta con el número y el nombre del capítulo actual."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un tic en cada cambio de capítulo."
+        }
+      },
+      "consejos": [
+        "Poné el elemento durante todo el video (en una Sequence del largo total): la barra se llena con la duración del elemento.",
+        "Con 3 a 6 capítulos se lee mejor; más que eso y los tramos quedan muy cortos.",
+        "En verticales usá position bottom: queda arriba de la zona de botones de la app."
+      ],
+      "codigo": "src/elements/overlays/Progress.tsx",
+      "exporta": [
+        "ProgressBar",
+        "progressEntry"
+      ],
+      "vistaPrevia": "docs/previews/ov-progress.jpg"
+    },
+    {
+      "id": "ov-chapter",
+      "categoria": "overlays",
+      "titulo": "Rótulo de capítulo",
+      "descripcion": "Dos franjas barren desde la izquierda (la segunda tapa a la primera), sube el número grande y después el título. Para separar partes de un video largo sin cortar la imagen.",
+      "duracion": 120,
+      "cuadroRepresentativo": 56,
+      "paleta": "naranja-tinta",
+      "sonidos": [
+        "whoosh",
+        "swoosh"
+      ],
+      "tags": [
+        "capítulo",
+        "sección",
+        "rótulo",
+        "parte",
+        "separador"
+      ],
+      "props": {
+        "number": {
+          "porDefecto": "02",
+          "descripcion": "Número grande (02, 3, IV...). Vacío para no mostrarlo."
+        },
+        "kicker": {
+          "porDefecto": "Capítulo",
+          "descripcion": "Texto chico sobre el título (Capítulo, Parte, Paso...). Vacío para no mostrarlo."
+        },
+        "title": {
+          "porDefecto": "Cómo planear el rodaje",
+          "descripcion": "Nombre del capítulo. Usa hasta dos líneas; si es más largo, se achica."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena al entrar y al salir."
+        }
+      },
+      "consejos": [
+        "Dejalo 3 a 4 segundos: lo justo para leer el título sin frenar el ritmo.",
+        "Títulos cortos (2 a 5 palabras) lucen más; el número ya da la idea de orden.",
+        "Usá el mismo rótulo en todos los capítulos del video para que se sienta como una serie."
+      ],
+      "codigo": "src/elements/overlays/Chapter.tsx",
+      "exporta": [
+        "ChapterCard",
+        "chapterEntry"
+      ],
+      "vistaPrevia": "docs/previews/ov-chapter.jpg"
+    },
+    {
+      "id": "ov-checklist",
+      "categoria": "overlays",
+      "titulo": "Checklist",
+      "descripcion": "Un panel con una lista que se va tildando de a un ítem: la casilla se llena con un rebote y el tilde se dibuja, con un tic por ítem y un «ding» al completar.",
+      "duracion": 150,
+      "cuadroRepresentativo": 98,
+      "paleta": "crema-tinta",
+      "sonidos": [
+        "swish-up",
+        "tick",
+        "ding"
+      ],
+      "tags": [
+        "checklist",
+        "lista",
+        "pasos",
+        "tareas",
+        "tilde"
+      ],
+      "props": {
+        "title": {
+          "porDefecto": "Antes de publicar",
+          "descripcion": "Título del panel. Vacío para mostrar solo la lista."
+        },
+        "items": {
+          "porDefecto": [
+            "Guion aprobado",
+            "Voz grabada",
+            "Edición con Clapy",
+            "Miniatura lista"
+          ],
+          "descripcion": "Ítems de la lista, en orden. Cada uno usa hasta dos líneas."
+        },
+        "every": {
+          "porDefecto": 16,
+          "descripcion": "Cuadros entre un tilde y el siguiente (16 ≈ medio segundo)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un tic con cada tilde y un «ding» al final."
+        }
+      },
+      "consejos": [
+        "Con 3 a 5 ítems cortos se lee de un vistazo; si son más, partilo en dos paneles.",
+        "Sincronizá every con la voz: que cada tilde caiga cuando lo nombrás.",
+        "En horizontal queda a la izquierda, centrado en alto: dejá a la persona del lado derecho del cuadro."
+      ],
+      "codigo": "src/elements/overlays/Checklist.tsx",
+      "exporta": [
+        "Checklist",
+        "checklistEntry"
+      ],
+      "vistaPrevia": "docs/previews/ov-checklist.jpg"
+    },
+    {
+      "id": "ov-handle",
+      "categoria": "overlays",
+      "titulo": "Usuario (@handle)",
+      "descripcion": "Una píldora con «@usuario»: el círculo del ícono aparece con un pop, la píldora se desenrolla con el nombre y al final se vuelve a enrollar. Íconos genéricos, sin logos de marcas.",
+      "duracion": 120,
+      "cuadroRepresentativo": 54,
+      "paleta": "rosa-negro",
+      "sonidos": [
+        "pop",
+        "swoosh"
+      ],
+      "tags": [
+        "usuario",
+        "handle",
+        "redes",
+        "arroba",
+        "créditos"
+      ],
+      "props": {
+        "handle": {
+          "porDefecto": "@tu.usuario",
+          "descripcion": "Nombre de usuario o cuenta, tal cual se muestra (por ejemplo @tu.usuario)."
+        },
+        "icon": {
+          "porDefecto": "at",
+          "descripcion": "Ícono del círculo: at, user, camera, play, globe, music, chat, link, heart, star, bell, bolt, info, check, pin, arrow-up o arrow-down."
+        },
+        "position": {
+          "porDefecto": "bottom-left",
+          "descripcion": "Esquina de la zona segura: top-left, top-right, bottom-left o bottom-right."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena al aparecer y al irse."
+        }
+      },
+      "consejos": [
+        "Usá el ícono genérico que mejor cuente la red (camera para fotos, play para videos, music para audio): nada de logos de marcas.",
+        "Abajo a la izquierda no compite con la cara; en verticales arriba a la izquierda también queda limpio.",
+        "Si mostrás varias cuentas, encadená un elemento por cuenta en vez de apilarlas."
+      ],
+      "codigo": "src/elements/overlays/Handle.tsx",
+      "exporta": [
+        "Handle",
+        "handleEntry"
+      ],
+      "vistaPrevia": "docs/previews/ov-handle.jpg"
+    },
+    {
+      "id": "ov-sticker",
+      "categoria": "overlays",
+      "titulo": "Sticker giratorio",
+      "descripcion": "Un sello redondo con borde festoneado: una frase gira alrededor y una palabra grande queda fija en el centro. Entra con un pop con rebote y unos destellos.",
+      "duracion": 120,
+      "cuadroRepresentativo": 60,
+      "paleta": "neon",
+      "sonidos": [
+        "pop",
+        "sparkle",
+        "swoosh"
+      ],
+      "tags": [
+        "sticker",
+        "sello",
+        "badge",
+        "nuevo",
+        "oferta",
+        "texto circular"
+      ],
+      "props": {
+        "label": {
+          "porDefecto": "Nuevo",
+          "descripcion": "Palabra del centro (Nuevo, Gratis, -30 %...). Se achica sola si es larga; ideal hasta 6 letras."
+        },
+        "ring": {
+          "porDefecto": "Recién salido",
+          "descripcion": "Frase que gira alrededor; se repite hasta cerrar el círculo."
+        },
+        "position": {
+          "porDefecto": "top-right",
+          "descripcion": "Esquina de la zona segura (top-left, top-right, bottom-left, bottom-right) o center."
+        },
+        "spin": {
+          "porDefecto": 40,
+          "descripcion": "Grados por segundo del giro (40 es tranquilo; negativo gira al revés; 0 lo deja quieto)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena el pop y los destellos al entrar."
+        }
+      },
+      "consejos": [
+        "Una palabra corta en el centro y una frase de 2 a 4 palabras alrededor: así se lee aunque gire.",
+        "Ponelo en una esquina que no tape la cara ni el producto.",
+        "spin bajo (20 a 45) se ve elegante; muy rápido distrae."
+      ],
+      "codigo": "src/elements/overlays/Sticker.tsx",
+      "exporta": [
+        "Sticker",
+        "stickerEntry"
+      ],
+      "vistaPrevia": "docs/previews/ov-sticker.jpg"
+    },
+    {
+      "id": "ov-rec-frame",
+      "categoria": "overlays",
+      "titulo": "Visor de cámara (REC)",
+      "descripcion": "Interfaz de cámara sobre la imagen: esquinas, punto de REC que titila, código de tiempo corriendo, batería, vúmetro y un recuadro de foco que busca y engancha. Con grilla de tercios opcional.",
+      "duracion": 150,
+      "cuadroRepresentativo": 60,
+      "paleta": "rojo-negro",
+      "sonidos": [
+        "click",
+        "tick"
+      ],
+      "tags": [
+        "cámara",
+        "rec",
+        "visor",
+        "grabación",
+        "vlog",
+        "timecode"
+      ],
+      "props": {
+        "label": {
+          "porDefecto": "REC",
+          "descripcion": "Texto junto al punto que titila (REC, EN VIVO...)."
+        },
+        "info": {
+          "porDefecto": "4K · 30 FPS",
+          "descripcion": "Datos técnicos arriba a la derecha. Vacío para mostrar solo la batería."
+        },
+        "timecode": {
+          "porDefecto": 754,
+          "descripcion": "Segundo en el que arranca el código de tiempo (754 = 00:12:34)."
+        },
+        "battery": {
+          "porDefecto": 75,
+          "descripcion": "Nivel de batería de 0 a 100; con 20 o menos titila."
+        },
+        "grid": {
+          "porDefecto": false,
+          "descripcion": "Si muestra la grilla de tercios."
+        },
+        "focus": {
+          "porDefecto": {
+            "x": 0.5,
+            "y": 0.4
+          },
+          "descripcion": "Centro del recuadro de foco en fracciones del cuadro ({ x: 0.5, y: 0.4 } = sobre la cara de alguien centrado)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena el clic de grabar y el tic del foco."
+        }
+      },
+      "consejos": [
+        "Ideal para un detrás de escena o un vlog: da sensación de «esto se está grabando ahora».",
+        "Con grid en true ayuda a explicar encuadre y regla de tercios.",
+        "Con paletas rojas el punto de REC queda clásico; con otras toma el color de acento."
+      ],
+      "codigo": "src/elements/overlays/RecFrame.tsx",
+      "exporta": [
+        "RecFrame",
+        "recFrameEntry"
+      ],
+      "vistaPrevia": "docs/previews/ov-rec-frame.jpg"
+    },
+    {
+      "id": "ov-stat-pill",
+      "categoria": "overlays",
+      "titulo": "Píldoras de datos",
+      "descripcion": "Datos cortos en píldoras («↑ 32 % · conversión») que entran de a una con un resorte mientras la cifra cuenta hacia arriba. La flecha de tendencia se dibuja sola.",
+      "duracion": 120,
+      "cuadroRepresentativo": 72,
+      "paleta": "lima-negro",
+      "sonidos": [
+        "pop"
+      ],
+      "tags": [
+        "datos",
+        "estadística",
+        "métricas",
+        "kpi",
+        "porcentaje",
+        "resultados"
+      ],
+      "props": {
+        "stats": {
+          "porDefecto": [
+            {
+              "value": "32 %",
+              "label": "conversión",
+              "trend": "up"
+            },
+            {
+              "value": "1,2 M",
+              "label": "vistas",
+              "trend": "up"
+            },
+            {
+              "value": "-18 %",
+              "label": "costo por clic",
+              "trend": "down"
+            }
+          ],
+          "descripcion": "Lista de datos { value, label, trend }. value se muestra tal cual y su número cuenta desde 0 (acepta 1.250, 3,5 o 1,2 M). trend: up, down o none (sin flecha)."
+        },
+        "position": {
+          "porDefecto": "bottom-left",
+          "descripcion": "Esquina de la zona segura: top-left, top-right, bottom-left o bottom-right."
+        },
+        "every": {
+          "porDefecto": 10,
+          "descripcion": "Cuadros entre una píldora y la siguiente."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un pop con cada píldora."
+        }
+      },
+      "consejos": [
+        "Hasta 3 píldoras se leen bien de un vistazo; si tenés más, partilas en dos momentos.",
+        "Escribí el valor como querés que se lea al final: el conteo respeta los separadores y el sufijo.",
+        "Arriba a la derecha queda bien sobre una grabación de pantalla; abajo a la izquierda, sobre cámara."
+      ],
+      "codigo": "src/elements/overlays/StatPill.tsx",
+      "exporta": [
+        "StatPills",
+        "statPillEntry"
+      ],
+      "vistaPrevia": "docs/previews/ov-stat-pill.jpg"
+    },
+    {
+      "id": "ov-cursor-click",
+      "categoria": "overlays",
+      "titulo": "Cursor con clics",
+      "descripcion": "Un cursor que viaja en curvas suaves hasta cada punto y hace clic: se hunde, sale una onda y suena el clic. Cada clic puede mostrar una etiqueta. Para tutoriales sobre grabaciones de pantalla.",
+      "duracion": 165,
+      "cuadroRepresentativo": 42,
+      "paleta": "violeta-crema",
+      "sonidos": [
+        "click"
+      ],
+      "tags": [
+        "cursor",
+        "clic",
+        "tutorial",
+        "grabación de pantalla",
+        "mouse"
+      ],
+      "props": {
+        "targets": {
+          "porDefecto": [
+            {
+              "x": 0.2,
+              "y": 0.6,
+              "label": "Abrir"
+            },
+            {
+              "x": 0.8,
+              "y": 0.6,
+              "label": ""
+            },
+            {
+              "x": 0.955,
+              "y": 0.148,
+              "label": ""
+            }
+          ],
+          "descripcion": "Lista de clics { x, y, label }: x e y van de 0 a 1 (fracción del ancho y del alto del cuadro). label es una etiqueta opcional que aparece después del clic."
+        },
+        "cursor": {
+          "porDefecto": "flecha",
+          "descripcion": "flecha (puntero clásico) o mano (dedo índice)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un clic en cada punto."
+        }
+      },
+      "consejos": [
+        "Para ubicar los puntos, pausá la grabación y medí: x = posición horizontal / ancho, y = posición vertical / alto.",
+        "Cada clic usa poco más de un segundo; si tenés muchos, alargá la duración del elemento.",
+        "Si tu grabación ya muestra el cursor real, usá este solo para remarcar los clics importantes."
+      ],
+      "codigo": "src/elements/overlays/CursorClick.tsx",
+      "exporta": [
+        "CursorClick",
+        "cursorClickEntry"
+      ],
+      "vistaPrevia": "docs/previews/ov-cursor-click.jpg"
+    },
+    {
+      "id": "fr-screen-letterbox",
+      "categoria": "frames",
+      "titulo": "Recorte de grabación con bandas",
+      "descripcion": "Recorta la barra del navegador y la barra de tareas de una grabación de pantalla, la deja a todo el ancho (sin zoom) y la centra sobre bandas lisas, con lugar para un título abajo.",
+      "duracion": 150,
+      "cuadroRepresentativo": 70,
+      "paleta": "azul-blanco",
+      "sonidos": [
+        "whoosh",
+        "pop"
+      ],
+      "tags": [
+        "grabación de pantalla",
+        "recorte",
+        "letterbox",
+        "bandas",
+        "tutorial"
+      ],
+      "props": {
+        "cropTop": {
+          "porDefecto": 0.112,
+          "descripcion": "Parte de arriba que se recorta, como fracción del alto de la grabación (0,112 = 11,2 %: la barra del navegador)."
+        },
+        "cropBottom": {
+          "porDefecto": 0.062,
+          "descripcion": "Parte de abajo que se recorta, como fracción del alto (0,062 = la barra de tareas)."
+        },
+        "title": {
+          "porDefecto": "Mirá cómo se arma en dos minutos",
+          "descripcion": "Texto del aviso que aparece en la banda de abajo. Vacío: sin aviso y la grabación queda centrada."
+        },
+        "bandStyle": {
+          "porDefecto": "plain",
+          "descripcion": "Estilo de las bandas: plain (lisas), ink (del color de la tinta), dots (puntos) o tape (cinta de peligro en los bordes)."
+        },
+        "aspect": {
+          "porDefecto": 1.7778,
+          "descripcion": "Proporción de la grabación original (16:9 = 1,7778)."
+        },
+        "intro": {
+          "porDefecto": true,
+          "descripcion": "Si arranca con la grabación entera y las bandas se cierran. Apagalo para que el recorte esté desde el cuadro 0."
+        },
+        "titleAt": {
+          "porDefecto": 30,
+          "descripcion": "Cuadro en el que entra el aviso."
+        },
+        "titleHold": {
+          "porDefecto": 84,
+          "descripcion": "Cuadros que queda el aviso antes de irse."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un «whoosh» al cerrarse las bandas y un «pop» con el aviso."
+        }
+      },
+      "consejos": [
+        "Pasale tu grabación como hijo: <ScreenLetterbox cropTop={0.11} cropBottom={0.06}><OffthreadVideo src={…} /></ScreenLetterbox>. Medí la barra del navegador en tu captura y dividila por el alto total.",
+        "Con título, la banda de abajo se agranda lo justo para que el aviso quede dentro del área segura; sin título, la grabación queda centrada.",
+        "En vertical la grabación queda chica: sumale un título grande arriba o usá fr-device-phone si el contenido es de celular."
+      ],
+      "codigo": "src/elements/frames/ScreenLetterbox.tsx",
+      "exporta": [
+        "ScreenLetterbox",
+        "screenLetterboxEntry"
+      ],
+      "vistaPrevia": "docs/previews/fr-screen-letterbox.jpg"
+    },
+    {
+      "id": "fr-browser-window",
+      "categoria": "frames",
+      "titulo": "Ventana de navegador flotante",
+      "descripcion": "Una ventana de navegador plana, con los tres puntos y la barra de direcciones que se escribe sola, que flota suave con tu contenido adentro. Ideal para mostrar una web o una app.",
+      "duracion": 150,
+      "cuadroRepresentativo": 80,
+      "paleta": "violeta-crema",
+      "sonidos": [
+        "whoosh",
+        "type",
+        "swoosh"
+      ],
+      "tags": [
+        "navegador",
+        "ventana",
+        "web",
+        "mockup",
+        "pantalla"
+      ],
+      "props": {
+        "url": {
+          "porDefecto": "clapy.dev/demo",
+          "descripcion": "Dirección que se escribe en la barra (sin https://)."
+        },
+        "float": {
+          "porDefecto": 1,
+          "descripcion": "Cuánto flota la ventana: 0 la deja quieta, 1 es un vaivén suave."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un «whoosh» al entrar, el tipeo de la dirección y un «swoosh» cuando carga la página."
+        }
+      },
+      "consejos": [
+        "Pasale una grabación sin la barra del navegador (o recortada) como hijo: la ventana ya dibuja la suya.",
+        "En vertical la ventana se hace angosta y alta: queda mejor con una web responsive o una captura de celular.",
+        "Combina con un fondo animado de la categoría Fondos; la ventana es transparente alrededor."
+      ],
+      "codigo": "src/elements/frames/BrowserWindow.tsx",
+      "exporta": [
+        "BrowserWindow",
+        "browserWindowEntry"
+      ],
+      "vistaPrevia": "docs/previews/fr-browser-window.jpg"
+    },
+    {
+      "id": "fr-device-phone",
+      "categoria": "frames",
+      "titulo": "Celular con titular",
+      "descripcion": "Un celular genérico dibujado con formas (cuerpo redondeado, isla, botones) que entra girando con tu contenido en la pantalla. En horizontal va al lado de un titular; en vertical, centrado.",
+      "duracion": 150,
+      "cuadroRepresentativo": 75,
+      "paleta": "rosa-negro",
+      "sonidos": [
+        "whoosh",
+        "pop",
+        "swoosh"
+      ],
+      "tags": [
+        "celular",
+        "mockup",
+        "dispositivo",
+        "app",
+        "vertical"
+      ],
+      "props": {
+        "kicker": {
+          "porDefecto": "Nuevo",
+          "descripcion": "Etiqueta corta arriba del título (vacía para ocultarla)."
+        },
+        "title": {
+          "porDefecto": "Tus videos, listos para el celular",
+          "descripcion": "Titular. Se corta en líneas y se ajusta solo; podés forzar cortes con \\n."
+        },
+        "side": {
+          "porDefecto": "right",
+          "descripcion": "Lado del celular en horizontal y cuadrado: right (titular a la izquierda) o left."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un «whoosh» al entrar, un «pop» al prenderse la pantalla y un «swoosh» al salir."
+        }
+      },
+      "consejos": [
+        "Ideal para mostrar un video vertical o una app: pasale tu grabación del celular como hijo y se recorta a la pantalla.",
+        "Sin kicker ni título el celular queda solo y centrado, útil para superponerlo a otra escena.",
+        "Se va solo al final de su Sequence: poné el Sequence del largo que quieras que se vea."
+      ],
+      "codigo": "src/elements/frames/DevicePhone.tsx",
+      "exporta": [
+        "PHONE_RATIO",
+        "PhoneMockup",
+        "DevicePhone",
+        "devicePhoneEntry"
+      ],
+      "vistaPrevia": "docs/previews/fr-device-phone.jpg"
+    },
+    {
+      "id": "fr-device-laptop",
+      "categoria": "frames",
+      "titulo": "Notebook",
+      "descripcion": "Una notebook genérica dibujada con formas: sube cerrada, abre la tapa en 3D y prende la pantalla con tu grabación adentro. Lleva un titular arriba.",
+      "duracion": 150,
+      "cuadroRepresentativo": 80,
+      "paleta": "lima-negro",
+      "sonidos": [
+        "whoosh",
+        "click",
+        "swish-up"
+      ],
+      "tags": [
+        "notebook",
+        "laptop",
+        "mockup",
+        "dispositivo",
+        "pantalla"
+      ],
+      "props": {
+        "kicker": {
+          "porDefecto": "Demo",
+          "descripcion": "Etiqueta corta arriba del título (vacía para ocultarla)."
+        },
+        "title": {
+          "porDefecto": "Todo el proyecto en una pantalla",
+          "descripcion": "Titular arriba de la notebook. Vacío: la notebook queda sola y más grande."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un «whoosh» al entrar, un «click» al abrir y cerrar la tapa y un «swish» al prender la pantalla."
+        }
+      },
+      "consejos": [
+        "La pantalla es 16:10: una grabación 16:9 entra entera con apenas un borde; si querés llenarla, usá objectFit: cover en tu video.",
+        "Para una demo de software larga, poné la notebook en un Sequence corto de entrada y pasá después a la grabación a pantalla completa."
+      ],
+      "codigo": "src/elements/frames/DeviceLaptop.tsx",
+      "exporta": [
+        "LAPTOP_RATIO",
+        "LaptopMockup",
+        "DeviceLaptop",
+        "deviceLaptopEntry"
+      ],
+      "vistaPrevia": "docs/previews/fr-device-laptop.jpg"
+    },
+    {
+      "id": "fr-device-tv",
+      "categoria": "frames",
+      "titulo": "Tele con pie",
+      "descripcion": "Un televisor o monitor genérico con pie, dibujado con formas, que se prende como un tubo viejo (una línea que se abre) con tu contenido y una etiqueta de canal. Lleva un titular al costado o arriba.",
+      "duracion": 150,
+      "cuadroRepresentativo": 80,
+      "paleta": "naranja-tinta",
+      "sonidos": [
+        "whoosh",
+        "glitch",
+        "whoosh-reverse"
+      ],
+      "tags": [
+        "tele",
+        "televisor",
+        "monitor",
+        "mockup",
+        "crt",
+        "canal"
+      ],
+      "props": {
+        "kicker": {
+          "porDefecto": "Al aire",
+          "descripcion": "Etiqueta corta arriba del título (vacía para ocultarla)."
+        },
+        "title": {
+          "porDefecto": "Nuevo episodio todos los jueves",
+          "descripcion": "Titular: al lado del tele en horizontal, arriba en vertical y cuadrado. Vacío: el tele queda solo."
+        },
+        "channel": {
+          "porDefecto": "Canal 1",
+          "descripcion": "Etiqueta en pantalla, arriba a la izquierda de la imagen (vacía para ocultarla)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un «whoosh» al entrar, un «glitch» al prenderse y un «whoosh» invertido al apagarse."
+        }
+      },
+      "consejos": [
+        "El encendido tipo tubo es ideal para presentar un clip «de archivo» o una entrevista.",
+        "Usá channel para un dato corto (EN VIVO, CANAL 1, 1998); para textos largos, mejor un lower third de Overlays."
+      ],
+      "codigo": "src/elements/frames/DeviceTv.tsx",
+      "exporta": [
+        "TV_RATIO",
+        "TvMockup",
+        "DeviceTv",
+        "deviceTvEntry"
+      ],
+      "vistaPrevia": "docs/previews/fr-device-tv.jpg"
+    },
+    {
+      "id": "fr-split-screen",
+      "categoria": "frames",
+      "titulo": "Pantalla partida: antes y después",
+      "descripcion": "Compara dos tomas: lado a lado en horizontal y una arriba de la otra en vertical, con etiquetas «Antes / Después» y una línea divisoria animada. En modo slider la línea barre de una toma a la otra.",
+      "duracion": 150,
+      "cuadroRepresentativo": 75,
+      "paleta": "amarillo-negro",
+      "sonidos": [
+        "whoosh",
+        "pop",
+        "swoosh"
+      ],
+      "tags": [
+        "comparación",
+        "antes y después",
+        "pantalla partida",
+        "split",
+        "slider"
+      ],
+      "props": {
+        "labelA": {
+          "porDefecto": "Antes",
+          "descripcion": "Etiqueta de la primera toma (vacía para ocultarla)."
+        },
+        "labelB": {
+          "porDefecto": "Después",
+          "descripcion": "Etiqueta de la segunda toma (vacía para ocultarla)."
+        },
+        "mode": {
+          "porDefecto": "split",
+          "descripcion": "split: dos mitades con la línea en el medio. slider: las dos tomas a pantalla completa y la línea barre de una a la otra (tienen que estar alineadas)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un «whoosh» al entrar, un «pop» por etiqueta y un «swoosh» cuando barre el slider."
+        }
+      },
+      "consejos": [
+        "Pasale dos hijos: el primero es «antes» y el segundo «después». <SplitScreen><Video1 /><Video2 /></SplitScreen>.",
+        "El modo slider luce cuando las dos tomas están alineadas (la misma imagen con y sin corrección de color, o con y sin efecto).",
+        "En vertical las tomas van una arriba de la otra: elegí encuadres horizontales para que no se recorten de más."
+      ],
+      "codigo": "src/elements/frames/SplitScreen.tsx",
+      "exporta": [
+        "SplitScreen",
+        "splitScreenEntry"
+      ],
+      "vistaPrevia": "docs/previews/fr-split-screen.jpg"
+    },
+    {
+      "id": "fr-pip",
+      "categoria": "frames",
+      "titulo": "Cámara en burbuja (PiP)",
+      "descripcion": "La grabación de pantalla a cuadro completo y tu cámara en una burbuja (círculo o rectángulo redondeado) en una esquina del área segura, con un aro de acento que se dibuja solo.",
+      "duracion": 150,
+      "cuadroRepresentativo": 70,
+      "paleta": "cian-negro",
+      "sonidos": [
+        "pop",
+        "swish-up"
+      ],
+      "tags": [
+        "pip",
+        "cámara",
+        "burbuja",
+        "webcam",
+        "tutorial",
+        "grabación de pantalla"
+      ],
+      "props": {
+        "position": {
+          "porDefecto": "bottom-right",
+          "descripcion": "Esquina de la burbuja: top-left, top-right, bottom-left o bottom-right (siempre dentro del área segura)."
+        },
+        "shape": {
+          "porDefecto": "circle",
+          "descripcion": "Forma de la burbuja: circle (círculo) o rounded (rectángulo redondeado)."
+        },
+        "size": {
+          "porDefecto": 1,
+          "descripcion": "Tamaño de la burbuja: 1 es el normal, 0,7 más chica, 1,3 más grande."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un «pop» cuando aparece la burbuja y un «swish» con el aro."
+        }
+      },
+      "consejos": [
+        "Pasale dos hijos: primero la pantalla y después la cámara. <Pip><OffthreadVideo src={pantalla} /><OffthreadVideo src={camara} /></Pip>.",
+        "En vertical usá bottom-left o top-left: abajo a la derecha están los botones de TikTok y Reels (igual queda dentro del área segura).",
+        "Para tutoriales largos, poné el Pip en un Sequence por bloque: la burbuja entra y sale sola en cada uno."
+      ],
+      "codigo": "src/elements/frames/Pip.tsx",
+      "exporta": [
+        "Pip",
+        "pipEntry"
+      ],
+      "vistaPrevia": "docs/previews/fr-pip.jpg"
+    },
+    {
+      "id": "fr-grid-collage",
+      "categoria": "frames",
+      "titulo": "Collage en grilla",
+      "descripcion": "Una grilla de 2×2, 3×3 o 1×3 dentro del área segura que se adapta a la orientación. Las fichas aparecen escalonadas en diagonal, cada una con su toma, y se van en orden inverso.",
+      "duracion": 150,
+      "cuadroRepresentativo": 70,
+      "paleta": "cinetica",
+      "sonidos": [
+        "pop",
+        "tick"
+      ],
+      "tags": [
+        "grilla",
+        "collage",
+        "mosaico",
+        "varias tomas",
+        "galería"
+      ],
+      "props": {
+        "layout": {
+          "porDefecto": "2x2",
+          "descripcion": "Forma de la grilla: 2x2, 3x3 o 1x3 (fila en horizontal y cuadrado, columna en vertical)."
+        },
+        "gap": {
+          "porDefecto": 18,
+          "descripcion": "Separación entre fichas, en unidades (18 = 18 px en Full HD)."
+        },
+        "labels": {
+          "porDefecto": true,
+          "descripcion": "Si cada ficha lleva un número chico (01, 02…)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un «pop» con la primera ficha y un «tick» con cada diagonal."
+        }
+      },
+      "consejos": [
+        "Cada hijo es una ficha; si pasás menos hijos que fichas, se repiten en orden.",
+        "Para clips con texto o caras, 2x2 y 1x3 se leen mejor que 3x3, sobre todo en vertical.",
+        "Si una toma está hecha para pantalla completa (como DemoScene), envolvela en Scaled para que se achique entera en vez de recortarse."
+      ],
+      "codigo": "src/elements/frames/GridCollage.tsx",
+      "exporta": [
+        "gridGeometry",
+        "GridCollage",
+        "gridCollageEntry"
+      ],
+      "vistaPrevia": "docs/previews/fr-grid-collage.jpg"
+    },
+    {
+      "id": "fr-polaroid-stack",
+      "categoria": "frames",
+      "titulo": "Pila de fotos instantáneas",
+      "descripcion": "Tarjetas tipo foto instantánea que caen una por una sobre una pila suelta, cada una con su inclinación y su epígrafe, y se revelan como película instantánea. Al final salen volando.",
+      "duracion": 180,
+      "cuadroRepresentativo": 120,
+      "paleta": "blanco-negro",
+      "sonidos": [
+        "shutter",
+        "whoosh"
+      ],
+      "tags": [
+        "fotos",
+        "polaroid",
+        "instantánea",
+        "recuerdos",
+        "detrás de escena",
+        "galería"
+      ],
+      "props": {
+        "captions": {
+          "porDefecto": [
+            "Día 1",
+            "Rodaje",
+            "Edición",
+            "Estreno"
+          ],
+          "descripcion": "Un epígrafe por tarjeta (cortos, en mayúsculas). La cantidad de epígrafes define cuántas tarjetas hay."
+        },
+        "every": {
+          "porDefecto": 18,
+          "descripcion": "Cuadros entre una tarjeta y la siguiente."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un obturador de cámara cuando cae cada tarjeta y un «whoosh» al irse."
+        }
+      },
+      "consejos": [
+        "Cada hijo es la foto de una tarjeta (un <Img>, un video o una escena); se recorta en cuadrado.",
+        "Con 3 a 5 tarjetas queda una pila legible; con más, subí la duración o bajá every.",
+        "Buen cierre para un detrás de escena o un resumen de proyecto."
+      ],
+      "codigo": "src/elements/frames/PolaroidStack.tsx",
+      "exporta": [
+        "polaroidSize",
+        "PolaroidStack",
+        "polaroidStackEntry"
+      ],
+      "vistaPrevia": "docs/previews/fr-polaroid-stack.jpg"
+    },
+    {
+      "id": "bg-aura",
+      "categoria": "backgrounds",
+      "titulo": "Aura",
+      "descripcion": "Manchas de color suaves que flotan sin parar, con grano de película. En las paletas de varios colores usa los acentos; en las de dos colores, la tinta muy transparente sobre el fondo.",
+      "duracion": 180,
+      "cuadroRepresentativo": 90,
+      "paleta": "aura",
+      "sonidos": [],
+      "tags": [
+        "fondo",
+        "gradiente",
+        "aura",
+        "glow",
+        "grano",
+        "loop"
+      ],
+      "props": {
+        "intensity": {
+          "porDefecto": 0.6,
+          "descripcion": "Fuerza del color, de 0 a 1. Bajala si encima va mucho texto."
+        },
+        "speed": {
+          "porDefecto": 1,
+          "descripcion": "Velocidad de la deriva (1 = lenta, 2 = el doble)."
+        },
+        "blobs": {
+          "porDefecto": 5,
+          "descripcion": "Cantidad de manchas, de 2 a 8."
+        },
+        "grain": {
+          "porDefecto": 0.1,
+          "descripcion": "Opacidad del grano, de 0 a 1 (0 = sin grano)."
+        },
+        "seed": {
+          "porDefecto": 3,
+          "descripcion": "Semilla: cambiala para otra disposición de manchas."
+        }
+      },
+      "consejos": [
+        "Es el fondo más seguro para títulos y placas: no tiene bordes duros que compitan con el texto.",
+        "Funciona igual con cualquier duración porque deriva con ruido: no hay un corte de loop.",
+        "Con paletas de dos colores queda sobrio; con aura, cinetica o neon, más vibrante."
+      ],
+      "codigo": "src/elements/backgrounds/Aura.tsx",
+      "exporta": [
+        "Aura",
+        "auraEntry"
+      ],
+      "vistaPrevia": "docs/previews/bg-aura.jpg"
+    },
+    {
+      "id": "bg-gradient-mesh",
+      "categoria": "backgrounds",
+      "titulo": "Malla de color",
+      "descripcion": "Un degradado tipo malla que se mueve lento: puntos de color que derivan y se mezclan con un leve remolino. En paletas de varios colores usa los acentos; en las de dos colores es un degradado entre fondo y tinta.",
+      "duracion": 180,
+      "cuadroRepresentativo": 100,
+      "paleta": "cinetica",
+      "sonidos": [],
+      "tags": [
+        "fondo",
+        "gradiente",
+        "malla",
+        "mesh",
+        "color",
+        "loop"
+      ],
+      "props": {
+        "intensity": {
+          "porDefecto": 0.8,
+          "descripcion": "Cuánto se alejan los colores del fondo, de 0 a 1."
+        },
+        "speed": {
+          "porDefecto": 1,
+          "descripcion": "Velocidad con la que derivan los puntos de color."
+        },
+        "swirl": {
+          "porDefecto": 0.5,
+          "descripcion": "Remolino del degradado, de 0 (liso) a 1 (muy ondulado)."
+        },
+        "grain": {
+          "porDefecto": 0.07,
+          "descripcion": "Opacidad del grano encima, de 0 a 1 (también evita el banding)."
+        },
+        "seed": {
+          "porDefecto": 2,
+          "descripcion": "Semilla: cambiala para otro recorrido."
+        }
+      },
+      "consejos": [
+        "Es el fondo más colorido del catálogo: brilla con cinetica, aura o neon.",
+        "Con una paleta de dos colores queda un degradado sobrio, ideal para placas con texto.",
+        "Bajá intensity a 0,5 si el texto encima es chico o fino."
+      ],
+      "codigo": "src/elements/backgrounds/GradientMesh.tsx",
+      "exporta": [
+        "GradientMesh",
+        "gradientMeshEntry"
+      ],
+      "vistaPrevia": "docs/previews/bg-gradient-mesh.jpg"
+    },
+    {
+      "id": "bg-grid-floor",
+      "categoria": "backgrounds",
+      "titulo": "Piso de grilla",
+      "descripcion": "Una grilla en perspectiva que avanza hacia la cámara sin fin, con un resplandor en el horizonte, un sol rayado y estrellas. Estética synthwave, pero con los colores de la paleta.",
+      "duracion": 180,
+      "cuadroRepresentativo": 75,
+      "paleta": "neon",
+      "sonidos": [],
+      "tags": [
+        "fondo",
+        "grilla",
+        "perspectiva",
+        "synthwave",
+        "retro",
+        "loop"
+      ],
+      "props": {
+        "intensity": {
+          "porDefecto": 0.7,
+          "descripcion": "Fuerza de líneas, resplandor y sol, de 0 a 1."
+        },
+        "speed": {
+          "porDefecto": 1,
+          "descripcion": "Velocidad de avance (1 ≈ una celda y algo por segundo)."
+        },
+        "horizon": {
+          "porDefecto": 0.62,
+          "descripcion": "Altura del horizonte: 0 arriba, 1 abajo."
+        },
+        "cell": {
+          "porDefecto": 170,
+          "descripcion": "Ancho de una celda en el borde inferior, en unidades u."
+        },
+        "sun": {
+          "porDefecto": true,
+          "descripcion": "Muestra el sol rayado sobre el horizonte."
+        },
+        "stars": {
+          "porDefecto": true,
+          "descripcion": "Muestra estrellas titilando en el cielo."
+        }
+      },
+      "consejos": [
+        "Poné el texto arriba del horizonte: el piso tiene más movimiento que el cielo.",
+        "Con neon o cinetica queda bien retro; con amarillo-negro, más técnico.",
+        "Para un tono más calmo bajá speed a 0,5 y apagá las estrellas."
+      ],
+      "codigo": "src/elements/backgrounds/GridFloor.tsx",
+      "exporta": [
+        "GridFloor",
+        "gridFloorEntry"
+      ],
+      "vistaPrevia": "docs/previews/bg-grid-floor.jpg"
+    },
+    {
+      "id": "bg-dots",
+      "categoria": "backgrounds",
+      "titulo": "Matriz de puntos",
+      "descripcion": "Una matriz de puntos donde pasan ondas de puntos «encendidos», como un cartel de LEDs. Look binario y digital que se mueve sin fin.",
+      "duracion": 180,
+      "cuadroRepresentativo": 100,
+      "paleta": "lima-negro",
+      "sonidos": [],
+      "tags": [
+        "fondo",
+        "puntos",
+        "led",
+        "binario",
+        "digital",
+        "onda",
+        "loop"
+      ],
+      "props": {
+        "intensity": {
+          "porDefecto": 0.6,
+          "descripcion": "Fuerza de los puntos, de 0 a 1."
+        },
+        "spacing": {
+          "porDefecto": 38,
+          "descripcion": "Distancia entre puntos, en unidades u (más chico = más denso)."
+        },
+        "speed": {
+          "porDefecto": 1,
+          "descripcion": "Velocidad de las ondas."
+        },
+        "angle": {
+          "porDefecto": 24,
+          "descripcion": "Dirección en la que viaja la onda, en grados (0 = hacia la derecha, 90 = hacia abajo)."
+        },
+        "shape": {
+          "porDefecto": "dot",
+          "descripcion": "«dot»: puntos redondos; «square»: píxeles cuadrados."
+        },
+        "seed": {
+          "porDefecto": 0,
+          "descripcion": "Semilla del ruido y de los parpadeos."
+        }
+      },
+      "consejos": [
+        "Con shape «square» y spacing chico parece una pantalla de píxeles.",
+        "Ideal para temas de tecnología, datos o IA; combina con textos en fuente mono.",
+        "Si el texto es chico, bajá intensity a 0,4 para que las ondas no distraigan."
+      ],
+      "codigo": "src/elements/backgrounds/Dots.tsx",
+      "exporta": [
+        "Dots",
+        "dotsEntry"
+      ],
+      "vistaPrevia": "docs/previews/bg-dots.jpg"
+    },
+    {
+      "id": "bg-halftone",
+      "categoria": "backgrounds",
+      "titulo": "Semitono",
+      "descripcion": "Una trama de semitono como la de imprenta: el tamaño de cada punto sigue un degradado animado, que se hincha hasta ser tinta sólida y se desvanece. Look de afiche y cómic.",
+      "duracion": 180,
+      "cuadroRepresentativo": 90,
+      "paleta": "rojo-negro",
+      "sonidos": [],
+      "tags": [
+        "fondo",
+        "semitono",
+        "halftone",
+        "imprenta",
+        "comic",
+        "pop art",
+        "loop"
+      ],
+      "props": {
+        "intensity": {
+          "porDefecto": 0.6,
+          "descripcion": "Opacidad de la trama, de 0 a 1."
+        },
+        "cell": {
+          "porDefecto": 26,
+          "descripcion": "Tamaño de la celda en unidades u (más grande = puntos más gordos)."
+        },
+        "angle": {
+          "porDefecto": 45,
+          "descripcion": "Ángulo de la trama en grados (45 es el clásico de imprenta)."
+        },
+        "speed": {
+          "porDefecto": 1,
+          "descripcion": "Velocidad con la que se mueve el degradado."
+        },
+        "shape": {
+          "porDefecto": "circle",
+          "descripcion": "«circle»: puntos redondos; «square»: rombos."
+        },
+        "seed": {
+          "porDefecto": 5,
+          "descripcion": "Semilla: cambiala para otro recorrido de las manchas."
+        }
+      },
+      "consejos": [
+        "En crema-tinta parece papel impreso; en rojo-negro, afiche pop.",
+        "Celdas grandes (40 o más) se leen mejor en vertical y en pantallas chicas.",
+        "Poné el texto con fondo sólido o subí el contraste si cae sobre una zona de tinta llena."
+      ],
+      "codigo": "src/elements/backgrounds/Halftone.tsx",
+      "exporta": [
+        "Halftone",
+        "halftoneEntry"
+      ],
+      "vistaPrevia": "docs/previews/bg-halftone.jpg"
+    },
+    {
+      "id": "bg-stripes",
+      "categoria": "backgrounds",
+      "titulo": "Rayas en movimiento",
+      "descripcion": "Rayas diagonales que avanzan sin fin, estilo cinta de peligro. Ángulo, ancho y velocidad configurables; en paletas de varios colores cada raya toma el acento siguiente.",
+      "duracion": 150,
+      "cuadroRepresentativo": 60,
+      "paleta": "amarillo-negro",
+      "sonidos": [],
+      "tags": [
+        "fondo",
+        "rayas",
+        "peligro",
+        "hazard",
+        "diagonal",
+        "loop"
+      ],
+      "props": {
+        "intensity": {
+          "porDefecto": 0.45,
+          "descripcion": "Opacidad de las rayas, de 0 a 1 (1 = cinta de peligro a todo contraste)."
+        },
+        "angle": {
+          "porDefecto": 45,
+          "descripcion": "Inclinación en grados: 0 = horizontales, 45 = diagonales, 90 = verticales."
+        },
+        "width": {
+          "porDefecto": 64,
+          "descripcion": "Ancho de cada raya en unidades u (el hueco mide lo mismo)."
+        },
+        "speed": {
+          "porDefecto": 48,
+          "descripcion": "Velocidad en u por segundo (negativo = hacia el otro lado)."
+        },
+        "focus": {
+          "porDefecto": 0.6,
+          "descripcion": "Cuánto se aclaran en el centro, de 0 a 1, para dejar lugar al texto."
+        }
+      },
+      "consejos": [
+        "Con intensity 1 y focus 0 es una cinta de peligro a pantalla completa: usala sola, sin texto encima.",
+        "Para «en construcción», «atención» o «spoiler», combiná con un título en Anton.",
+        "Rayas anchas y lentas se ven más premium que finas y rápidas (las finas hacen moiré en pantallas chicas)."
+      ],
+      "codigo": "src/elements/backgrounds/Stripes.tsx",
+      "exporta": [
+        "Stripes",
+        "stripesEntry"
+      ],
+      "vistaPrevia": "docs/previews/bg-stripes.jpg"
+    },
+    {
+      "id": "bg-rings",
+      "categoria": "backgrounds",
+      "titulo": "Anillos",
+      "descripcion": "Anillos concéntricos que laten hacia afuera sin fin, con anillos punteados que giran entre ellos. Con pulse alto parece un sonar o un latido; con pulse 0, un flujo continuo.",
+      "duracion": 150,
+      "cuadroRepresentativo": 64,
+      "paleta": "cian-negro",
+      "sonidos": [],
+      "tags": [
+        "fondo",
+        "anillos",
+        "ondas",
+        "sonar",
+        "pulso",
+        "loop"
+      ],
+      "props": {
+        "intensity": {
+          "porDefecto": 0.55,
+          "descripcion": "Fuerza de los anillos, de 0 a 1."
+        },
+        "spacing": {
+          "porDefecto": 92,
+          "descripcion": "Distancia entre anillos, en unidades u."
+        },
+        "beat": {
+          "porDefecto": 30,
+          "descripcion": "Cuadros por pulso: a 30 cuadros por segundo, 30 = un pulso por segundo (15 = 120 BPM)."
+        },
+        "pulse": {
+          "porDefecto": 0.8,
+          "descripcion": "0 = avanzan a velocidad constante; 1 = saltan en cada pulso y frenan suave."
+        },
+        "x": {
+          "porDefecto": 0.5,
+          "descripcion": "Centro horizontal, de 0 (izquierda) a 1 (derecha)."
+        },
+        "y": {
+          "porDefecto": 0.5,
+          "descripcion": "Centro vertical, de 0 (arriba) a 1 (abajo)."
+        }
+      },
+      "consejos": [
+        "Sincronizá beat con la música: 15 cuadros son 120 BPM, 20 son 90 BPM.",
+        "Corré el centro (x, y) detrás de un logo o de la cara del presentador para enfocar la atención.",
+        "Con pulse 0 y spacing grande queda hipnótico y muy calmo."
+      ],
+      "codigo": "src/elements/backgrounds/Rings.tsx",
+      "exporta": [
+        "Rings",
+        "ringsEntry"
+      ],
+      "vistaPrevia": "docs/previews/bg-rings.jpg"
+    },
+    {
+      "id": "bg-particles",
+      "categoria": "backgrounds",
+      "titulo": "Partículas",
+      "descripcion": "Cuadrados, puntos, anillos y cruces que flotan con profundidad: los cercanos son más grandes, rápidos y brillantes. Derivan sin fin y siempre igual en cada render (semilla).",
+      "duracion": 180,
+      "cuadroRepresentativo": 90,
+      "paleta": "violeta-crema",
+      "sonidos": [],
+      "tags": [
+        "fondo",
+        "partículas",
+        "profundidad",
+        "parallax",
+        "flotar",
+        "loop"
+      ],
+      "props": {
+        "intensity": {
+          "porDefecto": 0.7,
+          "descripcion": "Fuerza de las partículas, de 0 a 1."
+        },
+        "count": {
+          "porDefecto": 70,
+          "descripcion": "Cantidad de partículas, de 20 a 200."
+        },
+        "speed": {
+          "porDefecto": 1,
+          "descripcion": "Velocidad de la deriva (1 = flotan lento)."
+        },
+        "direction": {
+          "porDefecto": "up",
+          "descripcion": "Hacia dónde flotan: up, down, left o right."
+        },
+        "paper": {
+          "porDefecto": true,
+          "descripcion": "Pinta el fondo con el color de la paleta. Apagalo para poner las partículas encima de otro fondo."
+        },
+        "seed": {
+          "porDefecto": 4,
+          "descripcion": "Semilla: cambiala para otra distribución."
+        }
+      },
+      "consejos": [
+        "Con direction «up» transmite ligereza; con «down», calma (como nieve).",
+        "Para un fondo detrás de mucho texto, usá count 40 e intensity 0,5.",
+        "Combina con bg-aura: poné el aura primero y encima las partículas con paper en false."
+      ],
+      "codigo": "src/elements/backgrounds/Particles.tsx",
+      "exporta": [
+        "Particles",
+        "particlesEntry"
+      ],
+      "vistaPrevia": "docs/previews/bg-particles.jpg"
+    },
+    {
+      "id": "bg-noise",
+      "categoria": "backgrounds",
+      "titulo": "Ruido (grano)",
+      "descripcion": "Grano de película animado, en los colores de la paleta, que se pone encima de cualquier cosa: grabaciones, fondos o títulos. Le da textura y disimula el banding de los degradados.",
+      "duracion": 90,
+      "cuadroRepresentativo": 45,
+      "paleta": "blanco-negro",
+      "sonidos": [],
+      "tags": [
+        "fondo",
+        "grano",
+        "ruido",
+        "textura",
+        "film",
+        "overlay"
+      ],
+      "props": {
+        "opacity": {
+          "porDefecto": 0.2,
+          "descripcion": "Opacidad, de 0 a 1. Entre 0,1 y 0,25 encima de video; más para un look sucio."
+        },
+        "size": {
+          "porDefecto": 1,
+          "descripcion": "Tamaño del grano: 1 = fino, 2 = grueso."
+        },
+        "refresh": {
+          "porDefecto": 1,
+          "descripcion": "Cada cuántos cuadros cambia el grano: 1 = en cada cuadro, 2 = más cinematográfico."
+        },
+        "mode": {
+          "porDefecto": "duo",
+          "descripcion": "«duo»: motas de tinta y de fondo; «ink» o «paper»: solo de un color."
+        },
+        "seed": {
+          "porDefecto": 0,
+          "descripcion": "Semilla del grano."
+        }
+      },
+      "consejos": [
+        "Ponelo al final de la escena, encima de todo: es transparente y no tapa nada.",
+        "Sobre degradados oscuros (como bg-gradient-mesh) evita las franjas de banding.",
+        "Con refresh 2 y size 1,5 queda más analógico; con opacidad alta, muy sucio."
+      ],
+      "codigo": "src/elements/backgrounds/Noise.tsx",
+      "exporta": [
+        "Noise",
+        "noiseEntry"
+      ],
+      "vistaPrevia": "docs/previews/bg-noise.jpg"
+    },
+    {
+      "id": "mg-burst",
+      "categoria": "motion",
+      "titulo": "Estallido",
+      "descripcion": "Un estallido geométrico (rayos, onda, círculos, triángulos y cuadrados) que sale de un punto. Para acentos, golpes de ritmo y para remarcar una palabra o un número.",
+      "duracion": 90,
+      "cuadroRepresentativo": 11,
+      "paleta": "rosa-negro",
+      "sonidos": [
+        "hit",
+        "pop"
+      ],
+      "tags": [
+        "estallido",
+        "burst",
+        "golpe",
+        "acento",
+        "beat",
+        "formas"
+      ],
+      "props": {
+        "x": {
+          "porDefecto": 0.5,
+          "descripcion": "Centro horizontal, de 0 (izquierda) a 1 (derecha)."
+        },
+        "y": {
+          "porDefecto": 0.5,
+          "descripcion": "Centro vertical, de 0 (arriba) a 1 (abajo)."
+        },
+        "size": {
+          "porDefecto": 420,
+          "descripcion": "Alcance del estallido, en unidades u."
+        },
+        "rays": {
+          "porDefecto": 14,
+          "descripcion": "Cantidad de rayos, de 6 a 24."
+        },
+        "delay": {
+          "porDefecto": 6,
+          "descripcion": "Cuadro del golpe (el estallido dura un segundo)."
+        },
+        "sfx": {
+          "porDefecto": "hit",
+          "descripcion": "Sonido del golpe: hit, pop o impact."
+        },
+        "seed": {
+          "porDefecto": 1,
+          "descripcion": "Semilla: cambia el giro y las formas que salen."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena el golpe."
+        }
+      },
+      "consejos": [
+        "Ponelo detrás de una palabra o un número justo cuando aparece: le da peso al momento.",
+        "Sincronizá delay con los golpes de la música; varios chicos seguidos funcionan mejor que uno enorme.",
+        "Con sfx «pop» queda más liviano; con «impact», más dramático."
+      ],
+      "codigo": "src/elements/motion/Burst.tsx",
+      "exporta": [
+        "Burst",
+        "burstEntry"
+      ],
+      "vistaPrevia": "docs/previews/mg-burst.jpg"
+    },
+    {
+      "id": "mg-confetti",
+      "categoria": "motion",
+      "titulo": "Confeti binario",
+      "descripcion": "Confeti de cuadrados y tiras que sale disparado, frena en el aire y cae girando en 3D, con un «pop» al estallar. Tres modos: estallido, cañones desde las esquinas o lluvia sin fin.",
+      "duracion": 120,
+      "cuadroRepresentativo": 22,
+      "paleta": "lima-negro",
+      "sonidos": [
+        "pop"
+      ],
+      "tags": [
+        "confeti",
+        "festejo",
+        "logro",
+        "partículas",
+        "celebración"
+      ],
+      "props": {
+        "mode": {
+          "porDefecto": "burst",
+          "descripcion": "«burst»: desde un punto; «cannons»: desde las dos esquinas de abajo; «rain»: cae sin fin."
+        },
+        "count": {
+          "porDefecto": 160,
+          "descripcion": "Cantidad de papelitos, de 20 a 300."
+        },
+        "delay": {
+          "porDefecto": 8,
+          "descripcion": "Cuadro del estallido (en burst y cannons)."
+        },
+        "x": {
+          "porDefecto": 0.5,
+          "descripcion": "Punto del estallido, de 0 (izquierda) a 1 (derecha). En la demo se centra en el área segura."
+        },
+        "y": {
+          "porDefecto": 0.5,
+          "descripcion": "Punto del estallido, de 0 (arriba) a 1 (abajo). En la demo se centra en el área segura."
+        },
+        "power": {
+          "porDefecto": 1,
+          "descripcion": "Fuerza del disparo (1 = normal; 1,4 = llega más lejos)."
+        },
+        "layer": {
+          "porDefecto": "all",
+          "descripcion": "Qué papelitos dibuja: «all» todos; «back» los de atrás; «front» los de adelante. Para meter un texto en el medio, poné uno «back», el texto y otro «front» (la demo ya lo hace)."
+        },
+        "seed": {
+          "porDefecto": 7,
+          "descripcion": "Semilla: cambiala para otra tanda de papelitos."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un «pop» al estallar."
+        }
+      },
+      "consejos": [
+        "Para un logro, un número récord o el cierre de un video; con mode «cannons» se siente más grande.",
+        "En las paletas de dos colores el reverso de los cuadrados se dibuja hueco: se lee binario.",
+        "Con mode «rain» y count 60 sirve de fondo festivo que no termina nunca."
+      ],
+      "codigo": "src/elements/motion/Confetti.tsx",
+      "exporta": [
+        "Confetti",
+        "confettiEntry"
+      ],
+      "vistaPrevia": "docs/previews/mg-confetti.jpg"
+    },
+    {
+      "id": "mg-icon-pop",
+      "categoria": "motion",
+      "titulo": "Íconos que saltan",
+      "descripcion": "Íconos geométricos (play, corazón, estrella, tilde, rayo, campana y más) que aparecen de a uno con rebote, anillo y chispas, y después siguen vivos con un pequeño loop propio.",
+      "duracion": 150,
+      "cuadroRepresentativo": 70,
+      "paleta": "rojo-negro",
+      "sonidos": [
+        "pop"
+      ],
+      "tags": [
+        "íconos",
+        "pop",
+        "like",
+        "suscribite",
+        "campana",
+        "redes",
+        "rebote"
+      ],
+      "props": {
+        "icons": {
+          "porDefecto": [
+            "play",
+            "heart",
+            "star",
+            "check",
+            "bolt",
+            "bell",
+            "plus"
+          ],
+          "descripcion": "Lista de íconos, en orden: play, heart, star, check, bolt, bell, plus."
+        },
+        "size": {
+          "porDefecto": 170,
+          "descripcion": "Diámetro de cada ícono, en unidades u (se achica si no entra)."
+        },
+        "delay": {
+          "porDefecto": 6,
+          "descripcion": "Cuadro del primer salto."
+        },
+        "stagger": {
+          "porDefecto": 6,
+          "descripcion": "Cuadros entre un ícono y el siguiente."
+        },
+        "badge": {
+          "porDefecto": "circle",
+          "descripcion": "Forma de fondo: «circle», «square» o «none» (solo el ícono)."
+        },
+        "exitAt": {
+          "porDefecto": 128,
+          "descripcion": "Cuadro en el que se van (-1: se quedan)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un «pop» con cada ícono."
+        }
+      },
+      "consejos": [
+        "Para el clásico «like, suscribite y activá la campana», usá icons [heart, play, bell].",
+        "Con stagger chico (3–4) se siente como una ráfaga; con 10–12, cada ícono tiene su momento.",
+        "Usá badge «none» sobre un fondo con color para un look más limpio."
+      ],
+      "codigo": "src/elements/motion/IconPop.tsx",
+      "exporta": [
+        "ICON_NAMES",
+        "IconPop",
+        "iconPopEntry"
+      ],
+      "vistaPrevia": "docs/previews/mg-icon-pop.jpg"
+    },
+    {
+      "id": "mg-line-draw",
+      "categoria": "motion",
+      "titulo": "Trazos a mano",
+      "descripcion": "Líneas que se dibujan solas para señalar: subrayado, círculo a mano, flecha, zigzag y tilde. Se trazan con evolvePath y se pueden borrar solas desde el comienzo, como un marcador.",
+      "duracion": 150,
+      "cuadroRepresentativo": 80,
+      "paleta": "azul-blanco",
+      "sonidos": [
+        "swoosh"
+      ],
+      "tags": [
+        "trazo",
+        "subrayado",
+        "flecha",
+        "círculo",
+        "tilde",
+        "anotación",
+        "dibujo"
+      ],
+      "props": {
+        "shape": {
+          "porDefecto": "all",
+          "descripcion": "Qué trazo: underline, circle, arrow, zigzag o check («all» muestra los cinco en la demo)."
+        },
+        "strokeWidth": {
+          "porDefecto": 12,
+          "descripcion": "Grosor de la línea en unidades u."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un «swoosh» suave al empezar a dibujar."
+        }
+      },
+      "consejos": [
+        "Usá LineDraw con x, y y width para marcar una palabra de un título o una parte de una grabación de pantalla.",
+        "Dibujá en 20–28 cuadros: más rápido parece un error, más lento aburre.",
+        "Con hold ≥ 0 se borra solo: ideal para señalar algo y despejar la pantalla."
+      ],
+      "codigo": "src/elements/motion/LineDraw.tsx",
+      "exporta": [
+        "LineDraw",
+        "lineDrawEntry"
+      ],
+      "vistaPrevia": "docs/previews/mg-line-draw.jpg"
+    },
+    {
+      "id": "mg-arrows",
+      "categoria": "motion",
+      "titulo": "Flechas en loop",
+      "descripcion": "Chevrones gruesos que se encienden en cascada y avanzan, o una cinta de flechas de borde a borde que corre sin fin. Para «deslizá», «mirá acá» o «seguí».",
+      "duracion": 144,
+      "cuadroRepresentativo": 50,
+      "paleta": "amarillo-negro",
+      "sonidos": [],
+      "tags": [
+        "flechas",
+        "chevron",
+        "dirección",
+        "swipe",
+        "deslizar",
+        "cinta",
+        "loop"
+      ],
+      "props": {
+        "direction": {
+          "porDefecto": "right",
+          "descripcion": "Hacia dónde apuntan: up, down, left o right."
+        },
+        "count": {
+          "porDefecto": 4,
+          "descripcion": "Cantidad de chevrones en la cascada, de 2 a 8 (la cinta no lo usa)."
+        },
+        "size": {
+          "porDefecto": 220,
+          "descripcion": "Alto de cada chevrón, o grosor de la cinta, en unidades u."
+        },
+        "speed": {
+          "porDefecto": 1,
+          "descripcion": "Velocidad: 1 = un pulso cada 1,2 s; 2 = el doble."
+        },
+        "style": {
+          "porDefecto": "chevron",
+          "descripcion": "«chevron»: chevrones en cascada; «tape»: cinta de flechas que corre de borde a borde."
+        },
+        "x": {
+          "porDefecto": 0.5,
+          "descripcion": "Centro horizontal, de 0 a 1 (la cinta lo ignora si corre de costado)."
+        },
+        "y": {
+          "porDefecto": 0.5,
+          "descripcion": "Centro vertical, de 0 a 1 (la cinta lo ignora si corre hacia arriba o abajo)."
+        }
+      },
+      "consejos": [
+        "En vertical, direction «up» cerca del borde de abajo es el clásico «deslizá para ver más».",
+        "La cinta (style «tape») funciona como separador o transición: ponela arriba o abajo de un título.",
+        "El loop dura 36 cuadros a speed 1: cortá el clip en múltiplos de 36 para que cierre perfecto."
+      ],
+      "codigo": "src/elements/motion/Arrows.tsx",
+      "exporta": [
+        "cascadeLength",
+        "Arrows",
+        "arrowsEntry"
+      ],
+      "vistaPrevia": "docs/previews/mg-arrows.jpg"
+    },
+    {
+      "id": "mg-counter-ring",
+      "categoria": "motion",
+      "titulo": "Anillo con porcentaje",
+      "descripcion": "Un anillo de progreso que cuenta de 0 al valor: el arco gira con una perilla en la punta, las marcas se encienden a su paso y al llegar el número rebota, sale un pulso y suena un «ding».",
+      "duracion": 120,
+      "cuadroRepresentativo": 90,
+      "paleta": "blanco-negro",
+      "sonidos": [
+        "ding"
+      ],
+      "tags": [
+        "progreso",
+        "porcentaje",
+        "contador",
+        "dato",
+        "anillo",
+        "kpi"
+      ],
+      "props": {
+        "value": {
+          "porDefecto": 87,
+          "descripcion": "Porcentaje final, de 0 a 100."
+        },
+        "duration": {
+          "porDefecto": 66,
+          "descripcion": "Cuadros que tarda en contar."
+        },
+        "delay": {
+          "porDefecto": 10,
+          "descripcion": "Cuadro en el que empieza a contar."
+        },
+        "size": {
+          "porDefecto": 520,
+          "descripcion": "Diámetro del anillo, en unidades u (las marcas salen un poco por fuera)."
+        },
+        "label": {
+          "porDefecto": "Completado",
+          "descripcion": "Texto chico debajo del número (vacío para ninguno)."
+        },
+        "suffix": {
+          "porDefecto": "%",
+          "descripcion": "Texto después del número, como «%» (vacío para ninguno)."
+        },
+        "ticks": {
+          "porDefecto": 60,
+          "descripcion": "Cantidad de marcas alrededor (0 para ninguna)."
+        },
+        "x": {
+          "porDefecto": 0.5,
+          "descripcion": "Centro horizontal, de 0 a 1 (en la demo se centra en el área segura)."
+        },
+        "y": {
+          "porDefecto": 0.5,
+          "descripcion": "Centro vertical, de 0 a 1 (en la demo se centra en el área segura)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena un «ding» cuando termina de contar."
+        }
+      },
+      "consejos": [
+        "Para varios datos lado a lado, usá varios anillos con delay escalonado (cada 8–10 cuadros).",
+        "Con value 100 y label «Listo» funciona como cierre de una carga.",
+        "Dale al menos 45 cuadros de duration para que el número se pueda leer mientras sube."
+      ],
+      "codigo": "src/elements/motion/CounterRing.tsx",
+      "exporta": [
+        "CounterRing",
+        "counterRingEntry"
+      ],
+      "vistaPrevia": "docs/previews/mg-counter-ring.jpg"
+    },
+    {
+      "id": "mg-morph-blob",
+      "categoria": "motion",
+      "titulo": "Mancha líquida",
+      "descripcion": "Una mancha orgánica que se deforma sin parar como un líquido, con contornos que la siguen como un eco y una palabra adentro. El loop cierra perfecto.",
+      "duracion": 150,
+      "cuadroRepresentativo": 60,
+      "paleta": "aura",
+      "sonidos": [],
+      "tags": [
+        "mancha",
+        "blob",
+        "líquido",
+        "orgánico",
+        "loop",
+        "forma"
+      ],
+      "props": {
+        "size": {
+          "porDefecto": 560,
+          "descripcion": "Diámetro, en unidades u (en la demo se achica si no entra)."
+        },
+        "wobble": {
+          "porDefecto": 0.45,
+          "descripcion": "Cuánto se deforma, de 0 (un círculo) a 1 (muy líquida)."
+        },
+        "loop": {
+          "porDefecto": 150,
+          "descripcion": "Duración del loop en cuadros: la forma vuelve exacta al inicio."
+        },
+        "echoes": {
+          "porDefecto": 3,
+          "descripcion": "Contornos que la siguen, de 0 a 4."
+        },
+        "text": {
+          "porDefecto": "Hola",
+          "descripcion": "Texto adentro (vacío para ninguno)."
+        },
+        "seed": {
+          "porDefecto": 0,
+          "descripcion": "Semilla: cambiala para otra forma."
+        },
+        "x": {
+          "porDefecto": 0.5,
+          "descripcion": "Centro horizontal, de 0 a 1 (en la demo se centra en el área segura)."
+        },
+        "y": {
+          "porDefecto": 0.5,
+          "descripcion": "Centro vertical, de 0 a 1 (en la demo se centra en el área segura)."
+        }
+      },
+      "consejos": [
+        "Detrás de un logo o de una cara recortada queda muy bien: bajale el wobble a 0,25 para que sea sutil.",
+        "Hacé que el clip dure exactamente loop cuadros (o un múltiplo) y el loop cierra sin salto.",
+        "Con text vacío y echoes 4 sirve como fondo animado para un título corto."
+      ],
+      "codigo": "src/elements/motion/MorphBlob.tsx",
+      "exporta": [
+        "MorphBlob",
+        "morphBlobEntry"
+      ],
+      "vistaPrevia": "docs/previews/mg-morph-blob.jpg"
+    },
+    {
+      "id": "mg-shape-grid",
+      "categoria": "motion",
+      "titulo": "Grilla de formas",
+      "descripcion": "Una grilla suiza de formas que pasan de cuadrado a círculo y vuelven, girando 45° en cada paso, en una ola que cruza la grilla. Loop perfecto.",
+      "duracion": 180,
+      "cuadroRepresentativo": 75,
+      "paleta": "crema-tinta",
+      "sonidos": [],
+      "tags": [
+        "grilla",
+        "suizo",
+        "formas",
+        "geométrico",
+        "loop",
+        "patrón"
+      ],
+      "props": {
+        "cols": {
+          "porDefecto": 0,
+          "descripcion": "Columnas (0 = automático: 8 en horizontal, 6 en cuadrado, 4 en vertical)."
+        },
+        "wave": {
+          "porDefecto": "diagonal",
+          "descripcion": "Cómo cruza la ola: «diagonal», «radial» (desde el centro) o «rows» (por filas)."
+        },
+        "speed": {
+          "porDefecto": 1,
+          "descripcion": "Velocidad: 1 = un ciclo cuadrado → círculo → cuadrado cada 2 s."
+        },
+        "gap": {
+          "porDefecto": 0.24,
+          "descripcion": "Espacio libre alrededor de cada forma, de 0 a 0,6 de la celda."
+        },
+        "checker": {
+          "porDefecto": true,
+          "descripcion": "Alterna formas llenas y huecas, como un tablero."
+        },
+        "marks": {
+          "porDefecto": true,
+          "descripcion": "Crucecitas en las intersecciones de la grilla."
+        }
+      },
+      "consejos": [
+        "Sirve de fondo para un dato o de transición entre partes: con speed 2 se vuelve más nervioso.",
+        "Con wave «radial» y cols impar la ola nace justo en el centro.",
+        "El ciclo dura 60 cuadros a speed 1: cortá el clip en múltiplos de 60 para que cierre perfecto."
+      ],
+      "codigo": "src/elements/motion/ShapeGrid.tsx",
+      "exporta": [
+        "ShapeGrid",
+        "shapeGridEntry"
+      ],
+      "vistaPrevia": "docs/previews/mg-shape-grid.jpg"
+    },
+    {
+      "id": "mg-orbit",
+      "categoria": "motion",
+      "titulo": "Órbitas",
+      "descripcion": "Puntos que orbitan un centro en órbitas inclinadas, con estela, como un átomo. Sirve de loader o de fondo para un logo, y hace loop perfecto.",
+      "duracion": 120,
+      "cuadroRepresentativo": 70,
+      "paleta": "menta-tinta",
+      "sonidos": [],
+      "tags": [
+        "órbita",
+        "loader",
+        "átomo",
+        "carga",
+        "logo",
+        "loop"
+      ],
+      "props": {
+        "size": {
+          "porDefecto": 380,
+          "descripcion": "Radio de la órbita exterior, en unidades u."
+        },
+        "rings": {
+          "porDefecto": 3,
+          "descripcion": "Cantidad de órbitas, de 1 a 5."
+        },
+        "dots": {
+          "porDefecto": 2,
+          "descripcion": "Puntos por órbita, de 1 a 4."
+        },
+        "tilt": {
+          "porDefecto": 0.55,
+          "descripcion": "Inclinación: 0 = círculos planos; cerca de 1, elipses como un átomo."
+        },
+        "loop": {
+          "porDefecto": 120,
+          "descripcion": "Cuadros de un ciclo completo (hace loop perfecto en ese largo)."
+        },
+        "core": {
+          "porDefecto": true,
+          "descripcion": "Muestra el núcleo sólido con un pulso."
+        }
+      },
+      "consejos": [
+        "Poné un logo o una inicial en el centro con core en false: las órbitas lo enmarcan.",
+        "Para un loader que no canse, usá loop de 90 a 150 cuadros.",
+        "Con tilt 0 queda más gráfico y plano; con 0,6, más tecnológico."
+      ],
+      "codigo": "src/elements/motion/Orbit.tsx",
+      "exporta": [
+        "Orbit",
+        "orbitEntry"
+      ],
+      "vistaPrevia": "docs/previews/mg-orbit.jpg"
+    },
+    {
+      "id": "mg-loaders",
+      "categoria": "motion",
+      "titulo": "Loaders",
+      "descripcion": "Cuatro indicadores de carga que hacen loop perfecto: spinner, puntos que saltan, barra indeterminada y anillo. Para simular esperas, procesos o «pensando…».",
+      "duracion": 180,
+      "cuadroRepresentativo": 52,
+      "paleta": "naranja-tinta",
+      "sonidos": [],
+      "tags": [
+        "loader",
+        "carga",
+        "spinner",
+        "progreso",
+        "espera",
+        "loop"
+      ],
+      "props": {
+        "variant": {
+          "porDefecto": "all",
+          "descripcion": "Cuál mostrar: spinner, dots, bar o ring («all» muestra los cuatro en grilla)."
+        },
+        "size": {
+          "porDefecto": 220,
+          "descripcion": "Tamaño de cada loader, en unidades u."
+        },
+        "speed": {
+          "porDefecto": 1,
+          "descripcion": "Velocidad: 1 = normal, 2 = el doble."
+        }
+      },
+      "consejos": [
+        "Los cuatro hacen loop exacto en 6 segundos (180 cuadros) a velocidad 1.",
+        "Usá Loader con variant directo dentro de una tarjeta o un botón para simular un proceso.",
+        "Con la barra o el anillo más un texto tipo «Generando…» queda muy de interfaz."
+      ],
+      "codigo": "src/elements/motion/Loaders.tsx",
+      "exporta": [
+        "Loader",
+        "loadersEntry"
+      ],
+      "vistaPrevia": "docs/previews/mg-loaders.jpg"
+    },
+    {
+      "id": "au-waveform",
+      "categoria": "audio",
+      "titulo": "Barras de espectro",
+      "descripcion": "Barras que bailan con el audio (graves a la izquierda, agudos a la derecha), con opción espejada, barras redondeadas, cuadradas o en segmentos, marcas de pico y un código de tiempo.",
+      "duracion": 240,
+      "cuadroRepresentativo": 46,
+      "paleta": "neon",
+      "sonidos": [],
+      "tags": [
+        "audio",
+        "espectro",
+        "ecualizador",
+        "barras",
+        "música",
+        "podcast"
+      ],
+      "props": {
+        "src": {
+          "porDefecto": "",
+          "descripcion": "Audio a analizar: una ruta dentro de public/ (audio/voz.wav) o una URL. Vacío: el ritmo de prueba."
+        },
+        "bars": {
+          "porDefecto": 48,
+          "descripcion": "Cantidad de barras en horizontal (en cuadrado se usa el 75 % y en vertical el 55 %)."
+        },
+        "mirrored": {
+          "porDefecto": true,
+          "descripcion": "Barras espejadas: crecen hacia arriba y hacia abajo desde una línea central."
+        },
+        "barStyle": {
+          "porDefecto": "rounded",
+          "descripcion": "Forma de las barras: rounded (redondeadas), square (rectas) o segments (en segmentos, tipo vúmetro)."
+        },
+        "label": {
+          "porDefecto": "Ritmo de prueba · 120 BPM",
+          "descripcion": "Texto chico arriba a la izquierda (vacío para ocultarlo)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena el audio analizado en la demo."
+        }
+      },
+      "consejos": [
+        "El componente solo analiza el audio: en tu video agregá también <Audio src={…} /> con el mismo archivo.",
+        "Para voz, 32 a 48 barras redondeadas y espejadas se ven mejor; para música con mucho ritmo, probá segments.",
+        "Va bien sobre un fondo liso o detrás de un titular; en vertical dejá libre el tercio de abajo."
+      ],
+      "codigo": "src/elements/audio/Waveform.tsx",
+      "exporta": [
+        "Waveform",
+        "waveformEntry"
+      ],
+      "vistaPrevia": "docs/previews/au-waveform.jpg"
+    },
+    {
+      "id": "au-pulse-ring",
+      "categoria": "audio",
+      "titulo": "Anillo que late",
+      "descripcion": "Un anillo que late con los graves: en cada golpe salen una onda expansiva y partículas, y alrededor gira un espectro radial. En el centro va un texto o tu propio contenido (una foto, la cámara).",
+      "duracion": 240,
+      "cuadroRepresentativo": 64,
+      "paleta": "rojo-negro",
+      "sonidos": [],
+      "tags": [
+        "audio",
+        "pulso",
+        "anillo",
+        "beat",
+        "partículas",
+        "música"
+      ],
+      "props": {
+        "src": {
+          "porDefecto": "",
+          "descripcion": "Audio a analizar: una ruta dentro de public/ (audio/voz.wav) o una URL. Vacío: el ritmo de prueba."
+        },
+        "label": {
+          "porDefecto": "En vivo",
+          "descripcion": "Texto del centro, corto (se oculta si le pasás contenido como hijo)."
+        },
+        "particles": {
+          "porDefecto": 14,
+          "descripcion": "Partículas que salen en cada golpe (0 para ninguna)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena el audio analizado en la demo."
+        }
+      },
+      "consejos": [
+        "Pasale una foto o la cámara como hijo y queda como indicador de «está hablando» para podcasts y streams.",
+        "Reacciona a los graves: con voz sola el pulso es suave; con música con bombo, marca cada golpe.",
+        "El componente solo analiza el audio: agregá también <Audio src={…} /> con el mismo archivo."
+      ],
+      "codigo": "src/elements/audio/PulseRing.tsx",
+      "exporta": [
+        "PulseRing",
+        "pulseRingEntry"
+      ],
+      "vistaPrevia": "docs/previews/au-pulse-ring.jpg"
+    },
+    {
+      "id": "au-audiogram",
+      "categoria": "audio",
+      "titulo": "Audiograma de podcast",
+      "descripcion": "Una tarjeta de audiograma para compartir un fragmento de podcast: título del episodio, quién habla con un avatar de iniciales que late con la voz, la onda en vivo y una barra de progreso con tiempos.",
+      "duracion": 240,
+      "cuadroRepresentativo": 76,
+      "paleta": "menta-tinta",
+      "sonidos": [],
+      "tags": [
+        "podcast",
+        "audiograma",
+        "audio",
+        "onda",
+        "redes",
+        "vertical"
+      ],
+      "props": {
+        "src": {
+          "porDefecto": "",
+          "descripcion": "Audio a analizar: una ruta dentro de public/ (audio/episodio.mp3) o una URL. Vacío: el ritmo de prueba."
+        },
+        "kicker": {
+          "porDefecto": "Podcast · Episodio 12",
+          "descripcion": "Etiqueta chica de arriba: nombre del programa, número de episodio (vacía para ocultarla)."
+        },
+        "title": {
+          "porDefecto": "Cómo se arma un video en una tarde",
+          "descripcion": "Título del episodio o frase destacada. Se corta en hasta 3 líneas y se ajusta solo."
+        },
+        "speaker": {
+          "porDefecto": "Martina Sol",
+          "descripcion": "Nombre de quien habla."
+        },
+        "role": {
+          "porDefecto": "Diseñadora de motion",
+          "descripcion": "Una línea debajo del nombre: rol, cargo o programa (vacía para ocultarla)."
+        },
+        "initials": {
+          "porDefecto": "",
+          "descripcion": "Letras del avatar (hasta 3). Vacío: las iniciales del nombre."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suena el audio analizado en la demo."
+        }
+      },
+      "consejos": [
+        "Pensado para recortes de podcast en vertical y cuadrado: exportá en vertical-1080 o square.",
+        "La barra de progreso avanza según la duración del audio analizado: usá un archivo recortado al fragmento que mostrás.",
+        "El componente solo analiza el audio: agregá también <Audio src={…} /> con el mismo archivo."
+      ],
+      "codigo": "src/elements/audio/Audiogram.tsx",
+      "exporta": [
+        "Audiogram",
+        "audiogramEntry"
+      ],
+      "vistaPrevia": "docs/previews/au-audiogram.jpg"
+    },
+    {
+      "id": "outro-signature",
+      "categoria": "outros",
+      "titulo": "Firma",
+      "descripcion": "El cierre que hace juego con el «Portal cinético»: un punto salta y abre un círculo, el monograma se escribe, el nombre se arma y queda respirando antes de desarmarse sobre el fondo.",
+      "duracion": 150,
+      "cuadroRepresentativo": 90,
+      "paleta": "blanco-negro",
+      "sonidos": [
+        "pop",
+        "swish-up",
+        "swoosh",
+        "click",
+        "tick",
+        "ding"
+      ],
+      "tags": [
+        "cierre",
+        "firma",
+        "nombre",
+        "monograma",
+        "portfolio"
+      ],
+      "props": {
+        "name": {
+          "porDefecto": "Martina Sol",
+          "descripcion": "Nombre completo. La primera palabra va en el color principal y el resto en un acento (en paletas dúo, calado)."
+        },
+        "subtitle": {
+          "porDefecto": "Directora creativa",
+          "descripcion": "Línea chica en mono debajo del nombre (rol, canal o lema). Vacío para no mostrarla."
+        },
+        "monogram": {
+          "porDefecto": "MS",
+          "descripcion": "Iniciales que se dibujan con trazos (letras A–Z y números). Vacío usa las iniciales del nombre."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el punto, el barrido, los trazos, el tipeo y el salto final."
+        }
+      },
+      "consejos": [
+        "Usala con los mismos textos que la intro «Portal cinético» (intro-kinetic-gate): el video abre y cierra con la misma firma.",
+        "Termina en el color de fondo liso: podés cortar a negro o encadenar una placa final sin saltos."
+      ],
+      "codigo": "src/elements/outros/Signature.tsx",
+      "exporta": [
+        "Signature",
+        "signatureEntry"
+      ],
+      "vistaPrevia": "docs/previews/outro-signature.jpg"
+    },
+    {
+      "id": "outro-end-card",
+      "categoria": "outros",
+      "titulo": "Placa final",
+      "descripcion": "Placa de cierre con «Gracias por mirar», un botón de suscripción que un cursor aprieta y dos espacios marcados para los videos sugeridos. Al costado en horizontal, apilado en vertical.",
+      "duracion": 180,
+      "cuadroRepresentativo": 64,
+      "paleta": "naranja-tinta",
+      "sonidos": [
+        "swoosh",
+        "pop",
+        "tick",
+        "click",
+        "ding"
+      ],
+      "tags": [
+        "cierre",
+        "placa final",
+        "suscribite",
+        "pantalla final",
+        "videos sugeridos"
+      ],
+      "props": {
+        "title": {
+          "porDefecto": "Gracias por mirar",
+          "descripcion": "Título grande de cierre."
+        },
+        "kicker": {
+          "porDefecto": "Fin del episodio",
+          "descripcion": "Línea chica en mono arriba del título. Vacío para no mostrarla."
+        },
+        "cta": {
+          "porDefecto": "Suscribite",
+          "descripcion": "Texto del botón antes del clic."
+        },
+        "ctaDone": {
+          "porDefecto": "Suscripto",
+          "descripcion": "Texto del botón después del clic."
+        },
+        "slots": {
+          "porDefecto": [
+            "Próximo video",
+            "Mirá también"
+          ],
+          "descripcion": "Etiquetas de los espacios para videos (uno o dos). Los espacios quedan vacíos para poner encima las tarjetas de la plataforma."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan las entradas, la campanita, el clic y el «ding»."
+        }
+      },
+      "consejos": [
+        "Pensada para la pantalla final de YouTube: alargá la duración (de 5 a 20 segundos) y ubicá las tarjetas de video sobre los recuadros punteados.",
+        "Todo sale en los últimos 18 cuadros: si la alargás, el cierre se mantiene quieto más tiempo y la salida queda al final."
+      ],
+      "codigo": "src/elements/outros/EndCard.tsx",
+      "exporta": [
+        "EndCard",
+        "endCardEntry"
+      ],
+      "vistaPrevia": "docs/previews/outro-end-card.jpg"
+    },
+    {
+      "id": "outro-follow-cta",
+      "categoria": "outros",
+      "titulo": "Seguime",
+      "descripcion": "Llamado a seguir la cuenta: el título rebota letra por letra, aparece el usuario en una píldora y tres botones (reproducir, campanita y corazón) se encienden uno por uno.",
+      "duracion": 150,
+      "cuadroRepresentativo": 100,
+      "paleta": "cian-negro",
+      "sonidos": [
+        "tick",
+        "pop",
+        "click",
+        "ding",
+        "sparkle",
+        "swoosh"
+      ],
+      "tags": [
+        "cierre",
+        "seguime",
+        "redes",
+        "suscribite",
+        "campanita",
+        "me gusta"
+      ],
+      "props": {
+        "title": {
+          "porDefecto": "Seguime",
+          "descripcion": "Título grande (una o dos palabras)."
+        },
+        "handle": {
+          "porDefecto": "@martinasol",
+          "descripcion": "Usuario o dirección que aparece en la píldora. Vacío para no mostrarla."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan las letras, los botones, el clic, la campanita y el corazón."
+        }
+      },
+      "consejos": [
+        "Sirve para cerrar reels y shorts: en vertical todo se apila en una columna centrada.",
+        "Los íconos son genéricos (no son logos de plataformas), así que funciona para cualquier red."
+      ],
+      "codigo": "src/elements/outros/FollowCta.tsx",
+      "exporta": [
+        "FollowCta",
+        "followCtaEntry"
+      ],
+      "vistaPrevia": "docs/previews/outro-follow-cta.jpg"
+    },
+    {
+      "id": "outro-credits",
+      "categoria": "outros",
+      "titulo": "Créditos",
+      "descripcion": "Créditos que suben con un arranque y un frenado suaves debajo de un título fijo, y terminan quietos en el monograma y el nombre de quien firma.",
+      "duracion": 180,
+      "cuadroRepresentativo": 70,
+      "paleta": "blanco-negro",
+      "sonidos": [
+        "swish-up",
+        "tick",
+        "pop",
+        "ding"
+      ],
+      "tags": [
+        "cierre",
+        "créditos",
+        "equipo",
+        "scroll",
+        "firma"
+      ],
+      "props": {
+        "title": {
+          "porDefecto": "Créditos",
+          "descripcion": "Título fijo arriba. Vacío para que los créditos usen toda la altura."
+        },
+        "credits": {
+          "porDefecto": [
+            {
+              "role": "Idea y dirección",
+              "name": "Martina Sol"
+            },
+            {
+              "role": "Guion",
+              "name": "Martina Sol"
+            },
+            {
+              "role": "Edición y motion",
+              "name": "Clapy"
+            },
+            {
+              "role": "Música y efectos",
+              "name": "Hechos con código"
+            },
+            {
+              "role": "Tipografías",
+              "name": "Unbounded e Inter"
+            },
+            {
+              "role": "Gracias a",
+              "name": "Vos, por mirar"
+            }
+          ],
+          "descripcion": "Lista de créditos, cada uno con `role` (rol, chico en mono) y `name` (nombre, grande). Los nombres largos se achican para entrar."
+        },
+        "name": {
+          "porDefecto": "Martina Sol",
+          "descripcion": "Nombre con el que termina la lista, debajo del monograma."
+        },
+        "monogram": {
+          "porDefecto": "MS",
+          "descripcion": "Iniciales que se dibujan al final (letras A–Z y números). Vacío usa las iniciales del nombre."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el arranque, un tic suave por cada crédito y el cierre."
+        }
+      },
+      "consejos": [
+        "La velocidad se adapta a la duración: con muchos créditos, alargá el video para que se puedan leer (alrededor de un segundo por crédito).",
+        "En horizontal el rol y el nombre van enfrentados; en vertical se apilan centrados."
+      ],
+      "codigo": "src/elements/outros/Credits.tsx",
+      "exporta": [
+        "Credits",
+        "creditsEntry"
+      ],
+      "vistaPrevia": "docs/previews/outro-credits.jpg"
+    },
+    {
+      "id": "outro-logo-resolve",
+      "categoria": "outros",
+      "titulo": "Logo que se arma",
+      "descripcion": "Cuatro formas planas entran girando desde las esquinas y encajan en una marca con un golpe cada una; un brillo la cruza y el nombre sale de atrás con su bajada.",
+      "duracion": 150,
+      "cuadroRepresentativo": 80,
+      "paleta": "amarillo-negro",
+      "sonidos": [
+        "swoosh",
+        "hit",
+        "impact",
+        "sparkle",
+        "swish-up",
+        "whoosh"
+      ],
+      "tags": [
+        "cierre",
+        "logo",
+        "marca",
+        "formas",
+        "bauhaus"
+      ],
+      "props": {
+        "name": {
+          "porDefecto": "Estudio Sol",
+          "descripcion": "Nombre de la marca, al lado de la marca en horizontal y debajo en vertical."
+        },
+        "tagline": {
+          "porDefecto": "Diseño en movimiento",
+          "descripcion": "Bajada chica en mono. Vacío para no mostrarla."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan las entradas, los encastres, el brillo y la salida."
+        }
+      },
+      "consejos": [
+        "La marca está hecha de formas genéricas: sirve como logo provisorio o para cerrar con el nombre de un proyecto.",
+        "En paletas multicolor cada pieza toma un acento distinto; en dúo, el brillo es un corte del color de fondo."
+      ],
+      "codigo": "src/elements/outros/LogoResolve.tsx",
+      "exporta": [
+        "LogoResolve",
+        "logoResolveEntry"
+      ],
+      "vistaPrevia": "docs/previews/outro-logo-resolve.jpg"
+    },
+    {
+      "id": "recipe-presentacion",
+      "categoria": "recipes",
+      "titulo": "Presentación personal",
+      "descripcion": "Un video de presentación completo, como el de un portfolio: intro con tu nombre, tu cámara con lower third, una grabación de pantalla recortada con un aviso y la firma de cierre, con transiciones y música.",
+      "duracion": 544,
+      "cuadroRepresentativo": 200,
+      "paleta": "amarillo-negro",
+      "sonidos": [
+        "pop",
+        "tick",
+        "swish-up",
+        "click",
+        "swoosh",
+        "whoosh",
+        "ding",
+        "glitch",
+        "hit",
+        "whoosh-reverse"
+      ],
+      "tags": [
+        "receta",
+        "presentación",
+        "portfolio",
+        "video completo",
+        "cámara",
+        "pantalla"
+      ],
+      "props": {
+        "name": {
+          "porDefecto": "Martina Sol",
+          "descripcion": "Tu nombre: aparece en la intro, en el lower third y en la firma."
+        },
+        "role": {
+          "porDefecto": "Directora creativa",
+          "descripcion": "Tu rol o profesión, debajo del nombre."
+        },
+        "monogram": {
+          "porDefecto": "MS",
+          "descripcion": "Iniciales que se dibujan en la intro y en la firma (letras de la A a la Z)."
+        },
+        "screenTitle": {
+          "porDefecto": "Mirá cómo se arma en dos minutos",
+          "descripcion": "Texto del aviso que aparece sobre la grabación de pantalla."
+        },
+        "music": {
+          "porDefecto": true,
+          "descripcion": "Si suena la música de fondo (el ritmo de prueba; cambiala por la tuya en el código)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los efectos de las transiciones y los elementos."
+        }
+      },
+      "consejos": [
+        "Para tu video real, cambiá `FakeCamera` por `<OffthreadVideo src={staticFile(\"media/camara.mp4\")} />` y `FakeScreen` por tu grabación.",
+        "Las escenas se superponen durante cada transición: la duración total es la suma de las escenas menos las transiciones.",
+        "Probala en vertical: las mismas escenas se reacomodan solas para Reels y Shorts."
+      ],
+      "codigo": "src/elements/recipes/Presentacion.tsx",
+      "exporta": [
+        "Presentacion",
+        "presentacionEntry"
+      ],
+      "vistaPrevia": "docs/previews/recipe-presentacion.jpg"
+    },
+    {
+      "id": "recipe-short",
+      "categoria": "recipes",
+      "titulo": "Short con subtítulos",
+      "descripcion": "Un short vertical de 15 segundos: gancho que salta palabra por palabra, cámara con subtítulos y sticker, número grande con confeti y llamado a seguirte. Pensado para Reels, Shorts y TikTok.",
+      "duracion": 460,
+      "cuadroRepresentativo": 192,
+      "paleta": "lima-negro",
+      "sonidos": [
+        "pop",
+        "glitch",
+        "hit",
+        "sparkle",
+        "swoosh",
+        "tick",
+        "impact",
+        "click",
+        "ding"
+      ],
+      "tags": [
+        "receta",
+        "short",
+        "reel",
+        "tiktok",
+        "vertical",
+        "subtítulos",
+        "gancho"
+      ],
+      "props": {
+        "hook": {
+          "porDefecto": "Editá en minutos, no en horas",
+          "descripcion": "Frase del gancho de los primeros segundos (corta: 4 a 7 palabras)."
+        },
+        "highlight": {
+          "porDefecto": [
+            "minutos"
+          ],
+          "descripcion": "Palabras del gancho que se pintan con el color de acento."
+        },
+        "caption": {
+          "porDefecto": "Grabá una vez, pedile los cortes a Claude y exportá cada formato de una.",
+          "descripcion": "Lo que se dice a cámara: se convierte en subtítulos palabra por palabra (con tiempos automáticos; en tu video, usá los de la transcripción)."
+        },
+        "stat": {
+          "porDefecto": 3,
+          "descripcion": "Número grande que cuenta desde cero."
+        },
+        "statPrefix": {
+          "porDefecto": "x",
+          "descripcion": "Texto antes del número (x, +, $...)."
+        },
+        "statSuffix": {
+          "porDefecto": "",
+          "descripcion": "Texto después del número (%, k, M...)."
+        },
+        "statLabel": {
+          "porDefecto": "Más rápido que editar a mano",
+          "descripcion": "Explicación debajo del número."
+        },
+        "handle": {
+          "porDefecto": "@martinasol",
+          "descripcion": "Tu usuario, en el cierre."
+        },
+        "music": {
+          "porDefecto": true,
+          "descripcion": "Si suena la música de fondo."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los efectos."
+        }
+      },
+      "consejos": [
+        "Elegila en formato vertical (9:16) para Reels, Shorts y TikTok; en horizontal también se acomoda.",
+        "Los primeros 2 segundos deciden si alguien se queda: el gancho tiene que ser corto y concreto.",
+        "Con tu grabación real, pasale a `Captions` las palabras con los tiempos de la transcripción."
+      ],
+      "codigo": "src/elements/recipes/Short.tsx",
+      "exporta": [
+        "timeWords",
+        "Short",
+        "shortEntry"
+      ],
+      "vistaPrevia": "docs/previews/recipe-short.jpg"
+    },
+    {
+      "id": "recipe-lanzamiento",
+      "categoria": "recipes",
+      "titulo": "Lanzamiento de producto",
+      "descripcion": "El anuncio de un producto en 18 segundos: cuenta regresiva, el producto en una notebook con titular, un anillo con porcentaje sobre una malla de color y la placa final con botón y confeti.",
+      "duracion": 506,
+      "cuadroRepresentativo": 210,
+      "paleta": "aura",
+      "sonidos": [
+        "tick",
+        "click",
+        "riser",
+        "impact",
+        "shutter",
+        "whoosh",
+        "swish-up",
+        "pop",
+        "ding",
+        "glitch",
+        "hit",
+        "swoosh"
+      ],
+      "tags": [
+        "receta",
+        "lanzamiento",
+        "producto",
+        "anuncio",
+        "cuenta regresiva",
+        "notebook"
+      ],
+      "props": {
+        "product": {
+          "porDefecto": "Clapy 2.0",
+          "descripcion": "Nombre del producto: aparece después de la cuenta y en la placa final."
+        },
+        "tagline": {
+          "porDefecto": "Tus videos, listos en una tarde",
+          "descripcion": "Titular arriba de la notebook."
+        },
+        "value": {
+          "porDefecto": 80,
+          "descripcion": "Porcentaje del anillo (0 a 100)."
+        },
+        "valueLabel": {
+          "porDefecto": "Menos tiempo de edición",
+          "descripcion": "Texto debajo del porcentaje."
+        },
+        "cta": {
+          "porDefecto": "Probalo gratis",
+          "descripcion": "Texto del botón de la placa final."
+        },
+        "music": {
+          "porDefecto": true,
+          "descripcion": "Si suena la música de fondo."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los efectos."
+        }
+      },
+      "consejos": [
+        "Reemplazá `FakeScreen` por una grabación de tu producto (`OffthreadVideo`).",
+        "Con paletas de varios colores (aura, neón, cinética) la malla de color luce más; con dúos queda sobria.",
+        "Para un teaser más corto, sacá la escena del anillo y uní la notebook con la placa final."
+      ],
+      "codigo": "src/elements/recipes/Lanzamiento.tsx",
+      "exporta": [
+        "Lanzamiento",
+        "lanzamientoEntry"
+      ],
+      "vistaPrevia": "docs/previews/recipe-lanzamiento.jpg"
+    },
+    {
+      "id": "recipe-podcast",
+      "categoria": "recipes",
+      "titulo": "Clip de podcast",
+      "descripcion": "Un clip de podcast para redes: tipografía cinética con el programa, el audiograma con el audio del episodio, una cita del invitado y el llamado a suscribirse.",
+      "duracion": 559,
+      "cuadroRepresentativo": 200,
+      "paleta": "crema-tinta",
+      "sonidos": [
+        "hit",
+        "swoosh",
+        "click",
+        "swish-up",
+        "pop",
+        "ding",
+        "whoosh-reverse",
+        "whoosh",
+        "tick",
+        "sparkle"
+      ],
+      "tags": [
+        "receta",
+        "podcast",
+        "audiograma",
+        "cita",
+        "audio",
+        "redes"
+      ],
+      "props": {
+        "src": {
+          "porDefecto": "",
+          "descripcion": "Audio del fragmento: un archivo dentro de public/ (media/episodio.mp3) o una URL. Vacío: el ritmo de prueba."
+        },
+        "show": {
+          "porDefecto": "Hecho a mano",
+          "descripcion": "Nombre del programa."
+        },
+        "episode": {
+          "porDefecto": "Episodio 12",
+          "descripcion": "Número o nombre del episodio."
+        },
+        "title": {
+          "porDefecto": "Cómo se arma un video en una tarde",
+          "descripcion": "Título del episodio, en el audiograma."
+        },
+        "speaker": {
+          "porDefecto": "Martina Sol",
+          "descripcion": "Quién habla: en el audiograma y firmando la cita."
+        },
+        "role": {
+          "porDefecto": "Directora creativa",
+          "descripcion": "Rol de quien habla."
+        },
+        "quote": {
+          "porDefecto": "Lo simple, bien hecho, siempre se ve caro.",
+          "descripcion": "Frase destacada del episodio."
+        },
+        "handle": {
+          "porDefecto": "@hechoamano",
+          "descripcion": "Usuario del programa, en el cierre."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan el audio del episodio y los efectos."
+        }
+      },
+      "consejos": [
+        "Cortá el fragmento del episodio con ffmpeg (`-ss` y `-t`) y pasalo en `src`; la escena del audiograma dura 8 segundos.",
+        "La paleta crema y tinta le da un aire editorial; probá también naranja y tinta.",
+        "En vertical, el audiograma apila la foto, el título y las ondas."
+      ],
+      "codigo": "src/elements/recipes/Podcast.tsx",
+      "exporta": [
+        "Podcast",
+        "podcastEntry"
+      ],
+      "vistaPrevia": "docs/previews/recipe-podcast.jpg"
+    },
+    {
+      "id": "recipe-tutorial",
+      "categoria": "recipes",
+      "titulo": "Tutorial paso a paso",
+      "descripcion": "Un tutorial con capítulos: títulos de paso a pantalla completa, una ventana de navegador con clics, una checklist sobre la pantalla y la placa final, con una barra de progreso por capítulos abajo.",
+      "duracion": 566,
+      "cuadroRepresentativo": 165,
+      "paleta": "azul-blanco",
+      "sonidos": [
+        "whoosh",
+        "tick",
+        "swoosh",
+        "type",
+        "click",
+        "swish-up",
+        "ding",
+        "whoosh-reverse",
+        "pop"
+      ],
+      "tags": [
+        "receta",
+        "tutorial",
+        "capítulos",
+        "paso a paso",
+        "navegador",
+        "checklist"
+      ],
+      "props": {
+        "steps": {
+          "porDefecto": [
+            "Abrí el proyecto",
+            "Elegí el formato"
+          ],
+          "descripcion": "Títulos de los dos pasos (01 y 02); se reparten solos en dos o tres líneas."
+        },
+        "url": {
+          "porDefecto": "clapy.dev/demo",
+          "descripcion": "Dirección que se escribe en la ventana del navegador."
+        },
+        "checklistTitle": {
+          "porDefecto": "Antes de exportar",
+          "descripcion": "Título de la checklist."
+        },
+        "checklist": {
+          "porDefecto": [
+            "Formato elegido",
+            "Música al −14 LUFS",
+            "Subtítulos revisados",
+            "Render final"
+          ],
+          "descripcion": "Ítems que se van tildando."
+        },
+        "music": {
+          "porDefecto": true,
+          "descripcion": "Si suena la música de fondo (más baja, para que se escuche la voz)."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los efectos."
+        }
+      },
+      "consejos": [
+        "Cambiá `FakeScreen` por tu grabación de pantalla y ubicá los clics del cursor donde hacés clic de verdad.",
+        "La barra de progreso calcula los capítulos con el inicio de cada escena: si cambiás duraciones, se acomoda sola.",
+        "La música va más baja que en las otras recetas para dejar lugar a la voz."
+      ],
+      "codigo": "src/elements/recipes/Tutorial.tsx",
+      "exporta": [
+        "Tutorial",
+        "tutorialEntry"
+      ],
+      "vistaPrevia": "docs/previews/recipe-tutorial.jpg"
+    },
+    {
+      "id": "recipe-showreel",
+      "categoria": "recipes",
+      "titulo": "Showreel",
+      "descripcion": "Un montaje rápido con lo mejor del catálogo, cada escena en su paleta de dos colores y cortes veloces. Sirve de reel de presentación o de ejemplo para encadenar elementos ya hechos.",
+      "duracion": 404,
+      "cuadroRepresentativo": 164,
+      "paleta": "amarillo-negro",
+      "sonidos": [
+        "pop",
+        "tick",
+        "swish-up",
+        "click",
+        "swoosh",
+        "whoosh",
+        "ding",
+        "hit",
+        "impact",
+        "sparkle",
+        "riser",
+        "type",
+        "glitch"
+      ],
+      "tags": [
+        "receta",
+        "showreel",
+        "montaje",
+        "reel",
+        "portfolio",
+        "resumen"
+      ],
+      "props": {
+        "palettes": {
+          "porDefecto": true,
+          "descripcion": "Cada escena con la paleta de su vista previa (sí) o todo con la paleta elegida (no)."
+        },
+        "music": {
+          "porDefecto": true,
+          "descripcion": "Si suena la música de fondo."
+        },
+        "sound": {
+          "porDefecto": true,
+          "descripcion": "Si suenan los efectos."
+        }
+      },
+      "consejos": [
+        "Cada escena es un elemento del catálogo empezado en su mejor momento (`skip`) y cortado a los cuadros justos (`d`).",
+        "Para tu propio reel, cambiá la lista de clips: cualquier elemento del catálogo entra igual.",
+        "Con cortes de menos de 2 segundos, las transiciones rápidas (glitch, destello, paneo) se sienten mejor que las lentas."
+      ],
+      "codigo": "src/elements/recipes/Showreel.tsx",
+      "exporta": [
+        "Showreel",
+        "showreelEntry"
+      ],
+      "vistaPrevia": "docs/previews/recipe-showreel.jpg"
     }
   ]
 }

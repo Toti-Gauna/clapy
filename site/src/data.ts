@@ -76,6 +76,10 @@ export function claudePrompt(
   const changed = changedProps(entry, o.props);
   const parts = Object.entries(changed).map(([k, v]) => `${k} = ${JSON.stringify(v)}`);
   const withProps = parts.length ? `, con ${parts.join(", ")}` : "";
+  const format = `Formato ${o.preset} (${PRESETS[o.preset].width}×${PRESETS[o.preset].height}), paleta ${o.palette}${o.invert ? " invertida" : ""}.`;
+  if (entry.category === "recipes") {
+    return `Armá mi video con la receta ${entry.title} (${entry.id}) de Clapy${withProps}, con mis archivos de public/media en lugar de los ejemplos. ${format}`;
+  }
   const where =
     entry.category === "intros"
       ? "al principio de mi video"
@@ -86,5 +90,5 @@ export function claudePrompt(
           : entry.category === "backgrounds"
             ? "de fondo"
             : "en mi video";
-  return `Usá ${entry.title} (${entry.id}) de Clapy ${where}${withProps}. Formato ${o.preset} (${PRESETS[o.preset].width}×${PRESETS[o.preset].height}), paleta ${o.palette}${o.invert ? " invertida" : ""}.`;
+  return `Usá ${entry.title} (${entry.id}) de Clapy ${where}${withProps}. ${format}`;
 }

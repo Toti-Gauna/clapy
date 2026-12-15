@@ -132,9 +132,10 @@ export function App() {
         </div>
         <h1>Efectos premium para hacer videos con Claude.</h1>
         <p className="lead">
-          Intros, transiciones, textos, overlays, marcos, fondos y motion graphics hechos con Remotion. Cada uno se
-          adapta a <b>todas las resoluciones</b> y a <b>todas las paletas</b>, y trae su sonido. Pasá el mouse para
-          verlos en movimiento y abrí cualquiera para cambiarle el formato, los colores y los textos.
+          Intros, transiciones, textos, overlays, marcos, fondos, motion graphics, cierres y recetas de videos
+          completos, hechos con Remotion. Cada uno se adapta a <b>todas las resoluciones</b> y a{" "}
+          <b>todas las paletas</b>, y trae su sonido. Pasá el mouse para verlos en movimiento y abrí cualquiera
+          para cambiarle el formato, los colores y los textos.
         </p>
         <div className="stats">
           <span>

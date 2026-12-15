@@ -307,6 +307,10 @@ function exampleOverride(entry) {
 function claudePrompt(entry) {
   const override = exampleOverride(entry);
   const what = override ? `, con \`${Object.keys(override)[0]}\` = "${Object.values(override)[0]}"` : "";
+  const palette = entry.palette ?? "amarillo-negro";
+  if (entry.category === "recipes") {
+    return `Armá mi video con la receta **${entry.title}** (\`${entry.id}\`) de Clapy${what}, con mis archivos de \`public/media\` en lugar de los ejemplos. Formato vertical 1080 y paleta \`${palette}\`.`;
+  }
   const where =
     entry.category === "intros"
       ? "al principio del video"
@@ -317,7 +321,7 @@ function claudePrompt(entry) {
           : entry.category === "backgrounds"
             ? "de fondo en todo el video"
             : "en el segundo 5";
-  return `Sumá **${entry.title}** (\`${entry.id}\`) de Clapy ${where}${what}. Formato vertical 1080 y paleta \`${entry.palette ?? "amarillo-negro"}\`.`;
+  return `Sumá **${entry.title}** (\`${entry.id}\`) de Clapy ${where}${what}. Formato vertical 1080 y paleta \`${palette}\`.`;
 }
 
 function entrySection(entry, source) {
@@ -513,9 +517,9 @@ if (needsBrowser) {
 }
 
 buildCollage(catalog.entries);
-// The README shows one element in the three shapes: the signature intro if it exists.
+// The README shows one element in the three shapes: the end card, whose layout changes the most.
 {
-  const pick = ["intro-kinetic-gate", "ov-tag"].find((id) => fs.existsSync(path.join(PREVIEWS, `${id}.jpg`)));
+  const pick = ["outro-end-card", "intro-kinetic-gate", "ov-tag"].find((id) => fs.existsSync(path.join(PREVIEWS, `${id}.jpg`)));
   if (pick) {
     fs.mkdirSync(MEDIA, { recursive: true });
     fs.copyFileSync(path.join(PREVIEWS, `${pick}.jpg`), path.join(MEDIA, "ejemplo-formatos.jpg"));

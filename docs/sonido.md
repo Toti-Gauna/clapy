@@ -92,4 +92,5 @@ Los elementos de la categoría [Audio visual](elementos/audio.md) leen el volume
 con `useAudioData` y `visualizeAudio` de `@remotion/media-utils`. En las demos usan
 `demoBeatUrl()`: un ritmo de 8 segundos a 120 BPM que está en
 [`public/audio/demo-beat.wav`](../public/audio/demo-beat.wav). Para usar tu propio audio, pasale
-su URL (`staticFile("mi-podcast.mp3")`) al elemento.
+la ruta en la prop `src`: un archivo dentro de `public/` (por ejemplo `"media/mi-podcast.mp3"`) o
+una URL. Con `src` vacío usan el ritmo de prueba, y `sound` decide si ese audio también suena.

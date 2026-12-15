@@ -41,6 +41,11 @@ Categorías: `intros`, `transitions`, `text`, `overlays`, `frames`, `backgrounds
   derecha están los botones de TikTok, Reels y Shorts.
 - Cambiá el layout según la orientación: lado a lado en horizontal, apilado en vertical.
 - Para que un texto largo entre en el ancho, usá `fitText` de `@remotion/layout-utils`.
+- Remotion le pone `box-sizing: border-box` a todo: el padding y el borde ya cuentan dentro del
+  ancho que le das a una caja.
+- Si medís el DOM (por ejemplo con `getBoundingClientRect`), esperá a que el cuadro tenga tamaño:
+  a veces Remotion monta el elemento primero en un contenedor de 0×0 fuera de pantalla. Frená el
+  render con `delayRender` hasta tener una medida válida.
 
 ## 4. Colores: solo de la paleta
 
@@ -64,6 +69,11 @@ Categorías: `intros`, `transitions`, `text`, `overlays`, `frames`, `backgrounds
 | `font.mono` (JetBrains Mono) | Código, terminal, etiquetas | 400, 700 |
 
 Usá solo esas familias y esos pesos.
+
+- Las fuentes traen solo los caracteres latinos: no tienen símbolos como ●, → o ★. Dibujalos en
+  SVG.
+- Un `letter-spacing` en `em` se convierte en px en el elemento que lo declara, y los hijos heredan
+  esos px aunque tengan otro tamaño de letra. Declaralo en el mismo elemento que tiene el texto.
 
 ## 6. Tiempo y movimiento
 

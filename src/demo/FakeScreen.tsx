@@ -1,8 +1,46 @@
 import { useDemoHidden } from "./context";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { FONT } from "../system/fonts";
-import { accentAt, alpha } from "../system/palettes";
+import { accentAt, alpha, luminance, type Palette } from "../system/palettes";
 import { useClapy } from "../system/provider";
+
+const SCREEN_BG = "#0E1016";
+
+function contrast(a: string, b: string): number {
+  const la = luminance(a);
+  const lb = luminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+/** A palette color that shows on the dark screen (dark accents, as in inverted duos, swap for a light one). */
+function visible(p: Palette, c: string): string {
+  if (contrast(c, SCREEN_BG) >= 2.2) return c;
+  for (const alt of [p.paper, p.ink]) if (contrast(alt, SCREEN_BG) >= 2.2) return alt;
+  return "#E8EAF0";
+}
+
+const textOn = (c: string) => (luminance(c) > 0.3 ? "#0B0B0B" : "#FFFFFF");
+
+/** Layout for tall and square boxes (phone screens, vertical crops): fewer columns, shorter hero. */
+const RESPONSIVE_CSS = `
+.fs-tab, .fs-url { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+@container fs (max-aspect-ratio: 6/5) {
+  .fs-cards { grid-template-columns: repeat(3, 1fr) !important; }
+  .fs-card { aspect-ratio: 4 / 3 !important; }
+  .fs-hero { height: 26cqh !important; }
+  .fs-tab { width: 22cqw !important; }
+  .fs-tab-2 { display: none !important; }
+}
+@container fs (max-aspect-ratio: 4/5) {
+  .fs-cards { grid-template-columns: repeat(2, 1fr) !important; row-gap: 1.6cqh !important; }
+  .fs-card { aspect-ratio: 16 / 10 !important; }
+  .fs-hero { height: 22cqh !important; }
+  .fs-nav-3, .fs-nav-2 { display: none !important; }
+  .fs-tab { width: 30cqw !important; }
+  .fs-tab-1, .fs-tab-2 { display: none !important; }
+  .fs-open { width: 26cqw !important; }
+}
+`;
 
 /**
  * A made-up desktop screen recording (browser bar + web app + taskbar) to demo screen layouts
@@ -22,20 +60,23 @@ function FakeScreenInner({
 }) {
   const { palette } = useClapy();
   const frame = useCurrentFrame();
-  const a0 = accentAt(palette, 0);
-  const a1 = accentAt(palette, 1);
-  const a2 = accentAt(palette, 2);
-  const cardColors = [a0, a1, a2, accentAt(palette, 3), accentAt(palette, 4), a0];
+  const a0 = visible(palette, accentAt(palette, 0));
+  const a1 = visible(palette, accentAt(palette, 1));
+  const a2 = visible(palette, accentAt(palette, 2));
+  const cardColors = [a0, a1, a2, visible(palette, accentAt(palette, 3)), visible(palette, accentAt(palette, 4)), a0];
+  const heroText = textOn(a0);
   const cursorX = 58 + Math.sin(frame / 40) * 14;
   const cursorY = 46 + Math.cos(frame / 53) * 10;
   return (
-    <AbsoluteFill style={{ containerType: "size", backgroundColor: "#0E1016", fontFamily: FONT.ui, color: "#E8EAF0" }}>
+    <AbsoluteFill style={{ containerType: "size", containerName: "fs", backgroundColor: SCREEN_BG, fontFamily: FONT.ui, color: "#E8EAF0" }}>
+      <style>{RESPONSIVE_CSS}</style>
       {chrome && (
         <div style={{ height: "11cqh", backgroundColor: "#1B1E27", borderBottom: "0.2cqh solid #2A2E3A", flexShrink: 0 }}>
           <div style={{ display: "flex", gap: "0.8cqw", padding: "0.9cqh 1.2cqw 0", height: "4.6cqh", alignItems: "flex-end" }}>
             {["Proyecto Alfa", "Documentación", "Correo"].map((t, i) => (
               <div
                 key={t}
+                className={`fs-tab fs-tab-${i}`}
                 style={{
                   width: "13cqw",
                   height: "3.7cqh",
@@ -57,8 +98,10 @@ function FakeScreenInner({
               <div key={i} style={{ width: "1.6cqh", height: "1.6cqh", borderRadius: "50%", backgroundColor: "#3A3F4E" }} />
             ))}
             <div
+              className="fs-url"
               style={{
                 flex: 1,
+                minWidth: 0,
                 height: "3.6cqh",
                 borderRadius: "1.8cqh",
                 backgroundColor: "#0E1016",
@@ -81,13 +124,14 @@ function FakeScreenInner({
               demo<span style={{ color: a0 }}>.</span>
             </div>
             {["Inicio", "Proyectos", "Equipo", "Ajustes"].map((t, i) => (
-              <div key={t} style={{ fontSize: "1.8cqh", color: i === 0 ? "#FFFFFF" : "#8A90A2" }}>
+              <div key={t} className={`fs-nav-${i}`} style={{ fontSize: "1.8cqh", color: i === 0 ? "#FFFFFF" : "#8A90A2", whiteSpace: "nowrap" }}>
                 {t}
               </div>
             ))}
             <div style={{ marginLeft: "auto", width: "3.6cqh", height: "3.6cqh", borderRadius: "50%", backgroundColor: a1 }} />
           </div>
           <div
+            className="fs-hero"
             style={{
               margin: "0 3cqw",
               height: "30cqh",
@@ -100,15 +144,16 @@ function FakeScreenInner({
               gap: "1.2cqh",
             }}
           >
-            <div style={{ fontSize: "5cqh", fontWeight: 800, letterSpacing: "-0.03em", color: "#0B0B0B" }}>{title}</div>
-            <div style={{ fontSize: "2cqh", color: "rgba(11,11,11,0.75)" }}>Panel de ejemplo generado para las demos de Clapy.</div>
+            <div style={{ fontSize: "5cqh", fontWeight: 800, letterSpacing: "-0.03em", color: heroText, lineHeight: 1.05 }}>{title}</div>
+            <div style={{ fontSize: "2cqh", color: alpha(heroText, 0.75) }}>Panel de ejemplo generado para las demos de Clapy.</div>
             <div
+              className="fs-open"
               style={{
                 width: "12cqw",
                 height: "4.4cqh",
                 borderRadius: "2.2cqh",
-                backgroundColor: "#0B0B0B",
-                color: "#FFFFFF",
+                backgroundColor: heroText,
+                color: textOn(heroText),
                 fontSize: "1.8cqh",
                 display: "flex",
                 alignItems: "center",
@@ -120,10 +165,11 @@ function FakeScreenInner({
             </div>
           </div>
           <div style={{ padding: "3cqh 3cqw 1.4cqh", fontSize: "2.2cqh", fontWeight: 600 }}>Recientes</div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: "1.2cqw", padding: "0 3cqw" }}>
+          <div className="fs-cards" style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: "1.2cqw", padding: "0 3cqw" }}>
             {cardColors.map((c, i) => (
               <div key={i} style={{ display: "flex", flexDirection: "column", gap: "0.8cqh" }}>
                 <div
+                  className="fs-card"
                   style={{
                     aspectRatio: "3 / 4",
                     borderRadius: "1.2cqh",

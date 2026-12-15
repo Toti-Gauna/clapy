@@ -46,12 +46,14 @@ Claude propone una **lista de cortes** (EDL) antes de tocar nada:
 
 ```json
 [
-  { "escena": "intro", "elemento": "intro-kinetic-gate", "dura": 4.5, "props": { "name": "Tu Nombre" } },
+  { "escena": "intro", "elemento": "intro-kinetic-gate", "dura": 4.5,
+    "props": { "name": "Tu Nombre", "subtitle": "Tu rol", "monogram": "TN" } },
   { "escena": "cámara", "archivo": "public/media/inicio.mp4", "desde": 2.1, "hasta": 31.0,
     "overlays": [{ "elemento": "ov-lower-third", "en": 1.0, "props": { "name": "Tu Nombre", "role": "Tu rol" } }] },
   { "transicion": "tr-pixel-portal", "dura": 1.0 },
   { "escena": "pantalla", "archivo": "public/media/demo.mp4", "marco": "fr-screen-letterbox",
-    "overlays": [{ "elemento": "ov-toast", "en": 3.0, "props": { "title": "Podés calibrarlo desde el tutorial" } }] },
+    "overlays": [{ "elemento": "ov-toast", "en": 3.0,
+      "props": { "toasts": [{ "icon": "info", "title": "Podés calibrarlo desde el tutorial", "body": "" }] } }] },
   { "escena": "cierre", "elemento": "outro-signature", "dura": 3 }
 ]
 ```

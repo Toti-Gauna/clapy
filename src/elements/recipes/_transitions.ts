@@ -1,0 +1,51 @@
+import {
+  circleIris,
+  circleIrisTiming,
+  flashInvert,
+  flashInvertTiming,
+  glitchCut,
+  glitchCutTiming,
+  inkBlob,
+  inkBlobTiming,
+  lightSweep,
+  lightSweepTiming,
+  mosaic,
+  mosaicTiming,
+  pixelPortal,
+  pixelPortalTiming,
+  pushBar,
+  pushBarTiming,
+  shapeWipe,
+  shapeWipeTiming,
+  shutter,
+  shutterTiming,
+  split,
+  splitTiming,
+  stripes,
+  stripesTiming,
+  whipPan,
+  whipPanTiming,
+  zoomThrough,
+  zoomThroughTiming,
+} from "../transitions";
+import type { Cut } from "./_kit";
+
+type Next = NonNullable<Cut["next"]>;
+
+/** Every catalog transition with its recommended timing, ready for a recipe's `next`. */
+export const TR = {
+  portal: { make: (sound) => pixelPortal({ sound }), timing: pixelPortalTiming },
+  iris: { make: (sound) => circleIris({ sound }), timing: circleIrisTiming },
+  stripes: { make: (sound) => stripes({ sound }), timing: stripesTiming },
+  shutter: { make: (sound) => shutter({ sound }), timing: shutterTiming },
+  split: { make: (sound) => split({ sound }), timing: splitTiming },
+  pushBar: { make: (sound) => pushBar({ sound }), timing: pushBarTiming },
+  glitch: { make: (sound) => glitchCut({ sound }), timing: glitchCutTiming },
+  flash: { make: (sound) => flashInvert({ sound }), timing: flashInvertTiming },
+  mosaic: { make: (sound) => mosaic({ sound }), timing: mosaicTiming },
+  ink: { make: (sound) => inkBlob({ sound }), timing: inkBlobTiming },
+  shape: { make: (sound) => shapeWipe({ sound }), timing: shapeWipeTiming },
+  whip: { make: (sound) => whipPan({ sound }), timing: whipPanTiming },
+  sweep: { make: (sound) => lightSweep({ sound }), timing: lightSweepTiming },
+  zoom: { make: (sound) => zoomThrough({ sound }), timing: zoomThroughTiming },
+} satisfies Record<string, Next>;

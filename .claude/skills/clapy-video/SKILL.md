@@ -32,9 +32,12 @@ ambiguo. Elegí los elementos leyendo `docs/catalogo.json`.
 ## 4. Armar
 
 - Creá `src/videos/<Nombre>.tsx` y registralo en `src/videos/index.ts` con su tamaño y duración.
+- Si se parece a una receta (presentación, short, lanzamiento, podcast, tutorial, showreel), partí
+  de ella: `docs/recetas.md` explica cómo copiarla y cambiar los dobles de prueba por el material.
 - Envolvé todo en `<ClapyProvider preset=... palette=...>`.
-- Escenas con transiciones: `TransitionSeries` con las presentaciones de
-  `src/elements/transitions` (cada una exporta su función y su timing recomendado).
+- Escenas con transiciones: `Reel` y `Cut` de `src/elements/recipes/_kit.tsx` con las transiciones
+  de `TR` (`_transitions.ts`), y `reelLength(CUTS)` para la duración total. Por debajo es un
+  `TransitionSeries` con las presentaciones de `src/elements/transitions`.
 - Overlays, textos y sonidos: `Sequence` con `from` y `durationInFrames`.
 - Video: `OffthreadVideo` con `staticFile("media/...")`. Sin zoom sobre grabaciones salvo pedido.
 - Música: `Html5Audio` con volumen que baja cuando hay voz.

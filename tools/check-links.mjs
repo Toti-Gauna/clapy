@@ -21,7 +21,8 @@ walk(ROOT);
 
 let broken = 0;
 for (const file of files) {
-  const text = fs.readFileSync(file, "utf8").replace(/```[\s\S]*?```/g, "");
+  // Code blocks and inline code hold examples, not links.
+  const text = fs.readFileSync(file, "utf8").replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
   const links = [...text.matchAll(/\]\(([^)\s]+)\)|href="([^"]+)"|src="([^"]+)"/g)].map((m) => m[1] ?? m[2] ?? m[3]);
   for (const link of links) {
     if (/^(https?:|mailto:|#)/.test(link)) continue;

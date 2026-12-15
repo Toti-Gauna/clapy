@@ -75,17 +75,19 @@ Más opciones de exportación (ProRes, transparente, GIF, borradores rápidos) e
 
 ```tsx
 import { TransitionSeries } from "@remotion/transitions";
-import { AbsoluteFill, OffthreadVideo, Sequence, staticFile } from "remotion";
+import { AbsoluteFill, OffthreadVideo, staticFile } from "remotion";
 import { ClapyProvider } from "../system";
 import { KineticGate } from "../elements/intros/KineticGate";
+import { pixelPortal, pixelPortalTiming } from "../elements/transitions";
 
 export function MiVideo() {
   return (
     <ClapyProvider preset="yt-1080p" palette="amarillo-negro">
       <TransitionSeries>
         <TransitionSeries.Sequence durationInFrames={135}>
-          <KineticGate name="Tu Nombre" subtitle="Tu rol" monogram="TN" />
+          <KineticGate name="Tu Nombre" subtitle="Tu rol" monogram="TN" speed={1} sound />
         </TransitionSeries.Sequence>
+        <TransitionSeries.Transition presentation={pixelPortal()} timing={pixelPortalTiming} />
         <TransitionSeries.Sequence durationInFrames={600}>
           <AbsoluteFill>
             <OffthreadVideo src={staticFile("media/camara.mp4")} />
@@ -97,13 +99,15 @@ export function MiVideo() {
 }
 ```
 
+La transición se superpone a las dos escenas: el video dura 135 + 600 − 30 = 705 cuadros.
+
 3. Registrala en `src/videos/index.ts`:
 
 ```ts
 import { MiVideo } from "./MiVideo";
 
 export const VIDEOS: VideoDef[] = [
-  { id: "mi-video", component: MiVideo, width: 1920, height: 1080, durationInFrames: 735 },
+  { id: "mi-video", component: MiVideo, width: 1920, height: 1080, durationInFrames: 705 },
 ];
 ```
 
@@ -114,7 +118,7 @@ npx remotion render src/index.ts mi-video out/mi-video.mp4
 ```
 
 Lo más simple es pedírselo a Claude: ver [Hacer videos con Claude](trabajar-con-claude.md). Las
-[recetas](elementos/recipes.md) son videos completos de ejemplo para copiar.
+[recetas](recetas.md) son videos completos de ejemplo para copiar.
 
 ## Usar Clapy en otro proyecto de Remotion
 

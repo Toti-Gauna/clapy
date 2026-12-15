@@ -1,7 +1,8 @@
 // Renders a few frames of one or more elements in several presets and puts them on one contact
 // sheet, so you (or Claude) can check an element at every size at a glance.
 //   node tools/check.mjs <element-id> [more ids] [--presets=yt-1080p,vertical-1080,square]
-//        [--frames=10,30,60] [--palette=lima-negro] [--invert]
+//        [--frames=10,30,60] [--palette=lima-negro] [--invert] [--transparent]
+//        [--props='{"mode":"slider"}']   (overrides of the element's own props)
 // Output: out/check/<id>.jpg (needs ffmpeg for the sheet; the single frames are always kept).
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
@@ -13,12 +14,12 @@ const args = process.argv.slice(2);
 const ids = args.filter((a) => !a.startsWith("--"));
 const opt = Object.fromEntries(
   args.filter((a) => a.startsWith("--")).map((a) => {
-    const [k, v] = a.slice(2).split("=");
-    return [k, v ?? true];
+    const eq = a.indexOf("=");
+    return eq < 0 ? [a.slice(2), true] : [a.slice(2, eq), a.slice(eq + 1)];
   }),
 );
 if (ids.length === 0) {
-  console.error("Usage: node tools/check.mjs <element-id> [--presets=...] [--frames=...] [--palette=...] [--invert]");
+  console.error("Usage: node tools/check.mjs <element-id> [--presets=...] [--frames=...] [--palette=...] [--invert] [--transparent] [--props='{...}']");
   process.exit(1);
 }
 
@@ -49,6 +50,8 @@ for (const id of ids) {
       preset,
       ...(opt.palette ? { palette: opt.palette } : {}),
       ...(opt.invert ? { invert: true } : {}),
+      ...(opt.transparent ? { transparent: true } : {}),
+      ...(opt.props ? { props: JSON.parse(String(opt.props)) } : {}),
     };
     const composition = await selectComposition({ serveUrl, id, inputProps, browserExecutable, chromiumOptions });
     const d = composition.durationInFrames;
@@ -82,12 +85,13 @@ for (const id of ids) {
     let k = 0;
     rows.forEach((row, r) => {
       const labels = row.map(() => `[${k++}:v]`).join("");
-      parts.push(`${labels}hstack=inputs=${row.length}[r${r}]`);
+      // ffmpeg's hstack/vstack need at least 2 inputs: pass a single one through as is.
+      parts.push(row.length > 1 ? `${labels}hstack=inputs=${row.length}[r${r}]` : `${labels}null[r${r}]`);
     });
     const widths = rows.map((row, r) => row.length * Math.round(TILE_H * sizes[r]));
     const maxW = Math.max(...widths) + 8;
     const padded = rows.map((_, r) => `[r${r}]pad=w=${maxW}:h=${TILE_H}:x=0:y=0:color=0x202020[p${r}]`);
-    const stack = `${rows.map((_, r) => `[p${r}]`).join("")}vstack=inputs=${rows.length},crop=w=iw:h=ih[out]`;
+    const stack = rows.length > 1 ? `${rows.map((_, r) => `[p${r}]`).join("")}vstack=inputs=${rows.length}[out]` : `[p0]null[out]`;
     const sheet = path.resolve("out/check", `${id}.jpg`);
     execFileSync("ffmpeg", ["-y", "-v", "error", ...inputs, "-filter_complex", [...parts, ...padded, stack].join(";"), "-map", "[out]", "-q:v", "4", sheet]);
     console.log(`Sheet: ${sheet}`);

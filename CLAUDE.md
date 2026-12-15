@@ -39,7 +39,8 @@ Seguí `docs/crear-elementos.md` al pie de la letra. Lo esencial:
 
 Usá la skill `clapy-video` (`.claude/skills/clapy-video/SKILL.md`) y la guía
 `docs/trabajar-con-claude.md`. Los videos propios van en `src/videos/` y se registran en
-`src/videos/index.ts`.
+`src/videos/index.ts`. Las recetas (`src/elements/recipes`, guía `docs/recetas.md`) son videos
+completos para usar de base.
 
 ## Reglas
 

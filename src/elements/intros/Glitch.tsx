@@ -42,8 +42,8 @@ export function Glitch({ title, subtitle, sound }: GlitchProps) {
   const pad = 0.2 * size;
 
   // The title as one block (all lines), drawn in a given color and offset.
-  const block = (color: string, dx: number, dy: number, extra: CSSProperties = {}) => (
-    <div style={{ position: "absolute", left: 0, top: 0, width, height, transform: `translate(${dx}px, ${dy}px)`, ...extra }}>
+  const block = (color: string, dx: number, dy: number, extra: CSSProperties = {}, key?: number) => (
+    <div key={key} style={{ position: "absolute", left: 0, top: 0, width, height, transform: `translate(${dx}px, ${dy}px)`, ...extra }}>
       {lines.map((line, li) => (
         <div
           key={li}
@@ -118,10 +118,16 @@ export function Glitch({ title, subtitle, sound }: GlitchProps) {
               const a = y0 + b * (y1 - y0);
               const z = y0 + bands[k + 1] * (y1 - y0);
               const shift = sr(`sh${k}`) < 0.45 ? 0 : (sr(`sx${k}`) * 2 - 1) * I * size * 0.5;
-              return block(p.ink, shift, 0, {
-                clipPath: `inset(${a}px 0 ${height - z}px 0)`,
-                opacity: flicker,
-              });
+              return block(
+                p.ink,
+                shift,
+                0,
+                {
+                  clipPath: `inset(${a}px 0 ${height - z}px 0)`,
+                  opacity: flicker,
+                },
+                k,
+              );
             })}
         {/* In dúo palettes a paper-colored copy cuts slivers out of the title */}
         {duo && I > 0.02 && block(cB, split * 0.8, 0, { clipPath: `inset(${y0 + sr("kc") * (y1 - y0) * 0.7}px 0 ${height - y1 + sr("kd") * (y1 - y0) * 0.3}px 0)` })}

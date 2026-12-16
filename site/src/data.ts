@@ -39,6 +39,12 @@ export const FORMAT_CHOICES: Array<{ id: PresetId; label: string }> = [
   { id: "ultrawide-21x9", label: "21:9" },
 ];
 
+/**
+ * Audio tags each Player keeps ready (Remotion's default is 5). Elements with many sound effects
+ * mount more than 5 at once, and past the limit the Player stops with an error.
+ */
+export const MAX_AUDIO_TAGS = 24;
+
 export const seconds = (frames: number) => `${String(Math.round((frames / 30) * 10) / 10).replace(".", ",")} s`;
 
 /** Props that differ from the element's defaults (to keep commands short). */

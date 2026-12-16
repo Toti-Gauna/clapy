@@ -6,6 +6,7 @@ import {
   blobUrl,
   CATEGORIES,
   claudePrompt,
+  MAX_AUDIO_TAGS,
   PALETTE_IDS,
   PALETTES,
   PRESET_IDS,
@@ -152,7 +153,8 @@ export function Detail({ entry, view, onClose }: { entry: AnyEntry; view: View; 
                 loop
                 controls
                 initiallyMuted
-                acknowledgeRemotionLicense
+                numberOfSharedAudioTags={MAX_AUDIO_TAGS}
+              acknowledgeRemotionLicense
                 style={{ width: "100%", height: "100%" }}
               />
             </div>

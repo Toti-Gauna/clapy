@@ -7,6 +7,7 @@ import {
   CATEGORIES,
   CATEGORY_USED,
   FORMAT_CHOICES,
+  MAX_AUDIO_TAGS,
   PALETTE_IDS,
   PALETTES,
   PRESETS,
@@ -77,6 +78,7 @@ function Card({ entry, view, onOpen }: { entry: AnyEntry; view: View; onOpen: ()
               initiallyMuted
               controls={false}
               clickToPlay={false}
+              numberOfSharedAudioTags={MAX_AUDIO_TAGS}
               acknowledgeRemotionLicense
               style={{ width: "100%", height: "100%" }}
             />
